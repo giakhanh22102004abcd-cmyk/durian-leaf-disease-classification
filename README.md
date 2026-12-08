@@ -106,10 +106,13 @@ Bản đồ này được kiểm chứng, không chỉ để trang trí: che 20%
 - **Mới có ảnh của một vườn ngoài trời.** Ảnh ngoài vườn đều từ một vườn ở Vĩnh Long, và tập kiểm thử cùng kiểu với tập học. Chưa có phép thử trên ảnh của vườn khác.
 - **Mô hình học cả kiểu ảnh** (phép thử thán thư ở trên): 14 trong 15 tình trạng chỉ có ở một kiểu ảnh.
 - **Không có tình trạng "bệnh khác" hay "không phải sầu riêng".** Ảnh lạ vẫn bị gọi bằng một trong 15 tên; ngưỡng "chưa chắc" giảm bớt rủi ro này nhưng không loại bỏ được.
-- **Nhiễu hạt nặng** làm độ chính xác tụt mạnh. Web kiểm tra độ nét và độ sáng nhưng chưa đo độ nhiễu.
+- **Chỉ lá mới có ảnh "khỏe".** Công cụ học "khỏe" từ ảnh chụp cận lá trên cây; không có ảnh trái, thân hay cành khỏe. Chụp một trái hay một đoạn thân lành, công cụ vẫn phải chọn một tên bệnh như thối trái hay nứt thân, trừ khi nó không đủ chắc và nói "chưa chắc". Rủi ro báo nhầm này chưa được đo.
+- **Ảnh nhiễu hạt và ảnh bị nén** làm độ chính xác tụt mạnh: nhiễu nặng còn 38,4%, nén mạnh còn 82,2%. Web kiểm tra độ nét và độ sáng nhưng chưa đo độ nhiễu và mức nén. Nhiễu còn làm ảnh trông "nét" hơn với phép đo độ nét, nên ảnh chụp lúc trời tối có thể lọt qua; ảnh gửi qua Zalo hay Messenger thường đã bị nén lại.
+- **Mỗi ảnh chỉ một tên, không đo bệnh nặng hay nhẹ.** Ngoài vườn các vấn đề hay đi cùng nhau (rệp sáp tiết chất ngọt, rồi bồ hóng mọc trên đó), nhưng công cụ chỉ trả về một tên. Mức "làm ngay hay theo dõi" dựa vào loại bệnh và thời tiết, không dựa vào bệnh đã lan bao nhiêu trên cây.
 - **Phần "vì sao cây bị", mức gấp và áp lực bệnh theo thời tiết** là hệ luật viết từ kiến thức canh tác phổ biến: minh bạch, có kiểm thử, nhưng chưa được đối chiếu với số ca bệnh thật ngoài vườn.
 - Với đốm nâu khô cành và loét lá, đốm viền vàng, tác giả bộ dữ liệu không nêu tác nhân gây bệnh, nên web nói rõ là chưa chắc nguyên nhân.
 - Một ví dụ thật trên web: trong 16 ảnh mẫu (đều thuộc tập kiểm thử), 14 ảnh đúng và chắc, 1 ảnh công cụ nói "chưa chắc", 1 ảnh bồ hóng bị gọi nhầm là bọ trĩ với độ chắc 89%.
+- **Chưa thử với nhà vườn thật.** Kiểm thử chỉ bảo đảm web không dùng từ kỹ thuật, chưa chứng minh bà con hiểu và làm theo được. Web cũng chưa có nút "kết quả này đúng hay sai" để gom lỗi mà học lại.
 - Công cụ không kê đơn thuốc.
 
 ## Ứng dụng web cho người trồng
