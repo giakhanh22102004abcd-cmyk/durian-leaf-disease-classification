@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chẩn đoán sầu riêng: chụp ảnh, biết cây bị bệnh gì</title>
+<meta name="description" content="Bà con chụp lá, trái hoặc thân cây sầu riêng. Công cụ nói tên bệnh, các lý do thường gặp, cách tự kiểm tra ngoài vườn và việc nên làm theo thời tiết vùng trồng.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chẩn đoán sầu riêng: chụp ảnh, biết cây bị bệnh gì">
+<meta property="og:description" content="Chụp một tấm ảnh, biết tên bệnh, vì sao cây bị và việc nên làm ngay.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<!-- <link rel="canonical" href="https://[tên miền của đơn vị vận hành]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+</style>
+<link rel="stylesheet" href="app.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<!-- the moments are mounted by app.js once the figures from /api/meta are on the page (counter-rolls reads them) -->
+<script>window.__momentsManual=true;document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-cards, close close-type, footer footer-statement, rhythm dark-band, buttons pill,
+           mark initial, palette cool-grey-cobalt, type hanken (system fallback, no font files), radius soft, lit ground sage
+     moments: iris-opens on #thoi-tiet (the dark band), counter-rolls on the figures of #do-dung
+     effect: none (no WebGL: field phones and a small page weight)
+     The page speaks to growers in everyday words; the technical record lives elsewhere.
+     Every number, every disease name and every sentence about a disease comes from the API at runtime (data-fill = a
+     path in /api/meta; the rest is written by app.js from /api/diagnose and /api/weather). -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Đến nội dung chính</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">C</span>Chẩn đoán sầu riêng</a>
+    <nav class="nav__links" aria-label="Chính">
+      <div class="nav__item">
+        <a class="nav__link" href="#ket-qua">Chẩn đoán <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#ket-qua">
+              <div class="panel"><img class="frame__img" src="samples/anthracnose.jpg" alt="Lá sầu riêng có vết bệnh" loading="lazy"></div>
+              <span class="t-card">Chẩn đoán một ảnh</span>
+              <span class="t-small muted">Tên bệnh, lý do thường gặp và việc nên làm</span>
+            </a>
+            <a class="menu-card span-4" href="#quet-vuon">
+              <div class="panel"><img class="frame__img" src="samples/algal_spot.jpg" alt="Lá sầu riêng có đốm" loading="lazy"></div>
+              <span class="t-card">Xem cả vườn</span>
+              <span class="t-small muted">Chụp nhiều cây, biết việc nào làm trước</span>
+            </a>
+            <a class="menu-card span-4" href="#cac-benh">
+              <div class="panel"><img class="frame__img" src="samples/leaf_blight.jpg" alt="Lá sầu riêng cháy mép" loading="lazy"></div>
+              <span class="t-card">Các bệnh</span>
+              <span class="t-small muted">Ảnh, lý do và dấu hiệu của từng bệnh</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#vi-sao">Vì sao cây bị</a></div>
+      <div class="nav__item"><a class="nav__link" href="#nen-lam">Nên làm gì</a></div>
+      <div class="nav__item"><a class="nav__link" href="#thoi-tiet">Thời tiết</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#quet-vuon">Xem cả vườn</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#cac-benh">Các bệnh</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#cong-cu" data-act="pick">Chẩn đoán ảnh</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO (collage): the words and the two actions on span-5, the live tool as the window -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Chụp ảnh cây sầu riêng, biết cây bị gì</h1>
+        <p class="hero__lead">Bà con chụp lá, trái hoặc thân cây. Công cụ nói tên bệnh, các lý do thường gặp, cách tự kiểm tra ngoài vườn và việc nên làm. Ảnh nào chưa chắc, công cụ nói rõ là chưa chắc.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#cong-cu" data-act="pick" id="pick-btn">Chẩn đoán ảnh<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><button class="btn btn--secondary" type="button" id="cam-btn">Chụp ảnh</button></div>
+        <p class="hero__proof" data-need="trust.correct_per_100">Trong 100 ảnh thử, công cụ gọi đúng tên bệnh khoảng <b data-fill="trust.correct_per_100" data-fmt="int">97</b> ảnh.</p>
+      </div>
+      <div class="hero__art span-6 start-7" id="cong-cu" role="group" aria-label="Công cụ chẩn đoán một ảnh">
+        <div class="ly-piece ly-piece--main tw">
+          <div class="tw__bar"><span class="tw__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tw__title">Chẩn đoán một ảnh</span><span class="tw__status" id="tool-status" role="status"></span></div>
+          <div class="tw__body">
+            <label class="fld" for="region"><span class="fld__l">Vùng trồng</span>
+              <select class="sel" id="region" data-region disabled><option>Đang tải…</option></select>
+            </label>
+            <div class="tw__samples">
+              <p class="fld__l" id="samples-l">Ảnh mẫu để thử</p>
+              <div class="thumbs" id="samples" role="group" aria-labelledby="samples-l"></div>
+            </div>
+            <p class="tw__error" id="tool-error" role="alert" hidden></p>
+            <div class="tw__stage">
+              <div class="tw__photo"><img id="hero-photo" src="samples/anthracnose.jpg" alt="Ảnh đang chẩn đoán" fetchpriority="high"></div>
+              <div class="vc" id="vc">
+                <p class="vc__top"><span class="chip" data-v="chip">Đang tải</span><span class="vc__pl" data-v="prob"></span></p>
+                <p class="vc__name" data-v="name">Đang xem ảnh mẫu</p>
+                <p class="vc__adv" data-v="adv"></p>
+                <p class="vc__sub" data-v="sub"></p>
+                <a class="vc__more" href="#ket-qua">Xem vì sao và việc nên làm</a>
+              </div>
+            </div>
+            <p class="tw__hint">Kéo ảnh vào khung này hoặc bấm Chẩn đoán ảnh. Mỗi ảnh nặng tối đa <span data-fill="limits.max_upload_mb" data-fmt="int">15</span> MB. <span id="file-meta"></span></p>
+          </div>
+        </div>
+        <input class="sr-only" type="file" id="file-input" accept="image/*" tabindex="-1" aria-labelledby="pick-btn">
+        <input class="sr-only" type="file" id="cam-input" accept="image/*" capture="environment" tabindex="-1" aria-labelledby="cam-btn">
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Every section below is one pair: the words on the left, the photograph, the chart or the tool's own panel on the right. -->
+
+  <!-- RESULT: what the tree has, in plain words, and how soon; the photograph beside it -->
+  <section class="section" id="ket-qua" aria-labelledby="ket-qua-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ket-qua-h">Kết quả của ảnh này. <span class="muted">Cây bị gì, vì sao bị và gấp đến đâu.</span></h2>
+      </div>
+      <div class="fill grid sp rs" id="result" aria-busy="true">
+        <div class="span-6 sp__t rs__side" id="rs-side">
+          <div class="vd" id="verdict"><p class="note">Đang xem ảnh mẫu…</p></div>
+          <div class="act" id="action"></div>
+        </div>
+        <div class="span-6 sp__v rs__see">
+          <div class="seg" role="group" aria-label="Cách xem ảnh">
+            <button type="button" class="seg__b" id="view-orig" aria-pressed="true">Ảnh chụp</button>
+            <button type="button" class="seg__b" id="view-attn" aria-pressed="false">Chỗ công cụ nhìn vào</button>
+          </div>
+          <div class="ph"><img id="res-photo" src="samples/anthracnose.jpg" alt="Ảnh đang chẩn đoán"><img id="res-overlay" alt="Chỗ trên ảnh mà công cụ nhìn kỹ nhất" hidden></div>
+        </div>
+      </div>
+      <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- WHY: the usual reasons weighed against the weather and what the grower says; the grower's answers on the right -->
+  <section class="section" id="vi-sao" aria-labelledby="vi-sao-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="vi-sao-h">Vì sao cây bị bệnh. <span class="muted">Công cụ xét từng lý do thường gặp.</span></h2>
+      </div>
+      <div class="fill grid sp wy" id="why" aria-busy="true">
+        <div class="span-6 sp__t wy__why" id="why-list" aria-live="polite"><p class="note">Đang chờ kết quả của ảnh…</p></div>
+        <div class="span-6 sp__v ask" id="ask" role="group" aria-labelledby="ask-h">
+          <p class="ask__h" id="ask-h">Bà con cho biết thêm vài điều</p>
+          <p class="note">Không bắt buộc. Trả lời càng nhiều, công cụ phân tích vì sao cây bị càng sát.</p>
+          <div class="qs" id="qs"><p class="note">Đang tải câu hỏi…</p></div>
+          <p class="qs__nav"><button class="lk" type="button" id="qs-more" hidden>Thêm câu hỏi</button><span id="qs-at" role="status" aria-live="polite"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT TO DO: how soon, the steps in order, the signs to compare on the tree; a photograph to compare with -->
+  <section class="section" id="nen-lam" aria-labelledby="nen-lam-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="nen-lam-h">Nên làm gì sau khi xem ảnh. <span class="muted">Việc theo thứ tự, dấu hiệu để đối chiếu.</span></h2>
+      </div>
+      <div class="fill grid sp dn" id="todo" aria-busy="true">
+        <div class="span-6 sp__t dn__do" id="do-box"><p class="note">Đang chờ kết quả của ảnh…</p></div>
+        <div class="span-6 sp__v ph"><img id="do-photo" src="samples/anthracnose.jpg" alt="Ảnh mẫu để đối chiếu" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW: five everyday questions, each with the answer for this photograph and its criterion -->
+  <section class="section" id="quy-trinh" aria-labelledby="quy-trinh-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="quy-trinh-h">Công cụ xét ảnh thế nào. <span class="muted">Năm câu hỏi, năm tiêu chí.</span></h2>
+      </div>
+      <div class="fill grid sp qa" id="qa">
+        <ol class="span-6 sp__t flow" id="flow">
+          <li class="flow__s" data-step="1">
+            <div class="flow__top"><span class="step-num">1</span><p class="flow__h">Ảnh có đủ rõ không?</p><svg class="flow__i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path class="i-ok" d="M6.2 10.3l2.6 2.6 5-5.4"/><path class="i-no" d="M10 5.8v5.2M10 13.9v.2"/></svg></div>
+            <p class="flow__r" data-step-result="1">Đang chờ ảnh</p>
+            <p class="flow__c"><b>Tiêu chí.</b> <span data-crit="1">Ảnh phải đủ lớn, đủ nét và đủ sáng thì mới thấy rõ vết bệnh.</span></p>
+            <div class="flow__x" data-step-x="1"></div>
+          </li>
+          <li class="flow__s" data-step="2">
+            <div class="flow__top"><span class="step-num">2</span><p class="flow__h">Cây đang bị gì?</p><svg class="flow__i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path class="i-ok" d="M6.2 10.3l2.6 2.6 5-5.4"/><path class="i-no" d="M10 5.8v5.2M10 13.9v.2"/></svg></div>
+            <p class="flow__r" data-step-result="2">Đang chờ ảnh</p>
+            <p class="flow__c"><b>Tiêu chí.</b> <span data-crit="2">Công cụ so ảnh với các tình trạng đã học, gồm lá khỏe và các bệnh, rồi chọn tình trạng giống nhất.</span></p>
+            <div class="flow__x" data-step-x="2"></div>
+          </li>
+          <li class="flow__s" data-step="3">
+            <div class="flow__top"><span class="step-num">3</span><p class="flow__h">Kết quả có chắc không?</p><svg class="flow__i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path class="i-ok" d="M6.2 10.3l2.6 2.6 5-5.4"/><path class="i-no" d="M10 5.8v5.2M10 13.9v.2"/></svg></div>
+            <p class="flow__r" data-step-result="3">Đang chờ ảnh</p>
+            <p class="flow__c"><b>Tiêu chí.</b> <span data-crit="3">Công cụ chỉ kết luận khi đủ chắc và ảnh đủ rõ. Chưa đủ chắc thì đề nghị chụp lại hoặc hỏi cán bộ kỹ thuật, không đoán liều.</span></p>
+            <div class="flow__x" data-step-x="3"></div>
+          </li>
+          <li class="flow__s" data-step="4">
+            <div class="flow__top"><span class="step-num">4</span><p class="flow__h">Vì sao cây bị?</p><svg class="flow__i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path class="i-ok" d="M6.2 10.3l2.6 2.6 5-5.4"/><path class="i-no" d="M10 5.8v5.2M10 13.9v.2"/></svg></div>
+            <p class="flow__r" data-step-result="4">Đang chờ ảnh</p>
+            <p class="flow__c"><b>Tiêu chí.</b> <span data-crit="4">Ảnh chỉ cho biết cây bị gì. Lý do thì công cụ xét theo điều bà con cho biết về vườn và thời tiết của vùng.</span></p>
+            <div class="flow__x" data-step-x="4"></div>
+          </li>
+          <li class="flow__s" data-step="5">
+            <div class="flow__top"><span class="step-num">5</span><p class="flow__h">Nên làm gì, gấp không?</p><svg class="flow__i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path class="i-ok" d="M6.2 10.3l2.6 2.6 5-5.4"/><path class="i-no" d="M10 5.8v5.2M10 13.9v.2"/></svg></div>
+            <p class="flow__r" data-step-result="5">Đang chờ ảnh</p>
+            <p class="flow__c"><b>Tiêu chí.</b> <span data-crit="5">Bệnh càng nặng và thời tiết càng thuận cho bệnh thì càng phải làm sớm. Kết quả chưa chắc thì chưa xử lý, phải xem lại trước.</span></p>
+            <div class="flow__x" data-step-x="5"></div>
+          </li>
+        </ol>
+        <div class="span-6 sp__v ph"><img id="qa-photo" src="samples/anthracnose.jpg" alt="Ảnh đang chẩn đoán, tô sáng chỗ công cụ nhìn kỹ nhất" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER (the dark band; iris-opens): the days behind the advice -->
+  <section class="section ground-inverse" id="thoi-tiet" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="thoi-tiet-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="thoi-tiet-h">Thời tiết ở vùng trồng. <span class="muted">Mưa nhiều, ẩm lâu thì bệnh dễ lan.</span></h2>
+      </div>
+      <div class="fill grid sp wx" id="wx" aria-busy="true">
+        <div class="span-6 sp__t wx__side" data-moment-block>
+          <div class="wx__now" id="wx-now"><p class="note">Đang tải thời tiết…</p></div>
+          <label class="fld" for="region2"><span class="fld__l">Vùng trồng</span>
+            <select class="sel" id="region2" data-region disabled><option>Đang tải…</option></select>
+          </label>
+          <dl class="facts" id="wx-facts"></dl>
+          <div class="wx__next" id="wx-next"></div>
+          <p class="note" id="wx-src"></p>
+        </div>
+        <div class="span-6 sp__v wx__chart" id="wx-chart" data-moment-block></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHICH DISEASE SPREADS NOW: one bar per disease, from the weather alone -->
+  <section class="section" id="ap-luc" aria-labelledby="ap-luc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ap-luc-h">Bệnh nào dễ lan lúc này. <span class="muted">Tính theo thời tiết của vùng, không tính theo ảnh.</span></h2>
+      </div>
+      <div class="fill grid sp pr" id="pr" aria-busy="true">
+        <div class="span-6 sp__t pr__side">
+          <p class="pr__lead">Bấm vào tên một bệnh trong hình, hoặc chọn ở ô dưới đây, để xem kỹ bệnh đó.</p>
+          <label class="fld" for="pr-sel"><span class="fld__l">Bệnh đang xem</span>
+            <select class="sel" id="pr-sel" disabled><option>Đang tải…</option></select>
+          </label>
+          <div class="pr__d" id="pr-detail" aria-live="polite"></div>
+          <p class="pr__honest">Phần này chỉ dựa vào thời tiết và tính theo quy tắc chung, chưa được đối chiếu với tình hình bệnh thật ngoài vườn. Bà con dùng để biết lúc nào cần thăm vườn kỹ hơn.</p>
+        </div>
+        <div class="span-6 sp__v pr__chart" id="pr-chart"><p class="note">Đang tải thời tiết…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE WHOLE ORCHARD: many photographs in one pass -->
+  <section class="section" id="quet-vuon" aria-labelledby="quet-vuon-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="quet-vuon-h">Xem cả vườn một lượt. <span class="muted">Tối đa <span data-fill="limits.max_batch_files" data-fmt="int">60</span> ảnh, công cụ xếp việc nào làm trước.</span></h2>
+      </div>
+      <div class="fill grid sp bt" id="batch">
+        <div class="span-6 sp__t bt__side">
+          <p class="bt__lead">Mỗi ảnh chụp gần một lá, một trái hoặc một đoạn thân, ở nơi đủ sáng. Kéo ảnh vào các ô ảnh hoặc bấm chọn.</p>
+          <div class="btn-row">
+            <button class="btn btn--secondary" type="button" id="bt-pick">Chọn ảnh của vườn</button>
+            <button class="btn btn--secondary" type="button" id="bt-samples">Thử với ảnh mẫu</button>
+            <button class="btn btn--secondary" type="button" id="bt-csv" hidden>Tải bảng kết quả</button>
+          </div>
+          <input class="sr-only" type="file" id="bt-input" accept="image/*" multiple tabindex="-1" aria-labelledby="bt-pick">
+          <div class="prog" id="bt-prog">
+            <div class="prog__bar"><i id="bt-prog-i"></i></div>
+            <p class="prog__t"><span id="bt-prog-t" role="status" aria-live="polite">Chưa xem ảnh nào.</span> <button class="lk" type="button" id="bt-stop" hidden>Dừng lại</button></p>
+          </div>
+          <p class="err" id="bt-error" role="alert" hidden></p>
+          <p class="bt__sum" id="bt-sum" hidden></p>
+          <p class="ph-h">Việc nên làm trước</p>
+          <ol class="tasks" id="bt-tasks"><li class="note">Công cụ gom các ảnh cùng bệnh lại và xếp việc gấp lên trước.</li></ol>
+          <div class="pager" id="bt-tasks-pager" hidden></div>
+        </div>
+        <div class="span-6 sp__v bt__see" id="bt-drop">
+          <ul class="sheet" id="bt-sheet" aria-label="Ảnh của lượt xem"></ul>
+          <div class="pager" id="bt-pager" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW RIGHT IT IS: the figures in plain words and what the tool is not; a hundred test photographs as squares -->
+  <section class="section" id="do-dung" aria-labelledby="do-dung-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="do-dung-h">Công cụ này đúng đến đâu. <span class="muted" id="tr-note">Kết quả thử trên những ảnh công cụ chưa từng thấy lúc học.</span></h2>
+      </div>
+      <div class="fill grid sp tr" id="trust">
+        <div class="span-6 sp__t tr__side">
+          <dl class="tr__stats" id="tr-stats" data-moment="counter-rolls"></dl>
+          <p class="ph-h">Điều cần biết</p>
+          <ul class="dots tr__notes" id="tr-notes"><li>Đây là công cụ hỗ trợ, không thay cán bộ kỹ thuật xem cây tại vườn và không kê đơn thuốc.</li></ul>
+        </div>
+        <div class="span-6 sp__v tr__chart" id="tr-chart"><p class="note">Đang tải số liệu…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DISEASES THE TOOL KNOWS: why each happens and how to tell; a photograph of the disease -->
+  <section class="section" id="cac-benh" aria-labelledby="cac-benh-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cac-benh-h">Các bệnh công cụ nhận biết được. <span class="muted">Ảnh, lý do thường gặp và dấu hiệu của từng bệnh.</span></h2>
+      </div>
+      <div class="fill grid sp cls" id="cls">
+        <div class="span-6 sp__t cls__side">
+          <p class="cls__lead">Chọn bộ phận của cây, rồi chọn bệnh muốn xem.</p>
+          <div class="chips" id="cls-parts" role="group" aria-label="Lọc theo bộ phận cây"></div>
+          <label class="fld" for="cls-sel"><span class="fld__l">Bệnh đang xem</span>
+            <select class="sel" id="cls-sel"><option>Đang tải…</option></select>
+          </label>
+          <div class="cls__d" id="cls-detail" aria-live="polite"></div>
+        </div>
+        <div class="span-6 sp__v ph cls__ph"><img id="cls-photo" src="samples/anthracnose.jpg" alt="Ảnh mẫu của bệnh đang xem" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Chụp một tấm ảnh, biết cây cần gì</h2>
+        <p>Công cụ hỗ trợ bà con làm vườn, không thay cán bộ kỹ thuật xem cây tại vườn và không kê đơn thuốc.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#cong-cu" data-act="pick">Chẩn đoán ảnh<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top">Chẩn đoán sầu riêng</a>
+          <p class="footer__lede">Nhận biết bệnh sầu riêng qua ảnh, dành cho bà con làm vườn.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Chẩn đoán ảnh</h3><ul><li><a href="#ket-qua">Một ảnh</a></li><li><a href="#vi-sao">Vì sao cây bị</a></li><li><a href="#nen-lam">Nên làm gì</a></li><li><a href="#quet-vuon">Cả vườn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Thời tiết vùng</h3><ul><li><a href="#thoi-tiet">Thời tiết</a></li><li><a href="#ap-luc">Bệnh dễ lan</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Tìm hiểu thêm</h3><ul><li><a href="#quy-trinh">Cách công cụ xét ảnh</a></li><li><a href="#do-dung">Đúng đến đâu</a></li><li><a href="#cac-benh">Các bệnh</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>Ảnh mẫu: Mendeley Data, DOI 10.17632/pxzvksbwnj.5 và 10.17632/mhjwyb5p48.1, giấy phép CC BY 4.0. Thời tiết: Open-Meteo.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Thao tác nhanh">
+  <a class="btn btn--primary" href="#cong-cu" data-act="pick">Chẩn đoán ảnh</a>
+</nav>
+
+<noscript><p class="noscript">Trình duyệt cần bật JavaScript thì công cụ mới xem được ảnh.</p></noscript>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

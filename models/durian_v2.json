@@ -1,0 +1,50 @@
+{
+ "name": "ConvNeXt-Tiny tinh chỉnh, 15 lớp",
+ "backbone": "convnext_tiny.in12k_ft_in1k",
+ "input_size": 320,
+ "classes": [
+  "healthy",
+  "algal_spot",
+  "leaf_blight",
+  "anthracnose",
+  "phomopsis_spot",
+  "rhizoctonia_blight",
+  "thrips",
+  "stem_blight",
+  "canker",
+  "pink_disease",
+  "gummosis",
+  "mealybug",
+  "fruit_rot",
+  "sooty_mold",
+  "yellow_leaf"
+ ],
+ "temperature": 0.6441690198003455,
+ "accept_threshold": 0.76,
+ "accept_policy": {
+  "target_accuracy": 0.98,
+  "text": "Chỉ kết luận tự động khi xác suất cao nhất từ 76% trở lên. Trên dự đoán ngoài fold, nhóm vượt ngưỡng này đúng 98.0% và chiếm 98% số ảnh; trên tập kiểm thử là 98.8% và 99%."
+ },
+ "quality_limits": {
+  "min_side": 224,
+  "sharpness_min": 18.64514193452454,
+  "brightness_min": 57.76089692382813,
+  "brightness_max": 170.88655273437456
+ },
+ "headline": {
+  "n_classes": 15,
+  "n_images": 7344,
+  "n_test": 1472,
+  "test_accuracy": 0.9796195652173914,
+  "test_accuracy_ci": [
+   0.9721467391304348,
+   0.9870923913043478
+  ],
+  "test_f1_macro": 0.9802770359291135,
+  "coverage": 0.9870923913043478,
+  "selective_accuracy": 0.987611837577426,
+  "cv_f1_macro": 0.9714766320867727
+ },
+ "trained": "2026-12-08",
+ "threads": 4
+}

@@ -1,0 +1,101 @@
+{
+ "note": "Ảnh thuộc tập kiểm thử, mô hình chưa từng thấy khi huấn luyện.",
+ "samples": [
+  {
+   "file": "samples/healthy.jpg",
+   "key": "healthy",
+   "name_vi": "Lá khỏe",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/algal_spot.jpg",
+   "key": "algal_spot",
+   "name_vi": "Đốm rong (tảo)",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/leaf_blight.jpg",
+   "key": "leaf_blight",
+   "name_vi": "Cháy lá",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/anthracnose.jpg",
+   "key": "anthracnose",
+   "name_vi": "Thán thư",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/phomopsis_spot.jpg",
+   "key": "phomopsis_spot",
+   "name_vi": "Đốm lá Phomopsis",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/rhizoctonia_blight.jpg",
+   "key": "rhizoctonia_blight",
+   "name_vi": "Cháy lá Rhizoctonia",
+   "source": "mendeley_v5"
+  },
+  {
+   "file": "samples/field_anthracnose.jpg",
+   "key": "anthracnose",
+   "name_vi": "Thán thư",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_thrips.jpg",
+   "key": "thrips",
+   "name_vi": "Bọ trĩ",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_stem_blight.jpg",
+   "key": "stem_blight",
+   "name_vi": "Đốm nâu, khô cành (stem blight)",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_canker.jpg",
+   "key": "canker",
+   "name_vi": "Loét lá, đốm viền vàng (canker)",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_pink_disease.jpg",
+   "key": "pink_disease",
+   "name_vi": "Nấm hồng",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_gummosis.jpg",
+   "key": "gummosis",
+   "name_vi": "Nứt thân chảy nhựa",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_mealybug.jpg",
+   "key": "mealybug",
+   "name_vi": "Rệp sáp",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_fruit_rot.jpg",
+   "key": "fruit_rot",
+   "name_vi": "Thối trái",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_sooty_mold.jpg",
+   "key": "sooty_mold",
+   "name_vi": "Bồ hóng",
+   "source": "vinhlong"
+  },
+  {
+   "file": "samples/field_yellow_leaf.jpg",
+   "key": "yellow_leaf",
+   "name_vi": "Vàng lá",
+   "source": "vinhlong"
+  }
+ ]
+}

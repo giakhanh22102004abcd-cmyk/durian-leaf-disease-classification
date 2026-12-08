@@ -1,0 +1,18 @@
+# Môi trường đã dùng để huấn luyện và đánh giá (Python 3.11, GPU CUDA 12.1 cho bước tinh chỉnh).
+-r requirements.txt
+torch==2.5.1
+timm==1.0.9
+onnx==1.18.0
+scikit-learn==1.5.0
+scipy==1.16.2
+pandas==2.2.2
+joblib==1.5.2
+matplotlib==3.9.0
+
+# Riêng bước 2 (mô hình cổ điển trên đặc trưng thủ công) đã chạy trong một môi trường ảo khác:
+# scikit-image==0.26.0, scikit-learn==1.9.1, joblib==1.6.0
+scikit-image==0.26.0
+
+# Kiểm thử
+pytest==8.2.0
+httpx==0.28.1

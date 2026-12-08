@@ -1,0 +1,1265 @@
+{
+ "generated": "2026-12-08",
+ "model": {
+  "backbone": "convnext_tiny",
+  "name": "ConvNeXt-Tiny tinh chỉnh, 15 lớp"
+ },
+ "data": {
+  "sources": [
+   {
+    "key": "mendeley_v5",
+    "name": "Ảnh lá chụp cận (Mendeley bản 5)",
+    "title": "A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis (bản 5)",
+    "doi": "10.17632/pxzvksbwnj.5",
+    "page": "https://data.mendeley.com/datasets/pxzvksbwnj/5",
+    "license": "CC BY 4.0",
+    "files": 2595,
+    "images": 2595,
+    "classes": 6
+   },
+   {
+    "key": "vinhlong",
+    "name": "Ảnh ngoài vườn (Vĩnh Long)",
+    "title": "Image Dataset of Ten Durian Diseases Captured in Real-Field Conditions in Vinh Long, Vietnam",
+    "doi": "10.17632/mhjwyb5p48.1",
+    "page": "https://data.mendeley.com/datasets/mhjwyb5p48/1",
+    "license": "CC BY 4.0",
+    "files": 5437,
+    "images": 4749,
+    "classes": 10
+   }
+  ],
+  "split": {
+   "total_files": 8032,
+   "used": 7344,
+   "dev": 5872,
+   "test": 1472,
+   "folds": 5,
+   "dropped_exact_duplicates": 684,
+   "dropped_label_conflicts": 4,
+   "groups": 7159,
+   "multi_image_groups": 168,
+   "near_duplicate_bits": 6,
+   "official_split_leaks": 206,
+   "rule": "Ảnh trùng MD5 chỉ giữ một bản. Ảnh gần trùng (dHash 64 bit lệch tối đa 6 bit) luôn nằm cùng một phía của phép chia. Mỗi nguồn: 20% nhóm làm tập kiểm thử, 80% còn lại chia 5 fold phân tầng theo lớp."
+  },
+  "per_class": [
+   {
+    "key": "algal_spot",
+    "name_vi": "Đốm rong (tảo)",
+    "source": "mendeley_v5",
+    "dev": 368,
+    "test": 94
+   },
+   {
+    "key": "anthracnose",
+    "name_vi": "Thán thư",
+    "source": "mendeley_v5",
+    "dev": 322,
+    "test": 79
+   },
+   {
+    "key": "anthracnose",
+    "name_vi": "Thán thư",
+    "source": "vinhlong",
+    "dev": 419,
+    "test": 103
+   },
+   {
+    "key": "canker",
+    "name_vi": "Loét lá, đốm viền vàng (canker)",
+    "source": "vinhlong",
+    "dev": 366,
+    "test": 91
+   },
+   {
+    "key": "fruit_rot",
+    "name_vi": "Thối trái",
+    "source": "vinhlong",
+    "dev": 272,
+    "test": 71
+   },
+   {
+    "key": "gummosis",
+    "name_vi": "Nứt thân chảy nhựa",
+    "source": "vinhlong",
+    "dev": 420,
+    "test": 104
+   },
+   {
+    "key": "healthy",
+    "name_vi": "Lá khỏe",
+    "source": "mendeley_v5",
+    "dev": 385,
+    "test": 99
+   },
+   {
+    "key": "leaf_blight",
+    "name_vi": "Cháy lá",
+    "source": "mendeley_v5",
+    "dev": 353,
+    "test": 86
+   },
+   {
+    "key": "mealybug",
+    "name_vi": "Rệp sáp",
+    "source": "vinhlong",
+    "dev": 384,
+    "test": 100
+   },
+   {
+    "key": "phomopsis_spot",
+    "name_vi": "Đốm lá Phomopsis",
+    "source": "mendeley_v5",
+    "dev": 326,
+    "test": 85
+   },
+   {
+    "key": "pink_disease",
+    "name_vi": "Nấm hồng",
+    "source": "vinhlong",
+    "dev": 413,
+    "test": 99
+   },
+   {
+    "key": "rhizoctonia_blight",
+    "name_vi": "Cháy lá Rhizoctonia",
+    "source": "mendeley_v5",
+    "dev": 318,
+    "test": 80
+   },
+   {
+    "key": "sooty_mold",
+    "name_vi": "Bồ hóng",
+    "source": "vinhlong",
+    "dev": 422,
+    "test": 104
+   },
+   {
+    "key": "stem_blight",
+    "name_vi": "Đốm nâu, khô cành (stem blight)",
+    "source": "vinhlong",
+    "dev": 424,
+    "test": 106
+   },
+   {
+    "key": "thrips",
+    "name_vi": "Bọ trĩ",
+    "source": "vinhlong",
+    "dev": 272,
+    "test": 69
+   },
+   {
+    "key": "yellow_leaf",
+    "name_vi": "Vàng lá",
+    "source": "vinhlong",
+    "dev": 408,
+    "test": 102
+   }
+  ]
+ },
+ "cv": [
+  {
+   "track": "leaf6",
+   "model": "SVM (RBF) trên 674 đặc trưng thủ công",
+   "family": "Học máy cổ điển",
+   "f1_mean": 0.8289410043952348,
+   "f1_std": 0.0227641295001681,
+   "selected": false
+  },
+  {
+   "track": "leaf6",
+   "model": "Logistic Regression trên 674 đặc trưng thủ công",
+   "family": "Học máy cổ điển",
+   "f1_mean": 0.8168737425160447,
+   "f1_std": 0.0176726089645379,
+   "selected": false
+  },
+  {
+   "track": "leaf6",
+   "model": "Hist Gradient Boosting trên 674 đặc trưng thủ công",
+   "family": "Học máy cổ điển",
+   "f1_mean": 0.8484530446359889,
+   "f1_std": 0.0165304624572031,
+   "selected": false
+  },
+  {
+   "track": "all15",
+   "model": "DINOv2 ViT-S/14 đóng băng + hồi quy logistic",
+   "family": "Học máy trên đặc trưng học sâu",
+   "f1_mean": 0.9284862067702914,
+   "f1_std": 0.0074118349994507,
+   "selected": false
+  },
+  {
+   "track": "leaf6",
+   "model": "DINOv2 ViT-S/14 đóng băng + hồi quy logistic",
+   "family": "Học máy trên đặc trưng học sâu",
+   "f1_mean": 0.9281936552019318,
+   "f1_std": 0.0096128108520395,
+   "selected": false
+  },
+  {
+   "track": "all15",
+   "model": "ConvNeXt-Tiny đóng băng + hồi quy logistic",
+   "family": "Học máy trên đặc trưng học sâu",
+   "f1_mean": 0.9400585590675952,
+   "f1_std": 0.00857024805569,
+   "selected": false
+  },
+  {
+   "track": "leaf6",
+   "model": "ConvNeXt-Tiny đóng băng + hồi quy logistic",
+   "family": "Học máy trên đặc trưng học sâu",
+   "f1_mean": 0.9338203629228976,
+   "f1_std": 0.0101588938090695,
+   "selected": false
+  },
+  {
+   "track": "all15",
+   "model": "ConvNeXt-Tiny tinh chỉnh toàn mạng",
+   "family": "Học sâu",
+   "f1_mean": 0.9714241735321284,
+   "f1_std": 0.004178243169564366,
+   "key": "convnext_tiny",
+   "selected": true
+  },
+  {
+   "track": "leaf6",
+   "model": "ConvNeXt-Tiny tinh chỉnh (mô hình 15 lớp, chấm trên ảnh lá)",
+   "family": "Học sâu",
+   "f1_mean": 0.9636789460117811,
+   "f1_std": 0.007435112246488266,
+   "key": "convnext_tiny",
+   "selected": false
+  }
+ ],
+ "oof": {
+  "n": 5872,
+  "accuracy": 0.9713896457765667,
+  "precision_macro": 0.972088332110058,
+  "recall_macro": 0.9710473172920734,
+  "f1_macro": 0.9714766320867727
+ },
+ "test": {
+  "n": 1472,
+  "accuracy": 0.9796195652173914,
+  "precision_macro": 0.9801571072587056,
+  "recall_macro": 0.9805872296657607,
+  "f1_macro": 0.9802770359291135,
+  "accuracy_ci": [
+   0.9721467391304348,
+   0.9870923913043478
+  ],
+  "f1_macro_ci": [
+   0.9725279174097954,
+   0.9871894374914623
+  ],
+  "per_class": [
+   {
+    "key": "healthy",
+    "name_vi": "Lá khỏe",
+    "precision": 0.99,
+    "recall": 1.0,
+    "f1": 0.9949748743718593,
+    "support": 99
+   },
+   {
+    "key": "algal_spot",
+    "name_vi": "Đốm rong (tảo)",
+    "precision": 0.989247311827957,
+    "recall": 0.9787234042553191,
+    "f1": 0.983957219251337,
+    "support": 94
+   },
+   {
+    "key": "leaf_blight",
+    "name_vi": "Cháy lá",
+    "precision": 0.9651162790697675,
+    "recall": 0.9651162790697675,
+    "f1": 0.9651162790697675,
+    "support": 86
+   },
+   {
+    "key": "anthracnose",
+    "name_vi": "Thán thư",
+    "precision": 0.967391304347826,
+    "recall": 0.978021978021978,
+    "f1": 0.9726775956284153,
+    "support": 182
+   },
+   {
+    "key": "phomopsis_spot",
+    "name_vi": "Đốm lá Phomopsis",
+    "precision": 0.9882352941176471,
+    "recall": 0.9882352941176471,
+    "f1": 0.9882352941176471,
+    "support": 85
+   },
+   {
+    "key": "rhizoctonia_blight",
+    "name_vi": "Cháy lá Rhizoctonia",
+    "precision": 0.9512195121951219,
+    "recall": 0.975,
+    "f1": 0.9629629629629629,
+    "support": 80
+   },
+   {
+    "key": "thrips",
+    "name_vi": "Bọ trĩ",
+    "precision": 0.9857142857142858,
+    "recall": 1.0,
+    "f1": 0.9928057553956835,
+    "support": 69
+   },
+   {
+    "key": "stem_blight",
+    "name_vi": "Đốm nâu, khô cành (stem blight)",
+    "precision": 0.9904761904761905,
+    "recall": 0.9811320754716981,
+    "f1": 0.985781990521327,
+    "support": 106
+   },
+   {
+    "key": "canker",
+    "name_vi": "Loét lá, đốm viền vàng (canker)",
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 91
+   },
+   {
+    "key": "pink_disease",
+    "name_vi": "Nấm hồng",
+    "precision": 0.9591836734693877,
+    "recall": 0.9494949494949495,
+    "f1": 0.9543147208121827,
+    "support": 99
+   },
+   {
+    "key": "gummosis",
+    "name_vi": "Nứt thân chảy nhựa",
+    "precision": 0.9532710280373832,
+    "recall": 0.9807692307692307,
+    "f1": 0.966824644549763,
+    "support": 104
+   },
+   {
+    "key": "mealybug",
+    "name_vi": "Rệp sáp",
+    "precision": 0.98989898989899,
+    "recall": 0.98,
+    "f1": 0.9849246231155779,
+    "support": 100
+   },
+   {
+    "key": "fruit_rot",
+    "name_vi": "Thối trái",
+    "precision": 0.9726027397260274,
+    "recall": 1.0,
+    "f1": 0.9861111111111112,
+    "support": 71
+   },
+   {
+    "key": "sooty_mold",
+    "name_vi": "Bồ hóng",
+    "precision": 1.0,
+    "recall": 0.9519230769230769,
+    "f1": 0.9753694581280788,
+    "support": 104
+   },
+   {
+    "key": "yellow_leaf",
+    "name_vi": "Vàng lá",
+    "precision": 1.0,
+    "recall": 0.9803921568627451,
+    "f1": 0.9900990099009901,
+    "support": 102
+   }
+  ],
+  "confusion": {
+   "labels": [
+    "healthy",
+    "algal_spot",
+    "leaf_blight",
+    "anthracnose",
+    "phomopsis_spot",
+    "rhizoctonia_blight",
+    "thrips",
+    "stem_blight",
+    "canker",
+    "pink_disease",
+    "gummosis",
+    "mealybug",
+    "fruit_rot",
+    "sooty_mold",
+    "yellow_leaf"
+   ],
+   "names": [
+    "Lá khỏe",
+    "Đốm rong (tảo)",
+    "Cháy lá",
+    "Thán thư",
+    "Đốm lá Phomopsis",
+    "Cháy lá Rhizoctonia",
+    "Bọ trĩ",
+    "Đốm nâu, khô cành (stem blight)",
+    "Loét lá, đốm viền vàng (canker)",
+    "Nấm hồng",
+    "Nứt thân chảy nhựa",
+    "Rệp sáp",
+    "Thối trái",
+    "Bồ hóng",
+    "Vàng lá"
+   ],
+   "matrix": [
+    [
+     99,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     92,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     83,
+     2,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     178,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     84,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     78,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     69,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     104,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     91,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     94,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     102,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     98,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     71,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     99,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     100
+    ]
+   ]
+  },
+  "by_source": [
+   {
+    "source": "mendeley_v5",
+    "name": "Ảnh lá chụp cận (Mendeley bản 5)",
+    "n": 523,
+    "accuracy": 0.9789674952198852,
+    "f1_macro": 0.9809593794904609,
+    "outside_source": 3,
+    "accuracy_within_source": 0.9847036328871893
+   },
+   {
+    "source": "vinhlong",
+    "name": "Ảnh ngoài vườn (Vĩnh Long)",
+    "n": 949,
+    "accuracy": 0.9799789251844047,
+    "f1_macro": 0.9831762754377739,
+    "outside_source": 5,
+    "accuracy_within_source": 0.9831401475237092
+   }
+  ],
+  "ensemble_of_folds": {
+   "accuracy": 0.9816576086956522,
+   "precision_macro": 0.9836614870246986,
+   "recall_macro": 0.9818725775701237,
+   "f1_macro": 0.9825775575691599
+  },
+  "leaf6": {
+   "n": 523,
+   "deep": {
+    "accuracy": 0.9789674952198852,
+    "precision_macro": 0.9837864436325016,
+    "recall_macro": 0.9781833823164049,
+    "f1_macro": 0.9809593794904609
+   },
+   "classical": [
+    {
+     "key": "svm",
+     "model": "SVM (RBF)",
+     "accuracy": 0.8451242829827916,
+     "precision_macro": 0.8538936833497299,
+     "recall_macro": 0.8431074127401236,
+     "f1_macro": 0.8454276228210068,
+     "mcnemar": {
+      "only_deep_right": 74,
+      "only_classical_right": 4,
+      "p_value": 9.9631125455154e-18
+     }
+    },
+    {
+     "key": "logistic",
+     "model": "Hồi quy logistic",
+     "accuracy": 0.8145315487571702,
+     "precision_macro": 0.8192824325829253,
+     "recall_macro": 0.8133022446205725,
+     "f1_macro": 0.8151194797337862,
+     "mcnemar": {
+      "only_deep_right": 91,
+      "only_classical_right": 5,
+      "p_value": 1.6305707200610764e-21
+     }
+    },
+    {
+     "key": "hist",
+     "model": "Gradient Boosting",
+     "accuracy": 0.8565965583173997,
+     "precision_macro": 0.8608187481372798,
+     "recall_macro": 0.8541126766142937,
+     "f1_macro": 0.8558159017788873,
+     "mcnemar": {
+      "only_deep_right": 68,
+      "only_classical_right": 4,
+      "p_value": 4.620814601991648e-16
+     }
+    }
+   ]
+  }
+ },
+ "calibration": {
+  "temperature": 0.6441690198003455,
+  "ece_before": 0.10599234896590526,
+  "ece_after": 0.006383083234338652,
+  "bins": [
+   {
+    "low": 0.3333333333333333,
+    "high": 0.4,
+    "confidence": 0.3680379092693329,
+    "accuracy": 1.0,
+    "count": 1
+   },
+   {
+    "low": 0.4666666666666667,
+    "high": 0.5333333333333333,
+    "confidence": 0.4939213693141937,
+    "accuracy": 0.0,
+    "count": 5
+   },
+   {
+    "low": 0.5333333333333333,
+    "high": 0.6,
+    "confidence": 0.5398246645927429,
+    "accuracy": 0.5,
+    "count": 2
+   },
+   {
+    "low": 0.6,
+    "high": 0.6666666666666666,
+    "confidence": 0.6190445423126221,
+    "accuracy": 0.5,
+    "count": 4
+   },
+   {
+    "low": 0.6666666666666666,
+    "high": 0.7333333333333333,
+    "confidence": 0.6940879225730896,
+    "accuracy": 0.5,
+    "count": 4
+   },
+   {
+    "low": 0.7333333333333333,
+    "high": 0.8,
+    "confidence": 0.7686455249786377,
+    "accuracy": 0.6,
+    "count": 10
+   },
+   {
+    "low": 0.8,
+    "high": 0.8666666666666667,
+    "confidence": 0.837414026260376,
+    "accuracy": 0.8333333333333334,
+    "count": 6
+   },
+   {
+    "low": 0.8666666666666667,
+    "high": 0.9333333333333333,
+    "confidence": 0.8983464241027832,
+    "accuracy": 0.8421052631578947,
+    "count": 19
+   },
+   {
+    "low": 0.9333333333333333,
+    "high": 1.0,
+    "confidence": 0.9900192618370056,
+    "accuracy": 0.9915552427867699,
+    "count": 1421
+   }
+  ],
+  "bins_before": [
+   {
+    "low": 0.26666666666666666,
+    "high": 0.3333333333333333,
+    "confidence": 0.3019287884235382,
+    "accuracy": 1.0,
+    "count": 1
+   },
+   {
+    "low": 0.3333333333333333,
+    "high": 0.4,
+    "confidence": 0.37512242794036865,
+    "accuracy": 0.0,
+    "count": 4
+   },
+   {
+    "low": 0.4,
+    "high": 0.4666666666666667,
+    "confidence": 0.43233004212379456,
+    "accuracy": 0.3333333333333333,
+    "count": 6
+   },
+   {
+    "low": 0.4666666666666667,
+    "high": 0.5333333333333333,
+    "confidence": 0.5080559849739075,
+    "accuracy": 0.7142857142857143,
+    "count": 7
+   },
+   {
+    "low": 0.5333333333333333,
+    "high": 0.6,
+    "confidence": 0.5764593482017517,
+    "accuracy": 0.42857142857142855,
+    "count": 7
+   },
+   {
+    "low": 0.6,
+    "high": 0.6666666666666666,
+    "confidence": 0.6316391229629517,
+    "accuracy": 0.7777777777777778,
+    "count": 9
+   },
+   {
+    "low": 0.6666666666666666,
+    "high": 0.7333333333333333,
+    "confidence": 0.6978647708892822,
+    "accuracy": 0.8823529411764706,
+    "count": 17
+   },
+   {
+    "low": 0.7333333333333333,
+    "high": 0.8,
+    "confidence": 0.7743207216262817,
+    "accuracy": 0.8461538461538461,
+    "count": 26
+   },
+   {
+    "low": 0.8,
+    "high": 0.8666666666666667,
+    "confidence": 0.8463002443313599,
+    "accuracy": 1.0,
+    "count": 117
+   },
+   {
+    "low": 0.8666666666666667,
+    "high": 0.9333333333333333,
+    "confidence": 0.8947275280952454,
+    "accuracy": 0.9937304075235109,
+    "count": 1276
+   },
+   {
+    "low": 0.9333333333333333,
+    "high": 1.0,
+    "confidence": 0.940190315246582,
+    "accuracy": 1.0,
+    "count": 2
+   }
+  ]
+ },
+ "selective": {
+  "threshold": 0.76,
+  "target": 0.98,
+  "oof": {
+   "threshold": 0.76,
+   "coverage": 0.9812670299727521,
+   "accuracy": 0.9803887539048941,
+   "rejected_accuracy": 0.5,
+   "accepted": 5762,
+   "rejected": 110,
+   "accepted_errors": 113
+  },
+  "test": {
+   "threshold": 0.76,
+   "coverage": 0.9870923913043478,
+   "accuracy": 0.987611837577426,
+   "rejected_accuracy": 0.3684210526315789,
+   "accepted": 1453,
+   "rejected": 19,
+   "accepted_errors": 18
+  },
+  "curve": [
+   {
+    "threshold": 0.3,
+    "coverage": 1.0,
+    "accuracy": 0.9796195652173914,
+    "rejected_accuracy": null,
+    "accepted": 1472,
+    "rejected": 0,
+    "accepted_errors": 30
+   },
+   {
+    "threshold": 0.35,
+    "coverage": 1.0,
+    "accuracy": 0.9796195652173914,
+    "rejected_accuracy": null,
+    "accepted": 1472,
+    "rejected": 0,
+    "accepted_errors": 30
+   },
+   {
+    "threshold": 0.39999999999999997,
+    "coverage": 0.9993206521739131,
+    "accuracy": 0.9796057104010877,
+    "rejected_accuracy": 1.0,
+    "accepted": 1471,
+    "rejected": 1,
+    "accepted_errors": 30
+   },
+   {
+    "threshold": 0.44999999999999996,
+    "coverage": 0.9993206521739131,
+    "accuracy": 0.9796057104010877,
+    "rejected_accuracy": 1.0,
+    "accepted": 1471,
+    "rejected": 1,
+    "accepted_errors": 30
+   },
+   {
+    "threshold": 0.49999999999999994,
+    "coverage": 0.9972826086956522,
+    "accuracy": 0.9816076294277929,
+    "rejected_accuracy": 0.25,
+    "accepted": 1468,
+    "rejected": 4,
+    "accepted_errors": 27
+   },
+   {
+    "threshold": 0.5499999999999999,
+    "coverage": 0.9945652173913043,
+    "accuracy": 0.9836065573770492,
+    "rejected_accuracy": 0.25,
+    "accepted": 1464,
+    "rejected": 8,
+    "accepted_errors": 24
+   },
+   {
+    "threshold": 0.5999999999999999,
+    "coverage": 0.9945652173913043,
+    "accuracy": 0.9836065573770492,
+    "rejected_accuracy": 0.25,
+    "accepted": 1464,
+    "rejected": 8,
+    "accepted_errors": 24
+   },
+   {
+    "threshold": 0.6499999999999999,
+    "coverage": 0.9925271739130435,
+    "accuracy": 0.9842573579739904,
+    "rejected_accuracy": 0.36363636363636365,
+    "accepted": 1461,
+    "rejected": 11,
+    "accepted_errors": 23
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9904891304347826,
+    "accuracy": 0.98559670781893,
+    "rejected_accuracy": 0.35714285714285715,
+    "accepted": 1458,
+    "rejected": 14,
+    "accepted_errors": 21
+   },
+   {
+    "threshold": 0.7499999999999999,
+    "coverage": 0.9870923913043478,
+    "accuracy": 0.987611837577426,
+    "rejected_accuracy": 0.3684210526315789,
+    "accepted": 1453,
+    "rejected": 19,
+    "accepted_errors": 18
+   },
+   {
+    "threshold": 0.7999999999999998,
+    "coverage": 0.9823369565217391,
+    "accuracy": 0.9889349930843707,
+    "rejected_accuracy": 0.46153846153846156,
+    "accepted": 1446,
+    "rejected": 26,
+    "accepted_errors": 16
+   },
+   {
+    "threshold": 0.8499999999999999,
+    "coverage": 0.9796195652173914,
+    "accuracy": 0.9895977808599168,
+    "rejected_accuracy": 0.5,
+    "accepted": 1442,
+    "rejected": 30,
+    "accepted_errors": 15
+   },
+   {
+    "threshold": 0.8999999999999999,
+    "coverage": 0.9707880434782609,
+    "accuracy": 0.9916025192442267,
+    "rejected_accuracy": 0.5813953488372093,
+    "accepted": 1429,
+    "rejected": 43,
+    "accepted_errors": 12
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.9599184782608695,
+    "accuracy": 0.9915074309978769,
+    "rejected_accuracy": 0.6949152542372882,
+    "accepted": 1413,
+    "rejected": 59,
+    "accepted_errors": 12
+   }
+  ]
+ },
+ "robustness": {
+  "baseline": 0.9796195652173914,
+  "tests": [
+   {
+    "key": "dark",
+    "label": "Thiếu sáng",
+    "detail": "độ sáng còn 70% / 50% / 35%",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9782608695652174
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9714673913043478
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.9578804347826086
+     }
+    ]
+   },
+   {
+    "key": "bright",
+    "label": "Cháy sáng",
+    "detail": "độ sáng x1,3 / x1,6 / x2,0",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9755434782608695
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9605978260869565
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.8899456521739131
+     }
+    ]
+   },
+   {
+    "key": "blur",
+    "label": "Ảnh nhòe",
+    "detail": "Gauss sigma 1 / 2 / 3,5 px trên ảnh 320 px",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9775815217391305
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9558423913043478
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.7717391304347826
+     }
+    ]
+   },
+   {
+    "key": "noise",
+    "label": "Nhiễu hạt",
+    "detail": "nhiễu Gauss sigma 0,03 / 0,06 / 0,10",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9463315217391305
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.8016304347826086
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.38383152173913043
+     }
+    ]
+   },
+   {
+    "key": "jpeg",
+    "label": "Nén JPEG mạnh",
+    "detail": "chất lượng 40 / 20 / 10",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9605978260869565
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9245923913043478
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.8220108695652174
+     }
+    ]
+   },
+   {
+    "key": "cast",
+    "label": "Ám màu",
+    "detail": "lệch đỏ - xanh 10% / 20% / 30%",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9762228260869565
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9578804347826086
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.9157608695652174
+     }
+    ]
+   },
+   {
+    "key": "lowres",
+    "label": "Độ phân giải thấp",
+    "detail": "thu về 160 / 112 / 80 px rồi phóng lại",
+    "levels": [
+     {
+      "label": "nhẹ",
+      "accuracy": 0.9775815217391305
+     },
+     {
+      "label": "vừa",
+      "accuracy": 0.9721467391304348
+     },
+     {
+      "label": "nặng",
+      "accuracy": 0.9551630434782609
+     }
+    ]
+   }
+  ]
+ },
+ "attention": {
+  "fraction": 0.2,
+  "n": 1472,
+  "drop_top": 0.20307740569114685,
+  "drop_random": 0.02729886583983898,
+  "flip_top": 0.18342391304347827,
+  "flip_random": 0.021739130434782608
+ },
+ "cross_source": {
+  "backbone": "DINOv2 ViT-S/14",
+  "directions": [
+   {
+    "held_out": "vinhlong",
+    "held_out_name": "Ảnh ngoài vườn (Vĩnh Long)",
+    "n": 522,
+    "recall": 0.2049808429118774,
+    "most_confused": [
+     {
+      "key": "leaf_blight",
+      "name_vi": "Cháy lá",
+      "count": 253
+     },
+     {
+      "key": "stem_blight",
+      "name_vi": "Đốm nâu, khô cành (stem blight)",
+      "count": 103
+     },
+     {
+      "key": "pink_disease",
+      "name_vi": "Nấm hồng",
+      "count": 12
+     }
+    ]
+   },
+   {
+    "held_out": "mendeley_v5",
+    "held_out_name": "Ảnh lá chụp cận (Mendeley bản 5)",
+    "n": 401,
+    "recall": 0.24688279301745636,
+    "most_confused": [
+     {
+      "key": "leaf_blight",
+      "name_vi": "Cháy lá",
+      "count": 271
+     },
+     {
+      "key": "algal_spot",
+      "name_vi": "Đốm rong (tảo)",
+      "count": 22
+     },
+     {
+      "key": "phomopsis_spot",
+      "name_vi": "Đốm lá Phomopsis",
+      "count": 5
+     }
+    ]
+   }
+  ]
+ },
+ "onnx_parity": {
+  "n": 300,
+  "same_top1": 1.0,
+  "mean_abs_logit_diff": 0.000241016416111961
+ },
+ "quality_limits": {
+  "min_side": 224,
+  "sharpness_min": 18.64514193452454,
+  "brightness_min": 57.76089692382813,
+  "brightness_max": 170.88655273437456
+ },
+ "limits": [
+  "Tập kiểm thử lấy từ chính hai bộ dữ liệu dùng để huấn luyện (cùng vùng, cùng người chụp); con số ở đây chưa phải kết quả thử nghiệm tại vườn của doanh nghiệp.",
+  "14 trong 15 lớp chỉ có ở một nguồn ảnh, nên mô hình có thể dựa một phần vào kiểu ảnh thay vì triệu chứng; phép thử chéo nguồn cho lớp thán thư cho biết mức độ.",
+  "Không có lớp \"không phải sầu riêng\" hay \"bệnh khác\": ảnh nào cũng được xếp vào một trong 15 lớp. Ngưỡng tin cậy chỉ chặn được một phần các trường hợp này.",
+  "Nhãn của bộ Vĩnh Long được dùng nguyên như tác giả công bố; hai lớp (canker, stem blight) không nêu tác nhân gây bệnh và ảnh cho thấy triệu chứng trên lá.",
+  "Lớp thời tiết là hệ luật đặt theo tài liệu khuyến nông, chưa hiệu chỉnh bằng số liệu dịch bệnh thực tế và không tham gia vào xác suất của mô hình ảnh.",
+  "Công cụ hỗ trợ ra quyết định, không thay cán bộ bảo vệ thực vật và không kê thuốc."
+ ]
+}

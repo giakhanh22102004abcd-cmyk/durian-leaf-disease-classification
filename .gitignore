@@ -1,0 +1,32 @@
+# Môi trường và bộ đệm Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+
+# Dữ liệu tải về và sản phẩm trung gian (dựng lại bằng scripts/01_prepare_data.py)
+data/raw/
+data/processed/
+
+# Thư mục làm việc tạm
+.tmp/
+.taste-skill/
+shots/
+runs/
+checkpoints/
+wandb/
+
+# Cấu hình công cụ cá nhân và nội dung soạn cho Notion
+.claude/
+notion/
+
+# Tệp ghi tiến độ làm việc
+TIEN_DO.md
+
+# Gói bàn giao sang máy khác
+ban_giao/
+*.zip

@@ -1,0 +1,16 @@
+,healthy,algal_spot,leaf_blight,anthracnose,phomopsis_spot,rhizoctonia_blight,thrips,stem_blight,canker,pink_disease,gummosis,mealybug,fruit_rot,sooty_mold,yellow_leaf
+healthy,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+algal_spot,0,92,0,0,0,0,0,0,0,2,0,0,0,0,0
+leaf_blight,0,0,83,2,0,1,0,0,0,0,0,0,0,0,0
+anthracnose,0,0,2,178,1,0,0,1,0,0,0,0,0,0,0
+phomopsis_spot,0,0,1,0,84,0,0,0,0,0,0,0,0,0,0
+rhizoctonia_blight,0,0,0,1,0,78,0,0,0,0,0,1,0,0,0
+thrips,0,0,0,0,0,0,69,0,0,0,0,0,0,0,0
+stem_blight,0,0,0,2,0,0,0,104,0,0,0,0,0,0,0
+canker,0,0,0,0,0,0,0,0,91,0,0,0,0,0,0
+pink_disease,0,1,0,0,0,0,0,0,0,94,4,0,0,0,0
+gummosis,0,0,0,0,0,0,0,0,0,2,102,0,0,0,0
+mealybug,0,0,0,0,0,0,0,0,0,0,0,98,2,0,0
+fruit_rot,0,0,0,0,0,0,0,0,0,0,0,0,71,0,0
+sooty_mold,0,0,0,0,0,3,1,0,0,0,1,0,0,99,0
+yellow_leaf,1,0,0,1,0,0,0,0,0,0,0,0,0,0,100

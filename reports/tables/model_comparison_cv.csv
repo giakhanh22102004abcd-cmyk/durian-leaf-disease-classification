@@ -1,0 +1,10 @@
+track,model,family,f1_mean,f1_std,selected
+leaf6,SVM (RBF) trên 674 đặc trưng thủ công,Học máy cổ điển,0.8289410043952348,0.0227641295001681,False
+leaf6,Logistic Regression trên 674 đặc trưng thủ công,Học máy cổ điển,0.8168737425160447,0.0176726089645379,False
+leaf6,Hist Gradient Boosting trên 674 đặc trưng thủ công,Học máy cổ điển,0.8484530446359889,0.0165304624572031,False
+all15,DINOv2 ViT-S/14 đóng băng + hồi quy logistic,Học máy trên đặc trưng học sâu,0.9284862067702914,0.0074118349994507,False
+leaf6,DINOv2 ViT-S/14 đóng băng + hồi quy logistic,Học máy trên đặc trưng học sâu,0.9281936552019318,0.0096128108520395,False
+all15,ConvNeXt-Tiny đóng băng + hồi quy logistic,Học máy trên đặc trưng học sâu,0.9400585590675952,0.00857024805569,False
+leaf6,ConvNeXt-Tiny đóng băng + hồi quy logistic,Học máy trên đặc trưng học sâu,0.9338203629228976,0.0101588938090695,False
+all15,ConvNeXt-Tiny tinh chỉnh toàn mạng,Học sâu,0.9714241735321284,0.004178243169564366,True
+leaf6,"ConvNeXt-Tiny tinh chỉnh (mô hình 15 lớp, chấm trên ảnh lá)",Học sâu,0.9636789460117811,0.007435112246488266,False

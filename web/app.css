@@ -1,0 +1,414 @@
+/* app.css: the product's own UI inside the kit's frames (system.css owns the page: heights, edges, type, nav, footer).
+   Every colour is a kit token, one of the three status tones or the window's own white.
+   Every section under the first screen is one pair: the words on the left, the photograph, the chart or the tool's
+   own panel on the right, both on the page's two lines.
+   No block scrolls inside itself: from 1280 x 860 a section is one fixed screen and every list in it is paged;
+   below that the sections grow with their content. */
+:root {
+  --ok: #17703f; --ok-bg: #dcefe3; --warn: #8a5300; --warn-bg: #f8e7c6; --bad: #a3271b; --bad-bg: #f6dbd7;
+  --soft: #40454e;   /* sentence-length secondary text: 7:1 and more on both light grounds */
+  --tint: #dcdee1; --info-bg: #d5d9f1;   /* opaque tints: a chip, the track of a bar, a quiet box */
+  --win: #ffffff; --win-ink: #14161a; --win-muted: #5b6068; --win-line: rgb(0 0 0 / .09);
+}
+.ground-inverse { --ok: #7ad3a0; --ok-bg: #143322; --warn: #efc46f; --warn-bg: #3b2b0a; --bad: #ff9f96; --bad-bg: #431714; --soft: #a9aaad; --tint: #262729; --info-bg: #262729; }
+.noscript { margin: 0; padding: 12px 24px; text-align: center; }
+
+/* ---------- shared pieces */
+.ph-h { font: 600 15px/1.35 var(--font-text); letter-spacing: 0; margin: 0; }
+.note { color: var(--soft); font-size: var(--t-small); line-height: 1.5; margin: 0; }
+.err { color: var(--bad); background: var(--bad-bg); border-radius: var(--r-sm); padding: 10px 12px; font-size: var(--t-small); line-height: 1.45; margin: 0; }
+.err[hidden] { display: none; }
+.fld { display: grid; gap: 4px; min-width: 0; }
+.fld__l { font: 500 13px/1.3 var(--font-text); color: var(--soft); margin: 0; }
+.sel { height: 40px; width: 100%; min-width: 0; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: 400 15px/1 var(--font-text); }
+/* a text button: no fill, no border (the page has two button looks, the kit's primary and secondary) */
+.lk { appearance: none; display: inline-flex; align-items: center; border: 0; background: none; padding: 0; min-height: 32px; color: var(--accent); font: 500 13px/1.2 var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lk:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.lk[hidden] { display: none; }
+.err .lk { margin-left: 8px; color: inherit; }
+:is(.sel, .lk, .seg__b, .thumb, .chipb, .shot__b, .rsn > summary):focus-visible, .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot__b:focus-visible { outline-offset: -3px; outline-color: #fff; }
+.chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font: 500 12px/1 var(--font-text); white-space: nowrap; background: var(--tint); color: var(--ink); }
+.chip--ok { background: var(--ok-bg); color: var(--ok); }
+.chip--warn { background: var(--warn-bg); color: var(--warn); }
+.chip--bad { background: var(--bad-bg); color: var(--bad); }
+.chip--info { background: var(--info-bg); color: var(--accent); }
+.is-busy { opacity: .55; transition: opacity .2s; }
+/* a list with its dots: the dot is drawn before the line, the words start on the list's own edge */
+.dots { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; }
+.dots > li { display: flex; gap: 10px; align-items: flex-start; }
+.dots > li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: .62em; border-radius: 50%; background: currentColor; }
+.meter { position: relative; height: 8px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+.meter > i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--ink); }
+.meter--ok > i { background: var(--ok); } .meter--warn > i { background: var(--warn); } .meter--bad > i { background: var(--bad); }
+.meter-th { position: relative; }
+.meter-th > b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); border-radius: 2px; }
+.pager { display: flex; align-items: center; gap: var(--s-4); min-height: 32px; font-size: 13px; line-height: 1.2; color: var(--soft); font-variant-numeric: tabular-nums; flex: none; }
+.pager[hidden] { display: none; }
+/* a chart drawn at the size its box really has */
+.chartbox { position: relative; min-width: 0; }
+.chartbox > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.chart text { font: 400 11px/1 var(--font-text); fill: var(--muted); }
+.chart .lbl { fill: var(--ink); font-weight: 500; }
+.chart .big { font-size: 12px; }
+/* a photograph in its frame: whole, never cut, and never drawn larger than its own pixels allow
+   (app.js writes the picture's real size on it) */
+.ph { position: relative; min-width: 0; min-height: 0; border-radius: var(--r-md); overflow: hidden; background: #14161a; }
+.ph > img { position: absolute; inset: 0; margin: auto; width: min(100%, calc(var(--nw, 2400) * 1.3px)); height: min(100%, calc(var(--nh, 2400) * 1.3px)); object-fit: contain; }
+.ph > img[hidden], .tw__photo img[hidden] { display: none; }
+.ph > .note { position: absolute; inset: auto 0 0 0; padding: 12px 16px; color: #fff; background: #14161a; }
+/* the tool's own white panels (the window on the first screen, the questions) */
+.tw, .ask { background: var(--win); color: var(--win-ink);
+  --bg: #ffffff; --ink: var(--win-ink); --muted: var(--win-muted); --soft: #40454e; --line: var(--win-line); --line-strong: rgb(0 0 0 / .18); --accent: var(--p-accent); --tint: #ececed; --info-bg: #e4e6fc; }
+
+/* ---------- the pairs: the words on the left, the visual on the right */
+.sp__t { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; min-height: 0; }
+.sp__t > * { flex: none; }
+.sp__t p { margin: 0; }
+.sp__v { min-width: 0; min-height: 0; }
+/* fixed screens from 1280 x 860, growing with their content below that */
+@media (min-width: 1280px) and (min-height: 860px) {
+  .fill.grid { grid-template-rows: minmax(0, 1fr); }
+}
+@media (max-width: 1279px), (max-height: 859px) {
+  main > section:not(.hero) > .wrap > .fill { flex: 1 0 auto; }
+  .sp__v { min-height: 420px; }
+}
+@media (min-width: 1280px) and (max-height: 859px) {
+  main > section:not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  main > section:not(.hero) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+/* ---------- hero: the live tool is the window of the collage */
+.hero__proof { font-size: var(--t-small); color: var(--soft); }
+.hero__proof b { font-weight: 500; color: var(--ink); }
+.hero__art { container: art / size; background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.hero__art.is-drag { outline: 3px dashed var(--accent); outline-offset: -10px; }
+/* the window ends inside the frame (it is a tool, every row of it is used), cut only at its right margin */
+.hero__art > .ly-piece--main.tw { bottom: var(--s-6); display: flex; flex-direction: column; }
+.tw { border-radius: 12px; font: 400 14px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 30px 70px -30px rgb(0 0 0 / .45); }
+.tw__bar { flex: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--win-line); font-size: 13px; color: var(--win-muted); }
+.tw__dots { display: flex; gap: 6px; } .tw__dots i { width: 10px; height: 10px; border-radius: 50%; background: #dcdfe2; }
+.tw__status { margin-left: auto; margin-right: var(--ly-cut-room); color: var(--p-accent); font-weight: 500; }
+.tw__body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; padding-right: calc(var(--ly-cut-room) + 4px); }
+.tw__body > * { flex: none; }
+.tw .fld__l { font-size: 12px; color: var(--win-muted); }
+.tw__samples { display: grid; gap: 6px; }
+/* any number of samples (the list comes from the API): app.js sets --cols so that every row is full or nearly full */
+.thumbs { --max-cols: 8; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr)); gap: 8px; }
+.thumb { min-width: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #e9ecef; cursor: pointer; position: relative; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
+.thumb:hover img { transform: scale(1.06); }
+.thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--p-accent); }
+.tw__error { margin: 0; color: var(--bad); background: var(--bad-bg); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+.tw__error[hidden] { display: none; }
+.tw__body > .tw__stage { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.tw__photo { aspect-ratio: 1; max-height: 100%; border-radius: 8px; overflow: hidden; }
+.tw__photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tw__hint { margin: 0; font-size: 13px; line-height: 1.45; color: var(--soft); overflow-wrap: anywhere; }
+.vc { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.vc p { margin: 0; }
+.vc__name { font: 600 19px/1.25 var(--font-text); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.vc__top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.vc__pl { font-size: 12px; color: var(--win-muted); font-variant-numeric: tabular-nums; }
+.vc__adv { font-size: 14px; font-weight: 600; line-height: 1.35; padding-top: 6px; border-top: 1px solid var(--win-line); }
+.vc__sub { font-size: 13px; line-height: 1.4; color: var(--soft); }
+.vc__more { justify-self: start; font-size: 13px; font-weight: 500; color: var(--p-accent); text-underline-offset: 3px; }
+.vc.is-fail .vc__more { visibility: hidden; }
+/* a narrow frame: the hint and the weather line wait for a wider screen */
+@container art (max-width: 599px) { .tw__hint, .vc__sub { display: none; } }
+/* a low, wide frame (a tablet held upright): the controls on the left, the photograph and the verdict on the right */
+@container art (max-height: 579px) {
+  .tw__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 12px 16px; }
+  .tw .fld { grid-column: 1; grid-row: 1; }
+  .tw__samples { grid-column: 1; grid-row: 2; }
+  .tw__error { grid-column: 1; grid-row: 3; align-self: start; }
+  .tw__body > .tw__stage { grid-column: 2; grid-row: 1 / span 3; }
+  .tw__hint { display: none; }
+  .thumbs { --max-cols: 4; }
+}
+@container art (max-height: 579px) and (max-width: 599px) { .tw__photo { display: none; } .tw__body > .tw__stage { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- result (#ket-qua): the disease in plain words and how soon on the left; the photograph on the right */
+.vd { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.vd__name { font: 600 28px/1.2 var(--font-display); letter-spacing: -0.015em; }
+.vd__top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.vd__pct { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.vd .act__g { margin-top: 4px; }
+.vd__why, .vd__true { font-size: 14px; line-height: 1.45; }
+.vd__true { color: var(--soft); margin-top: 4px; }
+.vd__harm { font: 600 16px/1.4 var(--font-text); margin-top: 4px; }
+.vd__say { font-size: 15px; line-height: 1.5; }
+.act { display: grid; gap: 10px; align-content: start; }
+/* how soon: one box in the tone of the urgency */
+.act__pri { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--tint); }
+.act__pri b { font: 600 18px/1.25 var(--font-text); }
+.act__pri span { font-size: 14px; line-height: 1.4; }
+.act--p1 .act__pri { background: var(--bad-bg); color: var(--bad); }
+.act--p2 .act__pri { background: var(--warn-bg); color: var(--warn); }
+.act--p3 .act__pri { background: var(--info-bg); color: var(--accent); }
+.act--p4 .act__pri { background: var(--ok-bg); color: var(--ok); }
+.act--p0 .act__pri { background: var(--ink); color: var(--bg); }
+.act__g { display: grid; gap: 2px; }
+.act__l { font: 600 14px/1.4 var(--font-text); color: var(--ink); margin: 0; }
+.act__t { font-size: 15px; line-height: 1.5; }
+.act__go { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.rs__side.is-tight { gap: var(--s-3); }
+.rs__side.is-tight .act { gap: 8px; }
+.rs__side.is-tight :is(.act__t, .dots, .vd__why, .vd__true, .vd__say) { font-size: 14px; line-height: 1.4; }
+.rs__side.is-tighter .vd__name { font-size: 22px; } .rs__side.is-tighter :is(.act__t, .dots, .vd__why, .vd__true, .vd__say) { font-size: 13px; }
+.rs__side.is-tighter .act__pri { padding: 8px 12px; } .rs__side.is-tighter .act__pri b { font-size: 16px; }
+.rs__side.is-tighter { gap: var(--s-2); } .rs__side.is-tighter .vd { gap: 4px; } .rs__side.is-tighter .act { gap: 6px; }
+.rs__side.is-min .vd__true { display: none; }
+/* a wide screen: the answer is read from across the desk, so it is set a size up (the tight steps still pull it in) */
+@media (min-width: 1024px) {
+  .rs__side:not(.is-tight, .is-tighter) .vd { gap: 10px; }
+  .rs__side:not(.is-tight, .is-tighter) .vd__name { font-size: 36px; line-height: 1.15; }
+  .rs__side:not(.is-tight, .is-tighter) .vd__harm { font-size: 18px; }
+  .rs__side:not(.is-tight, .is-tighter) :is(.vd__why, .vd__say, .act__t) { font-size: 16px; line-height: 1.5; }
+  .rs__side:not(.is-tight, .is-tighter) .act__pri b { font-size: 20px; }
+  .rs__side:not(.is-tight, .is-tighter) .act__pri span { font-size: 15px; }
+}
+.rs__see { display: flex; flex-direction: column; gap: var(--s-3); }
+.seg { align-self: flex-start; flex: none; display: grid; grid-auto-flow: column; gap: 2px; padding: 2px; border-radius: 8px; background: var(--tint); }
+.seg__b { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--soft); font: 500 13px/1.2 var(--font-text); cursor: pointer; }
+.seg__b[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.seg__b:disabled { opacity: .6; cursor: not-allowed; }
+.rs__see > .ph { flex: 1 1 0; }
+
+/* ---------- why (#vi-sao): the reasons weighed, the likeliest first, on the left; what the grower says about the orchard on the right */
+.wy__head { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: var(--s-4); align-items: start; }
+.wy__thumb { display: block; width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #14161a; }
+.wy__n { font: 600 22px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.wy__say { font-size: 15px; line-height: 1.45; margin-top: 4px; }
+.wy__note { font-size: 13px; line-height: 1.45; color: var(--soft); }
+.used { display: grid; gap: 6px; }
+.used__l { font: 600 14px/1.4 var(--font-text); }
+.used__r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; line-height: 1.3; }
+.used__s { color: var(--soft); }
+.used .chip { white-space: normal; height: auto; min-height: 24px; padding: 4px 10px; line-height: 1.25; }
+.rsns { display: grid; border-bottom: 1px solid var(--line-strong); }
+.rsn { border-top: 1px solid var(--line-strong); }
+.rsn > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 0; cursor: pointer; }
+.rsn > summary::-webkit-details-marker { display: none; }
+.rsn__t { font: 600 15px/1.3 var(--font-text); }
+.rsn__i { margin-left: auto; display: inline-flex; color: var(--soft); transition: transform .2s var(--ease); }
+.rsn[open] .rsn__i { transform: rotate(180deg); }
+.rsn__b { display: grid; gap: 4px; padding: 0 0 12px; font-size: 14px; line-height: 1.45; }
+.rsn__b b, .rsn__fit { font-weight: 600; }
+.rsn.is-unlikely :is(.rsn__t, .rsn__b) { color: var(--soft); font-weight: 400; }
+.rsn.is-unlikely .rsn__t { font-weight: 500; }
+.wy__why.is-tight { gap: var(--s-3); }
+.wy__why.is-tight .rsn__b { font-size: 13px; line-height: 1.4; }
+.wy__why.is-tight .wy__say { font-size: 14px; }
+.wy__why.is-tighter .wy__note { display: none; }
+.wy__why.is-tighter .rsn > summary { min-height: 34px; padding: 4px 0; }
+/* the questions: a panel of the tool, like the window on the first screen */
+.ask { display: flex; flex-direction: column; gap: var(--s-3); padding: 20px; border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+.ask > * { flex: none; }
+.ask p { margin: 0; }
+.ask__h { font: 600 17px/1.3 var(--font-text); }
+.qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-content: start; margin-top: var(--s-2); }
+.q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q[hidden] { display: none; }
+.q__t { padding: 0; margin-bottom: 6px; font: 600 14px/1.35 var(--font-text); color: var(--ink); }
+.q__o { display: flex; flex-wrap: wrap; gap: 6px; }
+/* one choice: a real radio input laid over its pill, so the keyboard and a screen reader get a radio group */
+.opt { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font: 500 13px/1.25 var(--font-text); color: var(--ink); }
+.opt input { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); margin: 0; opacity: 0; cursor: pointer; }
+.opt:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.qs__nav { margin-top: auto; display: flex; align-items: center; gap: var(--s-4); font-size: 13px; line-height: 1.2; color: var(--soft); font-variant-numeric: tabular-nums; }
+.qs__nav:has(#qs-more[hidden]) { display: none; }
+
+/* ---------- what to do (#nen-lam): how soon, the steps in order and the signs on the left; a photograph to compare with on the right */
+.dn__do .act__g { gap: 6px; }
+.dn__wx { line-height: 1.5; }
+.dn__src { font-size: 13px; color: var(--soft); }
+/* the steps: a number in a ring before each, so the order reads at a glance */
+.dn__ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: step; font-size: 17px; line-height: 1.45; }
+.dn__ol > li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; }
+.dn__ol > li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -1px; border-radius: 50%; border: 1px solid var(--line-strong); font: 600 14px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.dn__signs .act__t, .dn__wx { font-size: 16px; }
+.dn__do.is-tight { gap: var(--s-3); }
+.dn__do.is-tight .dn__ol { font-size: 15px; gap: 6px; } .dn__do.is-tight :is(.dn__signs .act__t, .dn__wx) { font-size: 15px; }
+.dn__do.is-tighter :is(.dn__ol, .act__t, .dn__wx) { font-size: 14px; line-height: 1.4; }
+.dn__do.is-tighter .act__pri { padding: 8px 12px; }
+.dn__do.is-min .dn__signs { display: none; }
+
+/* ---------- the five questions (#quy-trinh): the questions on the left; the photograph with the places the tool looked at on the right */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.flow__s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 4px var(--gutter); align-content: start; padding: 10px 0; border-top: 1px solid var(--line-strong); min-width: 0; }
+.flow__s:first-child { border-top: 0; padding-top: 0; }
+.flow__top { grid-column: 1; display: grid; grid-template-columns: 32px minmax(0, 1fr) 20px; gap: 8px; align-items: center; }
+.flow__h { font: 600 16px/1.25 var(--font-text); letter-spacing: 0; }
+.flow__i { width: 20px; height: 20px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.flow__i circle { stroke: var(--line-strong); }
+.flow__i path { display: none; }
+.flow__s.is-ok .flow__i circle { fill: var(--ok-bg); stroke: var(--ok); }
+.flow__s.is-ok .flow__i .i-ok { display: block; stroke: var(--ok); }
+.flow__s.is-no .flow__i circle { fill: var(--warn-bg); stroke: var(--warn); }
+.flow__s.is-no .flow__i .i-no { display: block; stroke: var(--warn); }
+.flow__r { grid-column: 1; font: 600 15px/1.35 var(--font-text); }
+.flow__c { grid-column: 2; grid-row: 1 / span 3; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.flow__c b { font-weight: 600; }
+.flow__x { grid-column: 1; display: grid; gap: 4px; align-content: start; }
+.flow__x:empty { display: none; }
+.flow__x .x-note { font-size: 13px; line-height: 1.4; color: var(--soft); }
+.flow__x .x-note.is-no { color: var(--warn); font-weight: 500; }
+.flow__x .meter-th { margin: 5px 0; }
+.flow.is-tight .flow__x { display: none; }
+.flow.is-tighter .flow__s { padding: 7px 0; } .flow.is-tighter .flow__c { font-size: 13px; line-height: 1.4; } .flow.is-tighter .flow__r { font-size: 14px; }
+
+/* ---------- weather (#thoi-tiet, the dark band): the region's weather in words on the left, day by day on the right */
+.wx__now { display: grid; gap: 6px; }
+.wx__now p, .wx__next p { font-size: 15px; line-height: 1.5; }
+.wx__now .wx__say { font: 500 20px/1.35 var(--font-display); letter-spacing: -0.01em; }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); }
+.facts:empty, .wx__next:empty { display: none; }
+.facts > div { display: grid; gap: 2px; align-content: start; padding-top: var(--s-2); border-top: 1px solid var(--line-strong); }
+.facts dt { font-size: 13px; line-height: 1.35; color: var(--soft); }
+.facts dd { margin: 0; font: 500 20px/1.25 var(--font-text); font-variant-numeric: tabular-nums; }
+.wx__next { display: grid; gap: 4px; }
+.wx__side.is-tight { gap: var(--s-3); }
+.wx__side.is-tight :is(.wx__now p:not(.wx__say), .wx__next p) { font-size: 14px; line-height: 1.45; }
+.wx__side.is-tighter .facts dd { font-size: 17px; } .wx__side.is-tighter .wx__now .wx__say { font-size: 18px; }
+.wx__side.is-min .wx__next { display: none; }
+
+/* ---------- which disease spreads now (#ap-luc): the disease in words on the left, one bar per disease on the right */
+.pr__chart .row { cursor: pointer; }
+.pr__lead { font-size: 15px; line-height: 1.5; }
+.pr__d { display: grid; gap: 8px; align-content: start; }
+.pr__d p { font-size: 15px; line-height: 1.5; }
+.pr__d .pr__n { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.pr__lv { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.pr__honest { font-size: 15px; line-height: 1.5; color: var(--ink); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+.pr__side.is-tight { gap: var(--s-3); } .pr__side.is-tight :is(.pr__d p, .pr__honest, .pr__lead) { font-size: 14px; line-height: 1.45; }
+.pr__side.is-tighter :is(.pr__d p, .pr__honest, .pr__lead) { font-size: 13px; } .pr__side.is-tighter .pr__d .pr__n { font-size: 20px; }
+.pr__side.is-min .pr__d .act__g { display: none; }
+
+/* ---------- orchard scan (#quet-vuon): the controls and the tasks on the left, the sheet of photographs on the right */
+.bt__lead { font-size: 15px; line-height: 1.5; }
+.prog { display: grid; gap: 6px; }
+.prog__bar { height: 8px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+.prog__bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width .25s linear; }
+.prog__t { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 13px; line-height: 1.3; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bt__sum { font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.bt__sum[hidden] { display: none; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; min-height: 0; }
+.bt__side > .tasks { flex: 1 1 0; }
+.task { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line-strong); font-size: 14px; line-height: 1.4; }
+.task:first-child { border-top: 0; padding-top: 0; }
+.task__n { font-weight: 600; }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--ink); }
+.dot--p1 { background: var(--bad); } .dot--p2 { background: var(--warn); } .dot--p3 { background: var(--accent); } .dot--p4 { background: var(--ok); }
+.task__c { font-variant-numeric: tabular-nums; color: var(--soft); white-space: nowrap; }
+.task__a { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.bt__see { display: flex; flex-direction: column; gap: var(--s-2); border-radius: var(--r-md); }
+.bt__see.is-drag { outline: 3px dashed var(--accent); outline-offset: 6px; }
+/* the photographs of the pass, cut to fill their places; the name of each stands on its foot */
+.sheet { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); grid-template-rows: repeat(var(--r, 3), minmax(var(--rowmin, 0px), 1fr)); gap: 8px; }
+.shot { position: relative; min-width: 0; min-height: 0; border-radius: var(--r-sm); overflow: hidden; }
+.shot__b { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; text-align: left; font: inherit; }
+.shot__b img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
+.shot__b:hover img { transform: scale(1.03); }
+.shot__o { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: 6px 8px; background: #14161a; color: #fff; font-size: 12px; line-height: 1.3; }
+.shot__o b { font-weight: 600; overflow-wrap: anywhere; }
+.shot__o i { font-style: normal; font-variant-numeric: tabular-nums; }
+.shot.is-err .shot__o { background: #431714; }
+.shot.is-wait img, .shot.is-run img { opacity: .5; }
+
+/* ---------- how right the tool is (#do-dung): three figures and what the tool is not on the left; a hundred test photographs as squares on the right */
+.tr__stats { margin: 0; display: grid; }
+.tr__stats > div { display: grid; grid-template-columns: calc((100% - 5 * var(--gutter)) / 3 + var(--gutter)) minmax(0, 1fr); gap: var(--gutter); align-items: center; padding: var(--s-3) 0; border-top: 1px solid var(--line-strong); }
+.tr__stats > div:first-child { border-top: 0; padding-top: 0; }
+.tr__stats dd { grid-column: 1; grid-row: 1; margin: 0; font-size: 32px; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tr__stats dt { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 1.45; }
+.tr__notes { gap: 6px; }
+.tr__side.is-tight { gap: var(--s-3); } .tr__side.is-tight :is(.tr__notes, .tr__stats dt) { font-size: 14px; line-height: 1.45; }
+.tr__side.is-tighter .tr__stats dd { font-size: 26px; } .tr__side.is-tighter .tr__stats > div { padding: var(--s-2) 0; } .tr__side.is-tighter .tr__notes { font-size: 13px; gap: 4px; }
+
+/* ---------- the diseases the tool knows (#cac-benh): the choice and the disease's sheet on the left, its photograph on the right */
+.cls__lead { font-size: 15px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipb { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 500 13px/1 var(--font-text); cursor: pointer; }
+.chipb[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cls__d { display: grid; gap: var(--s-3); align-content: start; }
+.cls__d p { font-size: 15px; line-height: 1.5; }
+.cls__d .cls__n { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.01em; }
+.cls__d .cls__en { font-size: 14px; color: var(--soft); }
+.cls__side.is-tight { gap: var(--s-3); } .cls__side.is-tight .cls__d { gap: var(--s-2); } .cls__side.is-tight .cls__d :is(p, .dots) { font-size: 14px; line-height: 1.45; }
+.cls__side.is-tighter .cls__d :is(p, .dots) { font-size: 13px; line-height: 1.4; } .cls__side.is-tighter .cls__d .cls__n { font-size: 20px; }
+.cls__side.is-min .act__g:has(.cls__why) { display: none; }
+
+/* ---------- the footer's credit is one line */
+.footer__legal > span { line-height: 1.5; }
+@media (min-width: 1280px) { .footer__legal > span { white-space: nowrap; } }
+/* a small laptop (1024-1339): six words need about 1310px beside the button, so below that the last two step out
+   of the bar; both stay one hover away in the "Chẩn đoán" menu, and the phone menu (under 1024) still lists all six */
+@media (min-width: 1024px) and (max-width: 1339px) { .nav__item--wide { display: none; } }
+
+/* ---------- growing sections (under 1280 wide or under 860 tall) */
+@media (max-width: 1279px), (max-height: 859px) {
+  .sheet { --rowmin: 120px; }
+  .bt__side > .tasks { flex: none; }
+}
+/* a tablet held upright (700 to 1023 wide): the pairs still stand side by side */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .sp > .sp__t { grid-column: 1 / span 6; }
+  .sp > .sp__v { grid-column: 7 / span 6; min-height: 56vh; min-height: 56svh; }
+  .qs { grid-template-columns: minmax(0, 1fr); }
+  .tr__stats > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .tr__stats dd, .tr__stats dt { grid-column: 1; grid-row: auto; }
+  .flow__s { grid-template-columns: minmax(0, 1fr); }
+  .flow__c { grid-column: 1; grid-row: auto; }
+  .flow__x { display: none; }
+}
+/* stacked (under 700 wide): the words, then the visual, which reaches the foot of its section */
+@media (max-width: 699px) {
+  .sp { grid-template-rows: auto minmax(0, 1fr); }
+  .sp__v { min-height: 340px; }
+  .rs__see > .ph { flex: 1 1 auto; min-height: 300px; }
+}
+@media (max-width: 639px) {
+  #ket-qua, #vi-sao, #nen-lam, #quy-trinh, #thoi-tiet, #ap-luc, #quet-vuon, #do-dung, #cac-benh { --hm: 2; }
+  .lk, .seg__b, .chipb { min-height: 44px; min-width: 44px; justify-content: center; }
+  .chipb { height: 44px; padding: 0 14px; }
+  .sel { height: 44px; }
+  .pager { min-height: 44px; }
+  /* why: the questions one under the other, three at a time */
+  .ask { padding: 16px; }
+  .qs { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .opt { min-height: 44px; min-width: 44px; padding: 6px 14px; font-size: 14px; }
+  .rsn > summary { min-height: 44px; }
+  .wy__n { font-size: 20px; }
+  .vd__name { font-size: 24px; }
+  .tr__stats > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .tr__stats dd, .tr__stats dt { grid-column: 1; grid-row: auto; }
+  /* the five questions */
+  .flow__s { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; }
+  .flow__c { grid-column: 1; grid-row: auto; }
+  /* the scan */
+  .shot__o { padding: 5px 6px; }
+  /* the hero on a phone: the window stands whole in its frame; the photograph and the full verdict are the next screen */
+  .hero__proof { display: none; }
+  .hero__art { container-type: inline-size; flex: 1 0 auto; min-height: 0; }
+  .hero__art > .ly-piece--main.tw { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin: 12px; }
+  .tw__bar, .tw__hint, .tw__photo, .vc__sub, .vc__pl, .vc__more { display: none; }
+  .tw .fld__l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tw__body { flex: none; padding: 12px; gap: 8px; }
+  .thumbs { --max-cols: 6; gap: 6px; min-height: 94px; }
+  .thumbs > :nth-child(n + 13) { display: none; }
+  .tw__body > .tw__stage { flex: none; display: block; }
+  .vc { gap: 4px; }
+  .vc__name { font-size: 17px; }
+  .vc__adv { padding-top: 0; border-top: 0; font-size: 13px; }
+  /* the footer on a phone: one screen, the three link columns side by side under the name */
+  .footer .closing__links .footer__lede { display: none; }
+  .footer .closing__links > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  .footer .closing__links > .grid > .stack-4 { grid-column: 1 / -1; }
+  .footer .closing__links .footer__col { grid-column: auto / span 1; }
+  .footer .closing__links .footer__col h3 { font-size: 12px; }
+}
+@media (max-width: 359px) { .thumbs { --max-cols: 4; } }
+@media (prefers-reduced-motion: reduce) { .thumb img, .shot__b img, .prog__bar i, .is-busy { transition: none; } }

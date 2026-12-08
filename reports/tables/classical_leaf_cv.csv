@@ -1,0 +1,4 @@
+model,best_params,cv_f1_macro_mean,cv_f1_macro_std,n_features
+SVM (RBF),{'C': 10.0},0.8289410043952348,0.0227641295001681,674
+Logistic Regression,{'C': 1.0},0.8168737425160447,0.01767260896453799,674
+Hist Gradient Boosting,{'learning_rate': 0.1},0.8484530446359889,0.01653046245720315,674
