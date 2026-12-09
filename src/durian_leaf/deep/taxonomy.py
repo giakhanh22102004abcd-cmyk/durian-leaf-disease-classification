@@ -1,7 +1,10 @@
-"""Hệ nhãn thống nhất 15 lớp của hai bộ dữ liệu.
+"""Hệ nhãn thống nhất 16 lớp của bốn bộ dữ liệu.
 
 - ``mendeley_v5``: sáu lớp lá (Bình Phước, Tiền Giang) - bộ dữ liệu của phiên bản 1, bản phát hành 5.
 - ``vinhlong``: mười lớp bệnh / sâu hại chụp ngoài vườn (Vĩnh Long).
+- ``durianldd`` và ``vndurleaf`` (thêm ở phiên bản 3, xem ``deep.external``): lá trên cây ở vườn Đông Nam Bộ và
+  lá hái đặt trên nền trơn. DurianLDD mang thêm lớp thứ 16, rầy nhảy (``psyllid``). Mô hình bản 2 chỉ biết 15
+  lớp đầu (``V2_CLASS_KEYS``); thứ tự 15 lớp đầu không đổi để chỉ số lớp của bản 2 vẫn đúng.
 
 Hai bộ chỉ có **một** lớp chung: thán thư (``Leaf_Colletotrichum`` và ``Anthracnose`` cùng do nấm
 *Colletotrichum* gây ra) nên được gộp thành một lớp. Mười bốn lớp còn lại mỗi lớp chỉ đến từ một nguồn -
@@ -15,6 +18,8 @@ from dataclasses import dataclass
 
 SOURCE_LEAF = "mendeley_v5"
 SOURCE_FIELD = "vinhlong"
+SOURCE_LDD = "durianldd"
+SOURCE_VND = "vndurleaf"
 
 
 @dataclass(frozen=True)
@@ -120,12 +125,22 @@ CLASSES: tuple[DiseaseClass, ...] = (
         "Lá vàng đồng loạt, rụng dần, đọt kém phát triển; thường gắn với rễ bị thối hoặc úng.",
         "Kiểm tra rễ và thoát nước trước khi bón phân; xử lý rễ nếu có thối.", 2,
     ),
+    DiseaseClass(
+        "psyllid", "Rầy nhảy (rầy phấn)", "Durian psyllid", "Allocaridara malayensis", "côn trùng", "đọt, lá non",
+        (SOURCE_LDD,),
+        "Rầy chích hút đọt và lá non làm lá biến dạng, không xòe được, có đốm vàng lõm li ti; lá lớn lên mang vết "
+        "chích lỗ chỗ, đốm cháy nhỏ và dễ rụng. Rầy non tiết sáp trắng như phấn; mật rầy kéo theo bồ hóng. Mô tả theo "
+        "quy trình của Cục Bảo vệ thực vật và ảnh lớp 'Allocaridara attack' của bộ DurianLDD.",
+        "Theo dõi mỗi đợt ra đọt; điều khiển cho cây ra đọt tập trung; giữ thiên địch (bọ rùa, ong ký sinh); phun khi "
+        "mật số cao theo khuyến cáo địa phương.", 2,
+    ),
 )
 
 CLASS_KEYS: tuple[str, ...] = tuple(c.key for c in CLASSES)
 CLASS_INFO: dict[str, DiseaseClass] = {c.key: c for c in CLASSES}
 CLASS_INDEX: dict[str, int] = {key: i for i, key in enumerate(CLASS_KEYS)}
 N_CLASSES = len(CLASSES)
+V2_CLASS_KEYS: tuple[str, ...] = CLASS_KEYS[:15]     # mô hình bản 2 (bước 2-7 dùng đúng 15 lớp này)
 
 # Nhãn gốc (tên thư mục) -> khóa thống nhất.
 LEAF_FOLDER_TO_KEY: dict[str, str] = {

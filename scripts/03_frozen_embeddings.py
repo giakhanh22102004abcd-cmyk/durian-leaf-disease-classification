@@ -73,7 +73,7 @@ def main() -> None:
         print(f"== {name}: trích đặc trưng", flush=True)
         features = embed.load_or_extract(name, cache, batch_size=args.batch_size)
         for track, rows in (("15 lớp, hai nguồn", dev_rows), ("6 lớp lá", leaf_rows)):
-            table, oof, best_c = cross_validate(features, labels, folds, rows, taxonomy.N_CLASSES)
+            table, oof, best_c = cross_validate(features, labels, folds, rows, len(taxonomy.V2_CLASS_KEYS))
             best = table.loc[table["C"] == best_c].iloc[0]
             print(
                 f"   {track}: C = {best_c:g}  macro-F1 CV = {best['cv_f1_macro_mean']:.4f} "

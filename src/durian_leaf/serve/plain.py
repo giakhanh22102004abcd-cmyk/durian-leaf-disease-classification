@@ -206,6 +206,19 @@ PLAIN: dict[str, PlainClass] = {
             "Nếu rễ thối, hỏi cán bộ kỹ thuật cách xử lý rễ.",
         ),
     ),
+    "psyllid": PlainClass(
+        "Rầy nhảy (rầy phấn)", PEST, "đọt, lá non",
+        "Do rầy nhảy, một loài côn trùng nhỏ chích hút nhựa đọt và lá non. Rầy tăng mạnh mỗi đợt cây ra đọt non, nhất "
+        "là khi đọt ra lai rai, không đều.",
+        "Lá non quăn, không xòe được, có nhiều đốm vàng lõm li ti. Lá lớn lên mang vết chích lỗ chỗ, đốm cháy nhỏ và dễ "
+        "rụng. Mặt lá non có rầy non phủ sợi sáp trắng như phấn; lá có thể bị muội đen bám.",
+        (
+            "Thăm vườn kỹ mỗi đợt cây ra đọt; lật mặt dưới lá non xem có rầy non phủ sáp trắng không.",
+            "Tỉa cành, bón phân, tưới nước cho cây ra đọt tập trung một lượt, rầy khó nối lứa.",
+            "Giữ bọ rùa, ong ký sinh trong vườn: chưa cần thì chưa phun thuốc trừ sâu.",
+            "Nếu nhiều đọt bị hại, hỏi cán bộ kỹ thuật về thuốc và lúc phun theo đợt ra đọt.",
+        ),
+    ),
 }
 
 @dataclass(frozen=True)
@@ -572,6 +585,27 @@ REASONS: dict[str, tuple[Reason, ...]] = {
             act="phun phân bón lá có sắt, kẽm vào các đợt đọt non; chưa bón thêm vôi khi chưa đo độ chua của đất.",
         ),
     ),
+    "psyllid": (
+        Reason(
+            "Cây ra đọt lai rai, không đều",
+            "Đọt non là chỗ rầy đẻ trứng và chích hút. Vườn lúc nào cũng có đọt non thì rầy nối lứa liên tục.",
+            "Trong vườn cây thì đang ra đọt, cây thì lá đã già; trên một cây có đọt ra nhiều đợt khác nhau.",
+            when=("flush",), against=(),
+        ),
+        Reason(
+            "Phun thuốc làm chết thiên địch",
+            "Phun thuốc trừ sâu nhiều lần làm chết bọ rùa, ong ký sinh vốn ăn rầy, nên rầy bùng lên lại nhanh hơn.",
+            "Đã phun thuốc nhiều lần mà rầy vẫn nhiều; trong vườn ít thấy bọ rùa.",
+            when=("sprayed",), against=(),
+        ),
+        Reason(
+            "Bón nhiều phân đạm",
+            "Đạm nhiều làm cây ra đọt non mềm và liên tục, rầy có sẵn thức ăn.",
+            "Mới bón nhiều phân đạm; đọt ra dày, lá non mềm và xanh đậm.",
+            when=("fed_recent",), against=("fed_long",),
+            act="bón phân cân đối, chia đạm thành nhiều lần nhỏ để cây ra đọt gọn từng đợt.",
+        ),
+    ),
 }
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -771,6 +805,7 @@ LEVEL_TEXT = {"cao": "Dễ bùng phát", "trung bình": "Cần để ý", "thấ
 SPREAD = {
     "thrips": ("sinh sôi mạnh", "có thể tăng thêm"),
     "mealybug": ("sinh sôi mạnh", "có thể tăng thêm"),
+    "psyllid": ("sinh sôi mạnh", "có thể tăng thêm"),
     "sooty_mold": ("dày thêm", "có thể dày thêm"),
     "leaf_blight": ("nặng thêm", "có thể nặng thêm"),
     "yellow_leaf": ("nặng thêm", "có thể nặng thêm"),
@@ -1015,6 +1050,9 @@ def limits(n_classes: int) -> list[str]:
     return [
         f"Công cụ chỉ biết {n_classes} tình trạng trong danh sách. Gặp bệnh khác, công cụ vẫn sẽ gọi bằng một tên "
         "trong danh sách, nên hãy đối chiếu dấu hiệu trên cây.",
+        "Công cụ đã học ảnh từ bốn nguồn: lá chụp cận trên cây, ảnh chụp ngoài vườn, lá trên cây chụp xa và lá hái đặt "
+        "trên giấy. Ảnh chụp kiểu khác hẳn (cả cây từ xa, ảnh từ máy bay không người lái) công cụ có thể gọi sai mà vẫn "
+        "tỏ ra chắc. Khi đó hãy chụp cận một lá, lá chiếm gần hết khung hình.",
         "Công cụ chỉ nhìn ảnh, không thay được cán bộ kỹ thuật xem trực tiếp tại vườn.",
         "Có hai tình trạng (đốm nâu, khô cành; loét lá, đốm viền vàng) công cụ nhận ra hình dạng nhưng chưa nói chắc "
         "được nguyên nhân.",

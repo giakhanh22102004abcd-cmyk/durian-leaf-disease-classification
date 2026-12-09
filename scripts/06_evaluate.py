@@ -42,7 +42,7 @@ PRETTY = {
     "mobilenetv4_m": "MobileNetV4-M",
 }
 SOURCE_NAMES = {taxonomy.SOURCE_LEAF: "Ảnh lá chụp cận (Mendeley bản 5)", taxonomy.SOURCE_FIELD: "Ảnh ngoài vườn (Vĩnh Long)"}
-CLASS_IDS = {key: i for i, key in enumerate(taxonomy.CLASS_KEYS)}
+CLASS_IDS = {key: i for i, key in enumerate(taxonomy.V2_CLASS_KEYS)}
 LEAF_KEYS = taxonomy.classes_of_source(taxonomy.SOURCE_LEAF)
 LEAF_IDS = [CLASS_IDS[key] for key in LEAF_KEYS]
 ATTENTION_FRACTION = 0.2
@@ -104,12 +104,12 @@ def collect_cv(labels: np.ndarray, is_leaf: np.ndarray) -> list[dict]:
 
 
 def per_class_table(y_true: np.ndarray, y_pred: np.ndarray) -> list[dict]:
-    ids = list(range(taxonomy.N_CLASSES))
+    ids = list(range(len(taxonomy.V2_CLASS_KEYS)))
     precision, recall, f1, support = precision_recall_fscore_support(y_true, y_pred, labels=ids, zero_division=0)
     return [
         {"key": key, "name_vi": name_of(key), "precision": float(precision[i]), "recall": float(recall[i]),
          "f1": float(f1[i]), "support": int(support[i])}
-        for i, key in enumerate(taxonomy.CLASS_KEYS)
+        for i, key in enumerate(taxonomy.V2_CLASS_KEYS)
     ]
 
 
@@ -160,7 +160,7 @@ def cross_source_anthracnose(index: pd.DataFrame, labels: np.ndarray) -> dict | 
             "held_out": held_out, "held_out_name": SOURCE_NAMES[held_out], "n": int(target.sum()),
             "recall": float((prediction == CLASS_IDS["anthracnose"]).mean()),
             "most_confused": [
-                {"key": taxonomy.CLASS_KEYS[int(i)], "name_vi": name_of(taxonomy.CLASS_KEYS[int(i)]), "count": int(c)}
+                {"key": taxonomy.V2_CLASS_KEYS[int(i)], "name_vi": name_of(taxonomy.V2_CLASS_KEYS[int(i)]), "count": int(c)}
                 for i, c in counts.items() if int(i) != CLASS_IDS["anthracnose"]
             ][:3],
         })
@@ -232,7 +232,7 @@ def gpu_tests(backbone: str, cache, test_rows: np.ndarray, y_test: np.ndarray, t
 
     checkpoint = torch.load(data.DEEP_DIR / f"final_{backbone}.pt", map_location="cpu", weights_only=False)
     train_config = finetune.TrainConfig(**checkpoint["config"])
-    model, mean, std = finetune.build_model(train_config, taxonomy.N_CLASSES, pretrained=False)
+    model, mean, std = finetune.build_model(train_config, len(taxonomy.V2_CLASS_KEYS), pretrained=False)
     model.load_state_dict(checkpoint["state_dict"])
     model = model.cuda().eval().to(memory_format=torch.channels_last)
     size = train_config.eval_size
@@ -350,14 +350,14 @@ def main() -> None:
     ece_after, bins = metrics.ece(probabilities, y_test)
     test_selective = metrics.selective(probabilities, y_test, threshold)
     curve = [metrics.selective(probabilities, y_test, float(t)) for t in np.arange(0.30, 0.991, 0.05)]
-    matrix = confusion_matrix(y_test, prediction, labels=list(range(taxonomy.N_CLASSES)))
+    matrix = confusion_matrix(y_test, prediction, labels=list(range(len(taxonomy.V2_CLASS_KEYS))))
     print(f"Kiểm thử ({len(test_rows)} ảnh): accuracy {test_summary['accuracy']:.4f}  macro-F1 {test_summary['f1_macro']:.4f}")
 
     test_block = {
         "n": int(len(test_rows)), **test_summary,
         "accuracy_ci": list(intervals["accuracy"]), "f1_macro_ci": list(intervals["f1_macro"]),
         "per_class": per_class_table(y_test, prediction),
-        "confusion": {"labels": list(taxonomy.CLASS_KEYS), "names": [name_of(k) for k in taxonomy.CLASS_KEYS],
+        "confusion": {"labels": list(taxonomy.V2_CLASS_KEYS), "names": [name_of(k) for k in taxonomy.V2_CLASS_KEYS],
                       "matrix": matrix.tolist()},
         "by_source": source_report(index, test_rows, y_test, probabilities),
     }
@@ -478,12 +478,12 @@ def main() -> None:
     pd.DataFrame(cv_rows).drop(columns=["key"], errors="ignore").to_csv(
         config.TABLES_DIR / "model_comparison_cv.csv", index=False, encoding="utf-8")
     pd.DataFrame(test_block["per_class"]).to_csv(config.TABLES_DIR / "test_per_class.csv", index=False, encoding="utf-8")
-    pd.DataFrame(matrix, index=taxonomy.CLASS_KEYS, columns=taxonomy.CLASS_KEYS).to_csv(
+    pd.DataFrame(matrix, index=taxonomy.V2_CLASS_KEYS, columns=taxonomy.V2_CLASS_KEYS).to_csv(
         config.TABLES_DIR / "test_confusion_matrix.csv", encoding="utf-8")
 
     card = {
         "name": evidence["model"]["name"], "backbone": embed.BACKBONES[args.backbone][0], "input_size": data.CACHE_SIZE,
-        "classes": list(taxonomy.CLASS_KEYS), "temperature": temperature, "accept_threshold": threshold,
+        "classes": list(taxonomy.V2_CLASS_KEYS), "temperature": temperature, "accept_threshold": threshold,
         "accept_policy": {
             "target_accuracy": args.target,
             "text": f"Chỉ kết luận tự động khi xác suất cao nhất từ {threshold:.0%} trở lên. Trên dự đoán ngoài fold, "
@@ -492,7 +492,7 @@ def main() -> None:
         },
         "quality_limits": quality_limits,
         "headline": {
-            "n_classes": taxonomy.N_CLASSES, "n_images": int(len(usable)), "n_test": int(len(test_rows)),
+            "n_classes": len(taxonomy.V2_CLASS_KEYS), "n_images": int(len(usable)), "n_test": int(len(test_rows)),
             "test_accuracy": test_summary["accuracy"], "test_accuracy_ci": list(intervals["accuracy"]),
             "test_f1_macro": test_summary["f1_macro"], "coverage": test_selective["coverage"],
             "selective_accuracy": test_selective["accuracy"], "cv_f1_macro": oof_summary["f1_macro"],

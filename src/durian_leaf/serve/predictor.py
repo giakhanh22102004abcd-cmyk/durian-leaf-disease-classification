@@ -69,7 +69,7 @@ class Prediction:
 
 
 class Predictor:
-    """Giữ một phiên onnxruntime và thẻ mô hình (``models/durian_v2.json``)."""
+    """Giữ một phiên onnxruntime và thẻ mô hình (``models/durian_v3.json``)."""
 
     def __init__(self, model_path: Path, card_path: Path) -> None:
         import onnxruntime as ort

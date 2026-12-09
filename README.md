@@ -1,8 +1,8 @@
 # Chẩn đoán sầu riêng: chụp một tấm ảnh, biết cây bị gì và vì sao
 
-Một tấm ảnh điện thoại chụp gần một chiếc lá, một trái hay một đoạn thân. Từ chừng đó, công cụ nói cho người trồng biết cây đang ở tình trạng nào trong 15 tình trạng, hỏi thêm vài câu về mưa nắng, đất và phân bón để xét vì sao cây bị, rồi xếp việc nào cần làm trước. Trên 1.472 ảnh chưa từng thấy lúc học, công cụ gọi đúng **98,0%**; khi nó nói "khá chắc" (98,7% số ảnh), nó đúng **98,8%**. Cách làm của bản 1, dựng lại và đem ra đúng phép thử ấy trên ảnh lá, chỉ đúng 85,7%.
+Một tấm ảnh điện thoại chụp gần một chiếc lá, một trái hay một đoạn thân. Từ chừng đó, công cụ nói cho người trồng biết cây đang ở tình trạng nào trong 16 tình trạng, hỏi thêm vài câu về mưa nắng, đất và phân bón để xét vì sao cây bị, rồi xếp việc nào cần làm trước. Trên 2.637 ảnh chưa từng thấy lúc học, lấy từ bốn bộ ảnh của bốn nhóm người chụp khác nhau, công cụ gọi đúng **97,4%**; khi nó nói "khá chắc" (98,0% số ảnh), nó đúng **98,4%**. Bản 2 đem ra một vườn nó chưa từng thấy chỉ gọi đúng 42,5%; bản 3 học thêm ảnh của vườn đó và gọi đúng **98,5%**.
 
-> Bản 2 của đồ án môn AIL303m (Khoa Trí tuệ nhân tạo, Trường Đại học FPT, cơ sở Đà Nẵng): làm lại từ đầu trên hai bộ dữ liệu mới, thêm yếu tố môi trường, huấn luyện và chấm điểm theo cách khắt khe nhất mà dữ liệu cho phép. Mọi con số bên dưới do chính kho mã này sinh ra; bảng gốc nằm trong `reports/tables` và `reports/evidence.json`. Cách làm từng bước có trong [bài viết kỹ thuật trên Notion](https://www.notion.so/42dadf769ce0812b96e7c41a2f222d75).
+> Bản 3 của đồ án môn AIL303m (Khoa Trí tuệ nhân tạo, Trường Đại học FPT, cơ sở Đà Nẵng). Bản 2 làm lại từ đầu trên hai bộ dữ liệu mới, thêm yếu tố môi trường, huấn luyện và chấm điểm theo cách khắt khe nhất mà dữ liệu cho phép. Bản 3 đem bản 2 ra thử ở vườn lạ, thấy nó hỏng, rồi học thêm hai bộ ảnh nữa qua mười một lần huấn luyện có so sánh. Mọi con số bên dưới do chính kho mã này sinh ra; bảng gốc nằm trong `reports/more_data.json` (bản 3), `reports/tables` và `reports/evidence.json` (bản 2), phân tích từng lần huấn luyện ở [reports/phan-tich-du-lieu-moi.md](reports/phan-tich-du-lieu-moi.md). Cách làm từng bước có trong [bài viết kỹ thuật trên Notion](https://www.notion.so/42dadf769ce0812b96e7c41a2f222d75).
 >
 > [Hồ sơ tác giả](https://github.com/giakhanh22102004abcd-cmyk) · Vai trò: **Trưởng nhóm**
 
@@ -12,15 +12,31 @@ Một tấm ảnh điện thoại chụp gần một chiếc lá, một trái ha
 
 | | |
 | :--- | :--- |
-| Dữ liệu mới | 7.344 ảnh sau khi làm sạch, từ hai bộ dữ liệu công khai: ảnh lá chụp cận và ảnh chụp ngoài một vườn ở Vĩnh Long. 15 tình trạng trên lá, trái, cành và thân, kể cả lá khỏe. |
-| Gọi đúng trên ảnh chưa từng thấy | **98,0%** trên 1.472 ảnh (khoảng tin cậy 95%: 97,2% đến 98,7%), macro-F1 0,980 |
-| Khi công cụ nói "khá chắc" | 98,7% số ảnh, và trong số đó đúng **98,8%**. 19 ảnh còn lại được nói thẳng là "chưa chắc" |
-| Cùng phép thử, cách làm quen thuộc | Đặc trưng thủ công và học máy cổ điển: 85,7% trên cùng 523 ảnh lá, so với **97,9%** |
-| Độ chắc nói ra là độ chắc thật | Sai lệch giữa độ chắc báo ra và tỉ lệ đúng thật (ECE) giảm từ 0,106 xuống **0,006** |
-| Chạy trên máy thường | Mô hình 56 MB chạy trên CPU, không cần card đồ họa; trùng kết luận 100% với bản gốc trên 300 ảnh |
+| Dữ liệu | 13.133 ảnh sau khi làm sạch, từ bốn bộ dữ liệu công khai: lá chụp cận, ảnh ngoài một vườn ở Vĩnh Long, lá trên cây chụp xa ở các vườn Đông Nam Bộ, lá hái đặt trên nền trơn. 16 tình trạng trên lá, trái, cành và thân, kể cả lá khỏe và rầy nhảy. |
+| Gọi đúng trên ảnh chưa từng thấy | **97,4%** trên 2.637 ảnh của cả bốn bộ (khoảng tin cậy 95%: 96,8% đến 98,0%), macro-F1 0,977 |
+| Ở vườn lạ | Bản 2 gọi đúng 42,5% ảnh của một vườn nó chưa từng thấy, mà vẫn tỏ ra chắc với 86% số ảnh. Bản 3 học thêm ảnh của vườn đó: **98,5%** |
+| Khi công cụ nói "khá chắc" | 98,0% số ảnh, và trong số đó đúng **98,4%**. Số còn lại được nói thẳng là "chưa chắc" |
+| Cùng phép thử, cách làm quen thuộc | Đặc trưng thủ công và học máy cổ điển: 85,7% trên 523 ảnh lá, so với **97,9%** của bản 2 |
+| Chạy trên máy thường | Mô hình 56 MB chạy trên CPU, không cần card đồ họa; trùng kết luận 100% với bản gốc trên 400 ảnh |
 | Độ tin của mã | 30 kiểm thử tự động |
 
-## Vì sao tin được con số này
+## Thử ở vườn lạ: bản 2 hỏng, bản 3 sửa thế nào
+
+Bản 2 được chấm trên ảnh cùng kiểu với ảnh nó học. Câu hỏi thật của người dùng là: đem ra vườn khác thì sao? Hai bộ ảnh công khai mới trả lời câu đó: **DurianLDD**, 4.314 ảnh lá trên cây chụp xa ở các vườn Đông Nam Bộ, do một nhóm khác chụp, hai chuyên gia gán nhãn độc lập; và **VNDurLeaf**, 1.475 ảnh lá hái đặt trên giấy, nền xanh, gạch đỏ. Trước khi dùng, 122 ảnh DurianLDD trùng với ảnh cũ bị loại; 23 trong số đó là bản sao của ảnh kiểm thử bản 2.
+
+Bản 2 chỉ gọi đúng **39,9%** ảnh DurianLDD và **32,7%** ảnh VNDurLeaf, mà vẫn tỏ ra chắc. Phần lớn bị dồn về "cháy lá", lớp có ảnh đa dạng nhất trong dữ liệu cũ. 804 trên 912 ảnh rầy nhảy, một con sâu hại bản 2 chưa biết, cũng bị gọi là cháy lá với độ chắc cao.
+
+Mười một lần huấn luyện có so sánh cho ra ba điều:
+
+- **Tăng cường ảnh không sửa được.** Học thêm ảnh nén kiểu Zalo, ảnh mờ, nhiễu, lệch màu làm mô hình bền hẳn với ảnh xấu, nhưng ở vườn lạ vẫn chỉ 40,6%. Vườn lạ khác ở cảnh chụp, không khác ở chất lượng ảnh.
+- **Một kiểu ảnh không dạy được kiểu ảnh khác.** Giấu hẳn một kiểu ảnh khi học rồi chấm trên chính kiểu đó: chỉ đúng 30 đến 45%, theo cả ba chiều. Thêm một kiểu ảnh khác nữa chỉ nhích lên 2 đến 4 điểm.
+- **Kiểu ảnh nào có trong lúc học thì đúng 94 đến 99%.** Bản 3 học cả bốn bộ: DurianLDD 98,5%, VNDurLeaf 94,9%, rầy nhảy 98,9%. Trên ảnh cũ, bản 3 đúng 97,2% so với 98,0% của bản 2; chênh lệch này không có ý nghĩa thống kê (26 ảnh chỉ bản 2 đúng, 15 ảnh chỉ bản 3 đúng, McNemar p = 0,12).
+
+![Tỉ lệ gọi đúng theo kiểu ảnh: bản 2 và bản 3](reports/figures/vuon_la.png)
+
+Nhiệt độ hiệu chỉnh (0,624) và ngưỡng "chưa chắc" (76%) của bản 3 được chọn trên phần ảnh giữ riêng, gồm một phần năm ảnh học của bản 2 và tập val của hai bộ mới; tập kiểm thử chỉ được mở một lần ở cuối.
+
+## Vì sao tin được con số này (bản 2)
 
 **Thi thật, không thi thử.** 1.472 ảnh kiểm thử bị khóa lại từ đầu. Mọi lựa chọn (mô hình nào, học bao lâu, ngưỡng bao nhiêu) chỉ dựa trên 5.872 ảnh còn lại, chia làm 5 phần để mỗi phần lần lượt làm đề thi thử. Tập kiểm thử chỉ được mở đúng một lần, khi mọi thứ đã chốt. Điểm thi thật (0,980) cao hơn điểm thi thử (0,971) vì mô hình cuối được học trên cả 5.872 ảnh, nhiều hơn mỗi lần thi thử một phần tư; khi so với mô hình khác, con số nên dùng là 0,971.
 
@@ -30,11 +46,11 @@ Một tấm ảnh điện thoại chụp gần một chiếc lá, một trái ha
 
 **Sai thì sai ở đâu.** 30 trong 1.472 ảnh bị gọi sai, và gần như lỗi nào cũng rơi vào hai tình trạng trên cùng một bộ phận cây, trông giống nhau bằng mắt. Khó nhất là nấm hồng (F1 0,954), hay bị nhầm với nứt thân chảy nhựa vì cả hai cùng nằm trên vỏ thân, cành. Cả 99 ảnh lá khỏe đều được nhận đúng. Ảnh lá chụp cận đúng 97,9%, ảnh ngoài vườn đúng 98,0%.
 
-![F1 của từng tình trạng trên tập kiểm thử](reports/figures/f1_tung_lop.png)
+![F1 của từng tình trạng trên tập kiểm thử (bản 2)](reports/figures/f1_tung_lop.png)
 
-![Ma trận nhầm lẫn trên tập kiểm thử](reports/figures/ma_tran_nham_lan.png)
+![Ma trận nhầm lẫn trên tập kiểm thử (bản 2)](reports/figures/ma_tran_nham_lan.png)
 
-## Ba ý tưởng làm nên kết quả
+## Ba ý tưởng làm nên kết quả (bản 2, giữ nguyên ở bản 3)
 
 **1. Dạy lại cả mạng, không chỉ lớp cuối.** Ba bậc thang rất rõ. Đặc trưng thủ công (màu sắc, kết cấu, hình dạng) dừng ở 0,85. Chỉ cần thay bằng đặc trưng của một mạng đã học trên hàng triệu ảnh, giữ nguyên bộ phân loại đơn giản, là lên 0,93 đến 0,94. Dạy lại toàn bộ mạng ConvNeXt-Tiny trên ảnh sầu riêng cộng thêm 0,03 nữa, và cũng là cách dao động ít nhất giữa 5 lần thi thử. Mười hai lượt học, ảnh 256 px, ảnh được trộn với nhau (MixUp, CutMix) để mô hình không học thuộc, tất cả chạy gọn trên một card đồ họa 4 GB.
 
@@ -75,25 +91,25 @@ Hai nguyên tắc được giữ chặt và có kiểm thử: câu trả lời v
 
 Hai bộ dữ liệu chỉ chung nhau đúng một tình trạng là thán thư; 14 tình trạng còn lại chỉ đến từ một nguồn ảnh. Vậy mô hình học bệnh, hay học "ảnh này của bộ nào"? Phép thử: bỏ toàn bộ ảnh thán thư của một nguồn ra khỏi lúc học, rồi xem mô hình còn nhận ra thán thư của nguồn đó không. Câu trả lời nói thẳng: chỉ **20,5%** (ảnh ngoài vườn) và **24,7%** (ảnh lá chụp cận), phần lớn bị gọi là cháy lá. Kiểu ảnh của mỗi nguồn ảnh hưởng mạnh đến kết luận.
 
-Trên tập kiểm thử điều này không lộ ra (chỉ 8 trong 1.472 ảnh bị đoán sang tình trạng của nguồn kia), vì ảnh kiểm thử cùng kiểu với ảnh học. Với ảnh của một vườn khác, một chiếc điện thoại khác, độ chính xác có thể thấp hơn các con số ở trên. Đó là lý do công cụ có ngưỡng "chưa chắc", và thêm ảnh từ nhiều vườn là việc nên làm đầu tiên ở bản kế tiếp.
+Trên tập kiểm thử điều này không lộ ra (chỉ 8 trong 1.472 ảnh bị đoán sang tình trạng của nguồn kia), vì ảnh kiểm thử cùng kiểu với ảnh học. Bản 3 đã đo đúng điều này ở hai vườn thật (mục "Thử ở vườn lạ" ở trên) và sửa bằng cách học thêm ảnh của chính các kiểu chụp đó.
 
 ## Chụp xấu thì sao
 
-Ảnh chụp ngoài vườn không đẹp như ảnh trong bộ dữ liệu. Bảy kiểu hỏng ảnh thường gặp, mỗi kiểu ba mức, được áp lên toàn bộ tập kiểm thử:
+Ảnh chụp ngoài vườn không đẹp như ảnh trong bộ dữ liệu. Bảy kiểu hỏng ảnh thường gặp, mỗi kiểu ba mức, được áp lên toàn bộ 1.472 ảnh kiểm thử của bản 2. Bản 2 gục ở ảnh nhiễu hạt và ảnh nén mạnh. Bản 3 học thêm đúng những kiểu hỏng đó (nén như gửi qua Zalo, ảnh nhỏ, nhiễu, lệch màu, sai phơi sáng) và gần như không còn bị ảnh hưởng:
 
-| Kiểu ảnh hỏng | Nhẹ | Vừa | Nặng |
-| :--- | :---: | :---: | :---: |
-| Thiếu sáng | 97,8% | 97,1% | 95,8% |
-| Độ phân giải thấp | 97,8% | 97,2% | 95,5% |
-| Ám màu | 97,6% | 95,8% | 91,6% |
-| Cháy sáng | 97,6% | 96,1% | 89,0% |
-| Nén JPEG mạnh | 96,1% | 92,5% | 82,2% |
-| Nhòe | 97,8% | 95,6% | 77,2% |
-| Nhiễu hạt | 94,6% | 80,2% | **38,4%** |
+| Kiểu ảnh hỏng | Bản 3: nhẹ | vừa | nặng | Bản 2: nặng |
+| :--- | :---: | :---: | :---: | :---: |
+| Thiếu sáng | 97,4% | 97,7% | 97,1% | 95,8% |
+| Độ phân giải thấp | 97,4% | 97,4% | 96,9% | 95,5% |
+| Ám màu | 97,2% | 96,9% | 96,1% | 91,6% |
+| Cháy sáng | 96,9% | 96,0% | 92,2% | 89,0% |
+| Nén JPEG mạnh | 97,4% | 97,3% | 95,2% | 82,2% |
+| Nhòe | 97,4% | 97,0% | 94,2% | 77,2% |
+| Nhiễu hạt | 97,4% | 97,5% | **97,3%** | 38,4% |
 
-Thiếu sáng hay ảnh nhỏ không đáng ngại. Điểm yếu là nhiễu hạt và nhòe nặng, đúng kiểu ảnh hay gặp khi chụp trong tán tối hoặc rung tay. Vì vậy web kiểm tra độ nét, độ sáng của ảnh trước khi xem, và nhắc bà con chụp chỗ đủ sáng, giữ chắc tay.
+Web vẫn kiểm tra độ nét, độ sáng của ảnh trước khi xem, và nhắc bà con chụp chỗ đủ sáng, giữ chắc tay. Hình dưới là của bản 2.
 
-![Độ chính xác khi ảnh bị hỏng](reports/figures/dieu_kien_chup.png)
+![Độ chính xác khi ảnh bị hỏng (bản 2)](reports/figures/dieu_kien_chup.png)
 
 ## Mô hình nhìn vào đâu
 
@@ -103,15 +119,16 @@ Bản đồ này được kiểm chứng, không chỉ để trang trí: che 20%
 
 ## Nói thẳng về giới hạn
 
-- **Mới có ảnh của một vườn ngoài trời.** Ảnh ngoài vườn đều từ một vườn ở Vĩnh Long, và tập kiểm thử cùng kiểu với tập học. Chưa có phép thử trên ảnh của vườn khác.
-- **Mô hình học cả kiểu ảnh** (phép thử thán thư ở trên): 14 trong 15 tình trạng chỉ có ở một kiểu ảnh.
-- **Không có tình trạng "bệnh khác" hay "không phải sầu riêng".** Ảnh lạ vẫn bị gọi bằng một trong 15 tên; ngưỡng "chưa chắc" giảm bớt rủi ro này nhưng không loại bỏ được.
+- **Kiểu chụp chưa học thì sai nhiều mà vẫn tỏ ra chắc.** Bốn kiểu ảnh đã học đều đúng 94 đến 99%, nhưng một kiểu chụp khác hẳn (cả cây từ xa, ảnh máy bay không người lái, một điện thoại rất khác) có thể chỉ đúng 30 đến 45%, như bản 2 ở vườn lạ. Ở vườn lạ, ngưỡng "chưa chắc" của bản 2 chỉ chặn được 1 đến 2 trong 10 ảnh (nó vẫn tự kết luận 86% ảnh DurianLDD và 81% ảnh VNDurLeaf). Web dặn bà con chụp cận một lá, lá chiếm gần hết khung hình.
+- **Tập kiểm thử của mỗi bộ cùng kiểu với tập học của bộ đó.** Con số 97,4% là trên bốn kiểu ảnh đã học, chưa phải trên ảnh của vườn thứ năm.
+- **10 trong 16 tình trạng vẫn chỉ đến từ một bộ ảnh** (Vĩnh Long, hoặc DurianLDD với rầy nhảy), nên với các tình trạng này mô hình vẫn có thể dựa một phần vào kiểu ảnh.
+- **Không có tình trạng "bệnh khác" hay "không phải sầu riêng".** Ảnh lạ vẫn bị gọi bằng một trong 16 tên; ngưỡng "chưa chắc" giảm bớt rủi ro này nhưng không loại bỏ được.
 - **Chỉ lá mới có ảnh "khỏe".** Công cụ học "khỏe" từ ảnh chụp cận lá trên cây; không có ảnh trái, thân hay cành khỏe. Chụp một trái hay một đoạn thân lành, công cụ vẫn phải chọn một tên bệnh như thối trái hay nứt thân, trừ khi nó không đủ chắc và nói "chưa chắc". Rủi ro báo nhầm này chưa được đo.
-- **Ảnh nhiễu hạt và ảnh bị nén** làm độ chính xác tụt mạnh: nhiễu nặng còn 38,4%, nén mạnh còn 82,2%. Web kiểm tra độ nét và độ sáng nhưng chưa đo độ nhiễu và mức nén. Nhiễu còn làm ảnh trông "nét" hơn với phép đo độ nét, nên ảnh chụp lúc trời tối có thể lọt qua; ảnh gửi qua Zalo hay Messenger thường đã bị nén lại.
+- **Ảnh nhiễu hạt và ảnh bị nén** không còn làm bản 3 tụt mạnh (nặng nhất còn 95,2% với nén, 97,3% với nhiễu), nhưng đó là nhiễu và nén giả lập trên máy. Ảnh thật chụp lúc trời tối hay gửi qua Zalo nhiều lần chưa được đo riêng. Web cũng chưa đo độ nhiễu và mức nén trước khi xem.
 - **Mỗi ảnh chỉ một tên, không đo bệnh nặng hay nhẹ.** Ngoài vườn các vấn đề hay đi cùng nhau (rệp sáp tiết chất ngọt, rồi bồ hóng mọc trên đó), nhưng công cụ chỉ trả về một tên. Mức "làm ngay hay theo dõi" dựa vào loại bệnh và thời tiết, không dựa vào bệnh đã lan bao nhiêu trên cây.
 - **Phần "vì sao cây bị", mức gấp và áp lực bệnh theo thời tiết** là hệ luật viết từ kiến thức canh tác phổ biến: minh bạch, có kiểm thử, nhưng chưa được đối chiếu với số ca bệnh thật ngoài vườn.
 - Với đốm nâu khô cành và loét lá, đốm viền vàng, tác giả bộ dữ liệu không nêu tác nhân gây bệnh, nên web nói rõ là chưa chắc nguyên nhân.
-- Một ví dụ thật trên web: trong 16 ảnh mẫu (đều thuộc tập kiểm thử), 14 ảnh đúng và chắc, 1 ảnh công cụ nói "chưa chắc", 1 ảnh bồ hóng bị gọi nhầm là bọ trĩ với độ chắc 89%.
+- Một ví dụ thật trên web: trong 16 ảnh mẫu của bản 2 (đều thuộc tập kiểm thử), bản 3 gọi đúng và chắc 14 ảnh; 2 ảnh bị gọi nhầm mà vẫn chắc: nấm hồng thành đốm rong (92%), bồ hóng thành bọ trĩ (82%). Bản 2 trên cùng 16 ảnh: 14 đúng, 1 "chưa chắc", 1 sai.
 - **Chưa thử với nhà vườn thật.** Kiểm thử chỉ bảo đảm web không dùng từ kỹ thuật, chưa chứng minh bà con hiểu và làm theo được. Web cũng chưa có nút "kết quả này đúng hay sai" để gom lỗi mà học lại.
 - Công cụ không kê đơn thuốc.
 
@@ -122,32 +139,34 @@ Trang web viết cho bà con trồng sầu riêng: không mã, không tên tiế
 | | Câu hỏi | Tiêu chí |
 | :---: | :--- | :--- |
 | 1 | Ảnh có đủ rõ không? | Đủ lớn, đủ nét, đủ sáng so với chính những ảnh công cụ đã học |
-| 2 | Cây đang bị gì? | Tình trạng giống nhất trong 15 tình trạng |
+| 2 | Cây đang bị gì? | Tình trạng giống nhất trong 16 tình trạng |
 | 3 | Kết quả có chắc không? | Độ chắc từ 76% trở lên mới kết luận; thấp hơn thì nói "chưa chắc" |
 | 4 | Vì sao cây bị? | So 50 lý do thường gặp với điều người trồng cho biết và thời tiết 7 ngày |
 | 5 | Nên làm gì, gấp không? | Bệnh càng nặng, thời tiết càng thuận cho bệnh thì càng phải làm sớm |
 
-Muốn xem cả vườn, bà con chụp nhiều cây một lượt (tối đa 60 ảnh). Công cụ gom các ảnh cùng bệnh, đếm số ảnh mỗi bệnh và xếp việc gấp lên trước. 16 ảnh mẫu được xem xong trong khoảng 6,5 giây, chỉ bằng CPU.
+Muốn xem cả vườn, bà con chụp nhiều cây một lượt (tối đa 60 ảnh). Công cụ gom các ảnh cùng bệnh, đếm số ảnh mỗi bệnh và xếp việc gấp lên trước. Web có 17 ảnh mẫu để thử, kể cả một ảnh rầy nhảy.
 
 ![Xem cả vườn một lượt: gom ảnh cùng bệnh, xếp việc gấp lên trước](assets/screenshots/ca-vuon.png)
 
-## So với bản 1
+## So với bản 1 và bản 2
 
-| | Bản 1 | Bản 2 |
-| :--- | :--- | :--- |
-| Dữ liệu | 1 bộ, khoảng 2.559 ảnh lá chụp cận | 2 bộ, 7.344 ảnh sau khi làm sạch, cả ảnh chụp ngoài vườn |
-| Nhận biết được | 7 lớp, chỉ trên lá | 15 tình trạng trên lá, trái, cành, thân |
-| Mô hình | 5 mô hình cổ điển trên đặc trưng thủ công | Dạy lại cả mạng ConvNeXt-Tiny, so công bằng với 5 cách làm khác |
-| Kết quả | F1 0,82 | macro-F1 0,980 trên 1.472 ảnh chưa từng thấy |
-| Trên cùng 523 ảnh lá kiểm thử | Cách cũ dựng lại tốt nhất: macro-F1 0,856 | macro-F1 0,981 |
-| Yếu tố môi trường | Không có | 8 câu hỏi cho người trồng và thời tiết 7 ngày, dùng để xét vì sao và mức gấp |
-| Khi không chắc | Vẫn trả lời | Nói rõ "chưa chắc" và hướng dẫn chụp lại |
-| Câu trả lời cho người dùng | Tên lớp của một ảnh | Tên bệnh, vì sao bị, việc nên làm, gấp hay chưa, xem cả vườn |
+| | Bản 1 | Bản 2 | Bản 3 |
+| :--- | :--- | :--- | :--- |
+| Dữ liệu | 1 bộ, khoảng 2.559 ảnh lá chụp cận | 2 bộ, 7.344 ảnh sau khi làm sạch, cả ảnh chụp ngoài vườn | 4 bộ, 13.133 ảnh, bốn kiểu chụp |
+| Nhận biết được | 7 lớp, chỉ trên lá | 15 tình trạng trên lá, trái, cành, thân | 16 tình trạng, thêm rầy nhảy |
+| Mô hình | 5 mô hình cổ điển trên đặc trưng thủ công | Dạy lại cả mạng ConvNeXt-Tiny, so công bằng với 5 cách làm khác | Như bản 2, thêm tăng cường ảnh kiểu điện thoại và Zalo |
+| Kết quả | F1 0,82 | macro-F1 0,980 trên 1.472 ảnh chưa từng thấy | macro-F1 0,977 trên 2.637 ảnh chưa từng thấy của 4 bộ |
+| Ở vườn chưa học | Chưa đo | 39,9% (DurianLDD), 32,7% (VNDurLeaf) | Đã học cả hai: 98,5% và 94,9% trên tập kiểm thử |
+| Yếu tố môi trường | Không có | 8 câu hỏi cho người trồng và thời tiết 7 ngày, dùng để xét vì sao và mức gấp | Như bản 2 |
+| Khi không chắc | Vẫn trả lời | Nói rõ "chưa chắc" và hướng dẫn chụp lại | Như bản 2, thêm lời dặn chụp cận một lá |
+| Câu trả lời cho người dùng | Tên lớp của một ảnh | Tên bệnh, vì sao bị, việc nên làm, gấp hay chưa, xem cả vườn | Như bản 2 |
 
 ## Nguồn dữ liệu và giấy phép
 
 - [Durian Leaf Disease Dataset, bản 5](https://doi.org/10.17632/pxzvksbwnj.5) (Mendeley Data), CC BY 4.0: 6 lớp ảnh lá chụp cận, 2.595 ảnh.
 - [Bộ ảnh bệnh và sâu hại sầu riêng Vĩnh Long, bản 1](https://doi.org/10.17632/mhjwyb5p48.1) (Mendeley Data), CC BY 4.0: 10 lớp ảnh chụp ngoài vườn.
+- [Durian Leaf Disease Dataset (DurianLDD)](https://www.kaggle.com/datasets/cthng123/durian-leaf-disease-dataset) (Kaggle), CC BY 4.0: 4.437 ảnh lá trên cây, 5 lớp, kể cả rầy nhảy. Bài báo: Nguyen-Tat, T. B. & Nong, D. T. (2026). *Lightweight deep learning framework and real-world dataset for durian leaf disease detection in smart agriculture.* Displays, 103451. https://doi.org/10.1016/j.displa.2026.103451
+- [VNDurLeaf](https://www.kaggle.com/datasets/nguynphancminh/durianleafsubset2) (Kaggle), Apache 2.0: 2.134 ảnh lá hái đặt trên nền trơn, 6 lớp như bộ lá chụp cận.
 - Thời tiết: [Open-Meteo](https://open-meteo.com/).
 - Ảnh gốc không nằm trong kho này; kho chỉ chứa mã, mô hình đã xuất, số liệu đánh giá và hình.
 - Mã nguồn: MIT.

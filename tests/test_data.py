@@ -34,7 +34,8 @@ def write(path, image, quality: int = 95) -> None:
 
 
 def test_taxonomy_is_consistent():
-    assert taxonomy.N_CLASSES == 15 == len(set(taxonomy.CLASS_KEYS))
+    assert taxonomy.N_CLASSES == 16 == len(set(taxonomy.CLASS_KEYS))
+    assert taxonomy.CLASS_KEYS[:15] == taxonomy.V2_CLASS_KEYS and taxonomy.CLASS_KEYS[15] == "psyllid"
     assert set(taxonomy.LEAF_FOLDER_TO_KEY.values()) == set(taxonomy.classes_of_source(taxonomy.SOURCE_LEAF))
     assert {taxonomy.field_folder_to_key(folder) for folder in FIELD_FOLDERS} == set(
         taxonomy.classes_of_source(taxonomy.SOURCE_FIELD)

@@ -1,0 +1,80 @@
+{
+ "name": "ConvNeXt-Tiny tinh chỉnh, 16 lớp, 4 bộ ảnh",
+ "backbone": "convnext_tiny.in12k_ft_in1k",
+ "input_size": 320,
+ "classes": [
+  "healthy",
+  "algal_spot",
+  "leaf_blight",
+  "anthracnose",
+  "phomopsis_spot",
+  "rhizoctonia_blight",
+  "thrips",
+  "stem_blight",
+  "canker",
+  "pink_disease",
+  "gummosis",
+  "mealybug",
+  "fruit_rot",
+  "sooty_mold",
+  "yellow_leaf",
+  "psyllid"
+ ],
+ "temperature": 0.6239980402478239,
+ "accept_threshold": 0.76,
+ "accept_policy": {
+  "target_accuracy": 0.98,
+  "text": "Chỉ kết luận tự động khi xác suất cao nhất từ 76% trở lên. Trên phần ảnh giữ lại để hiệu chỉnh, nhóm vượt ngưỡng đúng 98.0% và chiếm 98% số ảnh; trên tập kiểm thử là 98.4% và 98%."
+ },
+ "calibration": {
+  "fitted_on": "fold 0 của bản 2 + tập val của các bộ thêm (mô hình --holdout)",
+  "n": 1850,
+  "ece_before": 0.11515467495531652,
+  "ece_after": 0.010544514092239183
+ },
+ "quality_limits": {
+  "min_side": 224,
+  "sharpness_min": 18.64514193452454,
+  "brightness_min": 57.76089692382813,
+  "brightness_max": 170.88655273437456
+ },
+ "headline": {
+  "n_classes": 16,
+  "n_images": 13133,
+  "n_test": 2637,
+  "test_accuracy": 0.9742131209708002,
+  "test_accuracy_ci": [
+   0.9677664012135002,
+   0.9799014031095943
+  ],
+  "test_f1_macro": 0.9768101868243579,
+  "coverage": 0.9802806219188471,
+  "selective_accuracy": 0.9841392649903288,
+  "by_source": {
+   "mendeley_v5": {
+    "n": 523,
+    "accuracy": 0.9617590822179732
+   },
+   "vinhlong": {
+    "n": 949,
+    "accuracy": 0.9778714436248683
+   },
+   "durianldd": {
+    "n": 892,
+    "accuracy": 0.9854260089686099
+   },
+   "vndurleaf": {
+    "n": 273,
+    "accuracy": 0.9487179487179487
+   }
+  }
+ },
+ "sources": [
+  "mendeley_v5",
+  "vinhlong",
+  "durianldd",
+  "vndurleaf"
+ ],
+ "trained": "2026-12-09",
+ "threads": 4
+}

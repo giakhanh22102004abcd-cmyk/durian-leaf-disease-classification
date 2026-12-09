@@ -96,6 +96,12 @@
    "key": "yellow_leaf",
    "name_vi": "Vàng lá",
    "source": "vinhlong"
+  },
+  {
+   "file": "samples/psyllid.jpg",
+   "key": "psyllid",
+   "name_vi": "Rầy nhảy (rầy phấn)",
+   "source": "durianldd"
   }
  ]
 }

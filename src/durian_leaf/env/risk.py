@@ -200,6 +200,11 @@ PROFILES: dict[str, Profile] = {
         "dry", (22.0, 27.0, 34.0, 40.0),
         "Bồ hóng mọc trên mật của côn trùng chích hút, nên đi theo áp lực rệp sáp (quy ước của dự án).",
     ),
+    "psyllid": Profile(
+        "dry", (22.0, 27.0, 34.0, 40.0),
+        "Rầy nhảy bùng phát theo các đợt cây ra đọt non (Cục BVTV; tài liệu Thái Lan, Philippines). Nguồn chưa nói rõ "
+        "kiểu thời tiết; đặt như các côn trùng chích hút khác, tăng khi khô nóng (quy ước của dự án).",
+    ),
     "yellow_leaf": Profile(
         "soil", WARM_WET,
         "Vàng lá thường đi cùng rễ bị thối do đất úng nước sau mưa lớn kéo dài (Queensland DAF; quy ước của dự án).",

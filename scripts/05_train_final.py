@@ -51,12 +51,12 @@ def main() -> None:
         flush=True,
     )
     model, mean, std, history, _ = finetune.train_one(
-        train_config, cache, labels, dev_rows, None, taxonomy.N_CLASSES
+        train_config, cache, labels, dev_rows, None, len(taxonomy.V2_CLASS_KEYS)
     )
     test_logits = finetune.predict_logits(model, cache, test_rows, mean, std, train_config.eval_size)
     np.save(data.DEEP_DIR / f"test_final_{args.backbone}.npy", test_logits)
     torch.save(
-        {"state_dict": model.state_dict(), "mean": mean, "std": std, "classes": list(taxonomy.CLASS_KEYS),
+        {"state_dict": model.state_dict(), "mean": mean, "std": std, "classes": list(taxonomy.V2_CLASS_KEYS),
          "config": finetune.config_dict(train_config), "history": history},
         data.DEEP_DIR / f"final_{args.backbone}.pt",
     )

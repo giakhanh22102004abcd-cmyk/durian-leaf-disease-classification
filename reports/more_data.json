@@ -1,0 +1,1521 @@
+{
+ "e1_v2data_field": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 5872,
+   "n_train_by_source": {
+    "mendeley_v5": 2072,
+    "vinhlong": 3800
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.9769021739130435,
+   "macro_f1": 0.9771814974222159,
+   "coverage": 0.9796195652173914,
+   "accuracy_accepted": 0.9826629680998613,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.9186046511627907,
+    "anthracnose": 0.989010989010989,
+    "phomopsis_spot": 0.9764705882352941,
+    "rhizoctonia_blight": 0.975,
+    "thrips": 1.0,
+    "stem_blight": 0.9905660377358491,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9694072657743786,
+   "macro_f1": 0.9741609798170177,
+   "coverage": 0.97131931166348,
+   "accuracy_accepted": 0.9763779527559056,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.9186046511627907,
+    "anthracnose": 0.9873417721518988,
+    "phomopsis_spot": 0.9764705882352941,
+    "rhizoctonia_blight": 0.975
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.9642857142857143,
+   "macro_f1": 0.9810946593307,
+   "coverage": 0.9642857142857143,
+   "accuracy_accepted": 0.9743589743589743,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.9186046511627907,
+    "phomopsis_spot": 0.9764705882352941
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9810326659641728,
+   "macro_f1": 0.9845464814190106,
+   "coverage": 0.9841938883034773,
+   "accuracy_accepted": 0.9860813704496788,
+   "per_class_recall": {
+    "anthracnose": 0.9902912621359223,
+    "thrips": 1.0,
+    "stem_blight": 0.9905660377358491,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.4090267983074753,
+   "macro_f1": 0.3465749760835961,
+   "coverage": 0.8730606488011283,
+   "accuracy_accepted": 0.4410339256865913,
+   "per_class_recall": {
+    "healthy": 0.40404040404040403,
+    "algal_spot": 0.14189189189189189,
+    "leaf_blight": 0.9786096256684492,
+    "phomopsis_spot": 0.03409090909090909
+   }
+  },
+  "ldd_test": {
+   "n": 709,
+   "accuracy": 0.4090267983074753,
+   "macro_f1": 0.3465749760835961,
+   "coverage": 0.8730606488011283,
+   "accuracy_accepted": 0.4410339256865913,
+   "per_class_recall": {
+    "healthy": 0.40404040404040403,
+    "algal_spot": 0.14189189189189189,
+    "leaf_blight": 0.9786096256684492,
+    "phomopsis_spot": 0.03409090909090909
+   }
+  },
+  "ldd_all_shared": {
+   "n": 3402,
+   "accuracy": 0.4056437389770723,
+   "macro_f1": 0.3715717753709156,
+   "coverage": 0.8791887125220459,
+   "accuracy_accepted": 0.41357405549983284,
+   "per_class_recall": {
+    "healthy": 0.38524590163934425,
+    "algal_spot": 0.22510231923601637,
+    "leaf_blight": 0.9730061349693252,
+    "phomopsis_spot": 0.05239179954441914
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.31135531135531136,
+   "macro_f1": 0.35007240557956837,
+   "coverage": 0.7509157509157509,
+   "accuracy_accepted": 0.35121951219512193,
+   "per_class_recall": {
+    "healthy": 0.8235294117647058,
+    "algal_spot": 0.7708333333333334,
+    "leaf_blight": 0.5,
+    "anthracnose": 0.0784313725490196,
+    "phomopsis_spot": 0.078125,
+    "rhizoctonia_blight": 0.05
+   }
+  },
+  "vndurleaf_all": {
+   "n": 1475,
+   "accuracy": 0.29627118644067796,
+   "macro_f1": 0.3534034870579567,
+   "coverage": 0.7674576271186441,
+   "accuracy_accepted": 0.32332155477031804,
+   "per_class_recall": {
+    "healthy": 0.8095238095238095,
+    "algal_spot": 0.751004016064257,
+    "leaf_blight": 0.4166666666666667,
+    "anthracnose": 0.11721611721611722,
+    "phomopsis_spot": 0.11049723756906077,
+    "rhizoctonia_blight": 0.02064896755162242
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null,
+  "psyllid_unknown": {
+   "n": 912,
+   "accepted": 0.9407894736842105,
+   "predicted": {
+    "leaf_blight": 864,
+    "algal_spot": 18,
+    "healthy": 11,
+    "canker": 10,
+    "phomopsis_spot": 5
+   }
+  }
+ },
+ "e2_noV5_base": {
+  "meta": {
+   "sources": [
+    "vinhlong",
+    "durianldd"
+   ],
+   "recipe": "base",
+   "holdout": false,
+   "n_train": 7222,
+   "n_train_by_source": {
+    "durianldd": 3422,
+    "vinhlong": 3800
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.7309782608695652,
+   "macro_f1": 0.6601980563984718,
+   "coverage": 0.9307065217391305,
+   "accuracy_accepted": 0.7642335766423358,
+   "per_class_recall": {
+    "healthy": 0.3838383838383838,
+    "algal_spot": 0.031914893617021274,
+    "leaf_blight": 0.2441860465116279,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.0,
+    "rhizoctonia_blight": 0.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9716981132075472,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 1.0,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9711538461538461,
+    "yellow_leaf": 1.0
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.2695984703632887,
+   "macro_f1": 0.2384966138419841,
+   "coverage": 0.8374760994263862,
+   "accuracy_accepted": 0.2808219178082192,
+   "per_class_recall": {
+    "healthy": 0.3838383838383838,
+    "algal_spot": 0.031914893617021274,
+    "leaf_blight": 0.2441860465116279,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.0,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.17032967032967034,
+   "macro_f1": 0.25228089003412985,
+   "coverage": 0.8214285714285714,
+   "accuracy_accepted": 0.14715719063545152,
+   "per_class_recall": {
+    "healthy": 0.3838383838383838,
+    "algal_spot": 0.031914893617021274,
+    "leaf_blight": 0.2441860465116279,
+    "phomopsis_spot": 0.0
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9852476290832455,
+   "macro_f1": 0.9867617367762804,
+   "coverage": 0.982086406743941,
+   "accuracy_accepted": 0.9914163090128756,
+   "per_class_recall": {
+    "anthracnose": 1.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9716981132075472,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 1.0,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9711538461538461,
+    "yellow_leaf": 1.0
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9858956276445698,
+   "macro_f1": 0.9858413032623031,
+   "coverage": 0.9901269393511989,
+   "accuracy_accepted": 0.99002849002849,
+   "per_class_recall": {
+    "healthy": 0.9949494949494949,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.9865470852017937,
+   "macro_f1": 0.985731414795713,
+   "coverage": 0.9899103139013453,
+   "accuracy_accepted": 0.9898074745186863,
+   "per_class_recall": {
+    "healthy": 0.9949494949494949,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909,
+    "psyllid": 0.9890710382513661
+   }
+  },
+  "ldd_all_shared": {
+   "n": 709,
+   "accuracy": 0.9858956276445698,
+   "macro_f1": 0.9858413032623031,
+   "coverage": 0.9901269393511989,
+   "accuracy_accepted": 0.99002849002849,
+   "per_class_recall": {
+    "healthy": 0.9949494949494949,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.15018315018315018,
+   "macro_f1": 0.16441374364357522,
+   "coverage": 0.7216117216117216,
+   "accuracy_accepted": 0.15228426395939088,
+   "per_class_recall": {
+    "healthy": 0.4411764705882353,
+    "algal_spot": 0.020833333333333332,
+    "leaf_blight": 0.0,
+    "anthracnose": 0.47058823529411764,
+    "phomopsis_spot": 0.015625,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "vndurleaf_all": {
+   "n": 1475,
+   "accuracy": 0.1464406779661017,
+   "macro_f1": 0.16172903986596932,
+   "coverage": 0.7403389830508474,
+   "accuracy_accepted": 0.152014652014652,
+   "per_class_recall": {
+    "healthy": 0.43452380952380953,
+    "algal_spot": 0.012048192771084338,
+    "leaf_blight": 0.0,
+    "anthracnose": 0.48717948717948717,
+    "phomopsis_spot": 0.019337016574585635,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null
+ },
+ "e2_noV5_field": {
+  "meta": {
+   "sources": [
+    "vinhlong",
+    "durianldd"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 7222,
+   "n_train_by_source": {
+    "durianldd": 3422,
+    "vinhlong": 3800
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.7540760869565217,
+   "macro_f1": 0.6864015898440807,
+   "coverage": 0.9177989130434783,
+   "accuracy_accepted": 0.7986676535899334,
+   "per_class_recall": {
+    "healthy": 0.6464646464646465,
+    "algal_spot": 0.0425531914893617,
+    "leaf_blight": 0.26744186046511625,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.07058823529411765,
+    "rhizoctonia_blight": 0.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9905660377358491,
+    "canker": 1.0,
+    "pink_disease": 0.9696969696969697,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 1.0
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.3365200764818356,
+   "macro_f1": 0.3173399586670343,
+   "coverage": 0.7973231357552581,
+   "accuracy_accepted": 0.36211031175059955,
+   "per_class_recall": {
+    "healthy": 0.6464646464646465,
+    "algal_spot": 0.0425531914893617,
+    "leaf_blight": 0.26744186046511625,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.07058823529411765,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.2664835164835165,
+   "macro_f1": 0.35105247726207817,
+   "coverage": 0.7802197802197802,
+   "accuracy_accepted": 0.25704225352112675,
+   "per_class_recall": {
+    "healthy": 0.6464646464646465,
+    "algal_spot": 0.0425531914893617,
+    "leaf_blight": 0.26744186046511625,
+    "phomopsis_spot": 0.07058823529411765
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9841938883034773,
+   "macro_f1": 0.9846416594424566,
+   "coverage": 0.9841938883034773,
+   "accuracy_accepted": 0.9935760171306209,
+   "per_class_recall": {
+    "anthracnose": 1.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9905660377358491,
+    "canker": 1.0,
+    "pink_disease": 0.9696969696969697,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 1.0
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9830747531734838,
+   "macro_f1": 0.9849505894283404,
+   "coverage": 0.9873060648801129,
+   "accuracy_accepted": 0.9914285714285714,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9662162162162162,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.984304932735426,
+   "macro_f1": 0.9844511412742782,
+   "coverage": 0.9887892376681614,
+   "accuracy_accepted": 0.9920634920634921,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9662162162162162,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909,
+    "psyllid": 0.9890710382513661
+   }
+  },
+  "ldd_all_shared": {
+   "n": 709,
+   "accuracy": 0.9830747531734838,
+   "macro_f1": 0.9849505894283404,
+   "coverage": 0.9873060648801129,
+   "accuracy_accepted": 0.9914285714285714,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9662162162162162,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9659090909090909
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.2783882783882784,
+   "macro_f1": 0.32400026387363595,
+   "coverage": 0.6703296703296703,
+   "accuracy_accepted": 0.3224043715846995,
+   "per_class_recall": {
+    "healthy": 0.7058823529411765,
+    "algal_spot": 0.0625,
+    "leaf_blight": 0.0625,
+    "anthracnose": 0.47058823529411764,
+    "phomopsis_spot": 0.375,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "vndurleaf_all": {
+   "n": 1475,
+   "accuracy": 0.2576271186440678,
+   "macro_f1": 0.29592411819908593,
+   "coverage": 0.671864406779661,
+   "accuracy_accepted": 0.3087790110998991,
+   "per_class_recall": {
+    "healthy": 0.7619047619047619,
+    "algal_spot": 0.024096385542168676,
+    "leaf_blight": 0.023809523809523808,
+    "anthracnose": 0.46886446886446886,
+    "phomopsis_spot": 0.32044198895027626,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null
+ },
+ "F_all_field": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong",
+    "durianldd",
+    "vndurleaf"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 10496,
+   "n_train_by_source": {
+    "durianldd": 3422,
+    "mendeley_v5": 2072,
+    "vinhlong": 3800,
+    "vndurleaf": 1202
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.9721467391304348,
+   "macro_f1": 0.9725379639446116,
+   "coverage": 0.9775815217391305,
+   "accuracy_accepted": 0.9840166782487839,
+   "per_class_recall": {
+    "healthy": 0.9696969696969697,
+    "algal_spot": 0.9893617021276596,
+    "leaf_blight": 0.9069767441860465,
+    "anthracnose": 0.978021978021978,
+    "phomopsis_spot": 0.9647058823529412,
+    "rhizoctonia_blight": 0.975,
+    "thrips": 1.0,
+    "stem_blight": 0.9622641509433962,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 1.0,
+    "fruit_rot": 0.9859154929577465,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 1.0
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9617590822179732,
+   "macro_f1": 0.9625837424541657,
+   "coverage": 0.9636711281070746,
+   "accuracy_accepted": 0.9781746031746031,
+   "per_class_recall": {
+    "healthy": 0.9696969696969697,
+    "algal_spot": 0.9893617021276596,
+    "leaf_blight": 0.9069767441860465,
+    "anthracnose": 0.9620253164556962,
+    "phomopsis_spot": 0.9647058823529412,
+    "rhizoctonia_blight": 0.975
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.9587912087912088,
+   "macro_f1": 0.9712197333526041,
+   "coverage": 0.9560439560439561,
+   "accuracy_accepted": 0.9770114942528736,
+   "per_class_recall": {
+    "healthy": 0.9696969696969697,
+    "algal_spot": 0.9893617021276596,
+    "leaf_blight": 0.9069767441860465,
+    "phomopsis_spot": 0.9647058823529412
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9778714436248683,
+   "macro_f1": 0.9830634948878256,
+   "coverage": 0.9852476290832455,
+   "accuracy_accepted": 0.9871657754010695,
+   "per_class_recall": {
+    "anthracnose": 0.9902912621359223,
+    "thrips": 1.0,
+    "stem_blight": 0.9622641509433962,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 1.0,
+    "fruit_rot": 0.9859154929577465,
+    "sooty_mold": 0.9423076923076923,
+    "yellow_leaf": 1.0
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9844851904090268,
+   "macro_f1": 0.9850122242219432,
+   "coverage": 0.9844851904090268,
+   "accuracy_accepted": 0.9885386819484241,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.972972972972973,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9602272727272727
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.9854260089686099,
+   "macro_f1": 0.9850511004123745,
+   "coverage": 0.9831838565022422,
+   "accuracy_accepted": 0.9897377423033067,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.972972972972973,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9602272727272727,
+    "psyllid": 0.9890710382513661
+   }
+  },
+  "ldd_all_shared": {
+   "n": 709,
+   "accuracy": 0.9844851904090268,
+   "macro_f1": 0.9850122242219432,
+   "coverage": 0.9844851904090268,
+   "accuracy_accepted": 0.9885386819484241,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.972972972972973,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9602272727272727
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.9487179487179487,
+   "macro_f1": 0.940971869261343,
+   "coverage": 0.9487179487179487,
+   "accuracy_accepted": 0.9768339768339769,
+   "per_class_recall": {
+    "healthy": 0.9411764705882353,
+    "algal_spot": 0.9583333333333334,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9803921568627451,
+    "phomopsis_spot": 0.96875,
+    "rhizoctonia_blight": 0.9333333333333333
+   }
+  },
+  "vndurleaf_all": {
+   "n": 273,
+   "accuracy": 0.9487179487179487,
+   "macro_f1": 0.940971869261343,
+   "coverage": 0.9487179487179487,
+   "accuracy_accepted": 0.9768339768339769,
+   "per_class_recall": {
+    "healthy": 0.9411764705882353,
+    "algal_spot": 0.9583333333333334,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9803921568627451,
+    "phomopsis_spot": 0.96875,
+    "rhizoctonia_blight": 0.9333333333333333
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null
+ },
+ "F_all_field_holdout": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong",
+    "durianldd",
+    "vndurleaf"
+   ],
+   "recipe": "field",
+   "holdout": true,
+   "n_train": 8646,
+   "n_train_by_source": {
+    "durianldd": 2980,
+    "mendeley_v5": 1657,
+    "vinhlong": 3043,
+    "vndurleaf": 966
+   }
+  },
+  "temperature": 0.6239980402478239,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.970108695652174,
+   "macro_f1": 0.9709307300688274,
+   "coverage": 0.9728260869565217,
+   "accuracy_accepted": 0.9832402234636871,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.8953488372093024,
+    "anthracnose": 0.978021978021978,
+    "phomopsis_spot": 0.9647058823529412,
+    "rhizoctonia_blight": 0.9875,
+    "thrips": 0.9855072463768116,
+    "stem_blight": 0.9716981132075472,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9191919191919192,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.99,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9326923076923077,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9655831739961759,
+   "macro_f1": 0.967466925645255,
+   "coverage": 0.9674952198852772,
+   "accuracy_accepted": 0.9782608695652174,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.8953488372093024,
+    "anthracnose": 0.9746835443037974,
+    "phomopsis_spot": 0.9647058823529412,
+    "rhizoctonia_blight": 0.9875
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.9587912087912088,
+   "macro_f1": 0.9737079903536057,
+   "coverage": 0.9642857142857143,
+   "accuracy_accepted": 0.9772079772079773,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.8953488372093024,
+    "phomopsis_spot": 0.9647058823529412
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9726027397260274,
+   "macro_f1": 0.9794236563734445,
+   "coverage": 0.9757639620653319,
+   "accuracy_accepted": 0.9859611231101512,
+   "per_class_recall": {
+    "anthracnose": 0.9805825242718447,
+    "thrips": 0.9855072463768116,
+    "stem_blight": 0.9716981132075472,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9191919191919192,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.99,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9326923076923077,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9844851904090268,
+   "macro_f1": 0.9870708170879041,
+   "coverage": 0.9858956276445698,
+   "accuracy_accepted": 0.9871244635193133,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9594594594594594,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9772727272727273
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.9854260089686099,
+   "macro_f1": 0.9855995098836724,
+   "coverage": 0.9854260089686099,
+   "accuracy_accepted": 0.987485779294653,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9594594594594594,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9772727272727273,
+    "psyllid": 0.9890710382513661
+   }
+  },
+  "ldd_all_shared": {
+   "n": 1061,
+   "accuracy": 0.9792648444863337,
+   "macro_f1": 0.9821558275454274,
+   "coverage": 0.9820923656927427,
+   "accuracy_accepted": 0.9865642994241842,
+   "per_class_recall": {
+    "healthy": 0.9966101694915255,
+    "algal_spot": 0.9547511312217195,
+    "leaf_blight": 0.9893238434163701,
+    "phomopsis_spot": 0.9696969696969697
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.9377289377289377,
+   "macro_f1": 0.9341892669088253,
+   "coverage": 0.9487179487179487,
+   "accuracy_accepted": 0.9575289575289575,
+   "per_class_recall": {
+    "healthy": 0.8823529411764706,
+    "algal_spot": 0.9375,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9607843137254902,
+    "phomopsis_spot": 1.0,
+    "rhizoctonia_blight": 0.9166666666666666
+   }
+  },
+  "vndurleaf_all": {
+   "n": 509,
+   "accuracy": 0.9508840864440079,
+   "macro_f1": 0.9495375432042882,
+   "coverage": 0.9646365422396856,
+   "accuracy_accepted": 0.9653767820773931,
+   "per_class_recall": {
+    "healthy": 0.9122807017543859,
+    "algal_spot": 0.967032967032967,
+    "leaf_blight": 0.8666666666666667,
+    "anthracnose": 0.9680851063829787,
+    "phomopsis_spot": 0.9669421487603306,
+    "rhizoctonia_blight": 0.9482758620689655
+   }
+  },
+  "holdout_v2_fold0": {
+   "n": 1172,
+   "accuracy": 0.9667235494880546,
+   "macro_f1": 0.9677454673169971,
+   "coverage": 0.9744027303754266,
+   "accuracy_accepted": 0.978108581436077,
+   "per_class_recall": {
+    "healthy": 0.9871794871794872,
+    "algal_spot": 0.9861111111111112,
+    "leaf_blight": 0.8714285714285714,
+    "anthracnose": 0.952054794520548,
+    "phomopsis_spot": 0.9846153846153847,
+    "rhizoctonia_blight": 0.9696969696969697,
+    "thrips": 0.9821428571428571,
+    "stem_blight": 0.9879518072289156,
+    "canker": 0.9859154929577465,
+    "pink_disease": 0.9518072289156626,
+    "gummosis": 1.0,
+    "mealybug": 0.9594594594594594,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9176470588235294,
+    "yellow_leaf": 0.9880952380952381
+   }
+  },
+  "holdout_ldd_val": {
+   "n": 678,
+   "accuracy": 0.971976401179941,
+   "macro_f1": 0.9729874389000523,
+   "coverage": 0.9808259587020649,
+   "accuracy_accepted": 0.9834586466165414,
+   "per_class_recall": {
+    "healthy": 0.9833333333333333,
+    "algal_spot": 0.9655172413793104,
+    "leaf_blight": 0.9722222222222222,
+    "anthracnose": 0.9767441860465116,
+    "phomopsis_spot": 0.9448275862068966,
+    "rhizoctonia_blight": 0.9821428571428571,
+    "psyllid": 1.0
+   }
+  }
+ },
+ "L1_noLDD_field": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong",
+    "vndurleaf"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 7074,
+   "n_train_by_source": {
+    "mendeley_v5": 2072,
+    "vinhlong": 3800,
+    "vndurleaf": 1202
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.9735054347826086,
+   "macro_f1": 0.9739100090655997,
+   "coverage": 0.9755434782608695,
+   "accuracy_accepted": 0.9867688022284122,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.8953488372093024,
+    "anthracnose": 0.978021978021978,
+    "phomopsis_spot": 0.9882352941176471,
+    "rhizoctonia_blight": 0.975,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9393939393939394,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9519230769230769,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9655831739961759,
+   "macro_f1": 0.967362980204982,
+   "coverage": 0.97131931166348,
+   "accuracy_accepted": 0.9783464566929134,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.8953488372093024,
+    "anthracnose": 0.9746835443037974,
+    "phomopsis_spot": 0.9882352941176471,
+    "rhizoctonia_blight": 0.975
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.9615384615384616,
+   "macro_f1": 0.9739087574948502,
+   "coverage": 0.9752747252747253,
+   "accuracy_accepted": 0.9746478873239437,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.8953488372093024,
+    "phomopsis_spot": 0.9882352941176471
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9778714436248683,
+   "macro_f1": 0.9820488358130539,
+   "coverage": 0.9778714436248683,
+   "accuracy_accepted": 0.9913793103448276,
+   "per_class_recall": {
+    "anthracnose": 0.9805825242718447,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 0.989010989010989,
+    "pink_disease": 0.9393939393939394,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9519230769230769,
+    "yellow_leaf": 0.9901960784313726
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.45698166431593795,
+   "macro_f1": 0.39725635825163863,
+   "coverage": 0.8321579689703809,
+   "accuracy_accepted": 0.48983050847457626,
+   "per_class_recall": {
+    "healthy": 0.5858585858585859,
+    "algal_spot": 0.14189189189189189,
+    "leaf_blight": 0.9572192513368984,
+    "phomopsis_spot": 0.045454545454545456
+   }
+  },
+  "ldd_test": {
+   "n": 709,
+   "accuracy": 0.45698166431593795,
+   "macro_f1": 0.39725635825163863,
+   "coverage": 0.8321579689703809,
+   "accuracy_accepted": 0.48983050847457626,
+   "per_class_recall": {
+    "healthy": 0.5858585858585859,
+    "algal_spot": 0.14189189189189189,
+    "leaf_blight": 0.9572192513368984,
+    "phomopsis_spot": 0.045454545454545456
+   }
+  },
+  "ldd_all_shared": {
+   "n": 3402,
+   "accuracy": 0.44914756025867136,
+   "macro_f1": 0.4119814855448919,
+   "coverage": 0.7883597883597884,
+   "accuracy_accepted": 0.4888143176733781,
+   "per_class_recall": {
+    "healthy": 0.5645491803278688,
+    "algal_spot": 0.20600272851296045,
+    "leaf_blight": 0.9460122699386503,
+    "phomopsis_spot": 0.06264236902050115
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.945054945054945,
+   "macro_f1": 0.9416182972627082,
+   "coverage": 0.945054945054945,
+   "accuracy_accepted": 0.9689922480620154,
+   "per_class_recall": {
+    "healthy": 0.9411764705882353,
+    "algal_spot": 0.9166666666666666,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9607843137254902,
+    "phomopsis_spot": 1.0,
+    "rhizoctonia_blight": 0.9333333333333333
+   }
+  },
+  "vndurleaf_all": {
+   "n": 273,
+   "accuracy": 0.945054945054945,
+   "macro_f1": 0.9416182972627082,
+   "coverage": 0.945054945054945,
+   "accuracy_accepted": 0.9689922480620154,
+   "per_class_recall": {
+    "healthy": 0.9411764705882353,
+    "algal_spot": 0.9166666666666666,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9607843137254902,
+    "phomopsis_spot": 1.0,
+    "rhizoctonia_blight": 0.9333333333333333
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null,
+  "psyllid_unknown": {
+   "n": 912,
+   "accepted": 0.8432017543859649,
+   "predicted": {
+    "leaf_blight": 826,
+    "algal_spot": 24,
+    "healthy": 19,
+    "canker": 13,
+    "pink_disease": 12
+   }
+  }
+ },
+ "L2_noVND_field": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong",
+    "durianldd"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 9294,
+   "n_train_by_source": {
+    "durianldd": 3422,
+    "mendeley_v5": 2072,
+    "vinhlong": 3800
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.9721467391304348,
+   "macro_f1": 0.9726108065204422,
+   "coverage": 0.9782608695652174,
+   "accuracy_accepted": 0.9819444444444444,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.872093023255814,
+    "anthracnose": 0.9835164835164835,
+    "phomopsis_spot": 0.9411764705882353,
+    "rhizoctonia_blight": 0.9875,
+    "thrips": 1.0,
+    "stem_blight": 0.9716981132075472,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9615384615384616,
+    "yellow_leaf": 1.0
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9579349904397706,
+   "macro_f1": 0.9604053870355692,
+   "coverage": 0.9655831739961759,
+   "accuracy_accepted": 0.9762376237623762,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.872093023255814,
+    "anthracnose": 0.9873417721518988,
+    "phomopsis_spot": 0.9411764705882353,
+    "rhizoctonia_blight": 0.9875
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.945054945054945,
+   "macro_f1": 0.9645437402918943,
+   "coverage": 0.9615384615384616,
+   "accuracy_accepted": 0.9714285714285714,
+   "per_class_recall": {
+    "healthy": 0.98989898989899,
+    "algal_spot": 0.9680851063829787,
+    "leaf_blight": 0.872093023255814,
+    "phomopsis_spot": 0.9411764705882353
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9799789251844047,
+   "macro_f1": 0.9855248884038827,
+   "coverage": 0.9852476290832455,
+   "accuracy_accepted": 0.9850267379679144,
+   "per_class_recall": {
+    "anthracnose": 0.9805825242718447,
+    "thrips": 1.0,
+    "stem_blight": 0.9716981132075472,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9615384615384616,
+    "yellow_leaf": 1.0
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9887165021156559,
+   "macro_f1": 0.9899306846472157,
+   "coverage": 0.9858956276445698,
+   "accuracy_accepted": 0.994277539341917,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9715909090909091
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.9887892376681614,
+   "macro_f1": 0.9896136567652709,
+   "coverage": 0.9865470852017937,
+   "accuracy_accepted": 0.9943181818181818,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9715909090909091,
+    "psyllid": 0.9890710382513661
+   }
+  },
+  "ldd_all_shared": {
+   "n": 709,
+   "accuracy": 0.9887165021156559,
+   "macro_f1": 0.9899306846472157,
+   "coverage": 0.9858956276445698,
+   "accuracy_accepted": 0.994277539341917,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9864864864864865,
+    "leaf_blight": 0.9946524064171123,
+    "phomopsis_spot": 0.9715909090909091
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.34065934065934067,
+   "macro_f1": 0.39394388833922117,
+   "coverage": 0.7802197802197802,
+   "accuracy_accepted": 0.3568075117370892,
+   "per_class_recall": {
+    "healthy": 0.6470588235294118,
+    "algal_spot": 0.625,
+    "leaf_blight": 0.5,
+    "anthracnose": 0.09803921568627451,
+    "phomopsis_spot": 0.390625,
+    "rhizoctonia_blight": 0.05
+   }
+  },
+  "vndurleaf_all": {
+   "n": 1475,
+   "accuracy": 0.3152542372881356,
+   "macro_f1": 0.37761122912116746,
+   "coverage": 0.775593220338983,
+   "accuracy_accepted": 0.3382867132867133,
+   "per_class_recall": {
+    "healthy": 0.6369047619047619,
+    "algal_spot": 0.6465863453815262,
+    "leaf_blight": 0.3333333333333333,
+    "anthracnose": 0.11355311355311355,
+    "phomopsis_spot": 0.36187845303867405,
+    "rhizoctonia_blight": 0.02064896755162242
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null
+ },
+ "L3_noV5_field": {
+  "meta": {
+   "sources": [
+    "vinhlong",
+    "durianldd",
+    "vndurleaf"
+   ],
+   "recipe": "field",
+   "holdout": false,
+   "n_train": 8424,
+   "n_train_by_source": {
+    "durianldd": 3422,
+    "vinhlong": 3800,
+    "vndurleaf": 1202
+   }
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.7629076086956522,
+   "macro_f1": 0.7019782520762489,
+   "coverage": 0.9191576086956522,
+   "accuracy_accepted": 0.8056171470805618,
+   "per_class_recall": {
+    "healthy": 0.696969696969697,
+    "algal_spot": 0.05319148936170213,
+    "leaf_blight": 0.2558139534883721,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.16470588235294117,
+    "rhizoctonia_blight": 0.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.99,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9615384615384616,
+    "yellow_leaf": 1.0
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.361376673040153,
+   "macro_f1": 0.34423985527845075,
+   "coverage": 0.7934990439770554,
+   "accuracy_accepted": 0.3855421686746988,
+   "per_class_recall": {
+    "healthy": 0.696969696969697,
+    "algal_spot": 0.05319148936170213,
+    "leaf_blight": 0.2558139534883721,
+    "anthracnose": 1.0,
+    "phomopsis_spot": 0.16470588235294117,
+    "rhizoctonia_blight": 0.0
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.3021978021978022,
+   "macro_f1": 0.3950037817268672,
+   "coverage": 0.7802197802197802,
+   "accuracy_accepted": 0.2852112676056338,
+   "per_class_recall": {
+    "healthy": 0.696969696969697,
+    "algal_spot": 0.05319148936170213,
+    "leaf_blight": 0.2558139534883721,
+    "phomopsis_spot": 0.16470588235294117
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9841938883034773,
+   "macro_f1": 0.9846572065397275,
+   "coverage": 0.9884088514225501,
+   "accuracy_accepted": 0.9914712153518124,
+   "per_class_recall": {
+    "anthracnose": 1.0,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9711538461538461,
+    "mealybug": 0.99,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9615384615384616,
+    "yellow_leaf": 1.0
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.9887165021156559,
+   "macro_f1": 0.9888332541944819,
+   "coverage": 0.9844851904090268,
+   "accuracy_accepted": 0.9885386819484241,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9797297297297297,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9715909090909091
+   }
+  },
+  "ldd_test": {
+   "n": 892,
+   "accuracy": 0.9899103139013453,
+   "macro_f1": 0.9893094836351427,
+   "coverage": 0.9854260089686099,
+   "accuracy_accepted": 0.9897610921501706,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9797297297297297,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9715909090909091,
+    "psyllid": 0.994535519125683
+   }
+  },
+  "ldd_all_shared": {
+   "n": 709,
+   "accuracy": 0.9887165021156559,
+   "macro_f1": 0.9888332541944819,
+   "coverage": 0.9844851904090268,
+   "accuracy_accepted": 0.9885386819484241,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9797297297297297,
+    "leaf_blight": 1.0,
+    "phomopsis_spot": 0.9715909090909091
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.9413919413919414,
+   "macro_f1": 0.9373349788896727,
+   "coverage": 0.9597069597069597,
+   "accuracy_accepted": 0.9656488549618321,
+   "per_class_recall": {
+    "healthy": 0.8823529411764706,
+    "algal_spot": 0.9375,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9411764705882353,
+    "phomopsis_spot": 0.984375,
+    "rhizoctonia_blight": 0.9666666666666667
+   }
+  },
+  "vndurleaf_all": {
+   "n": 273,
+   "accuracy": 0.9413919413919414,
+   "macro_f1": 0.9373349788896727,
+   "coverage": 0.9597069597069597,
+   "accuracy_accepted": 0.9656488549618321,
+   "per_class_recall": {
+    "healthy": 0.8823529411764706,
+    "algal_spot": 0.9375,
+    "leaf_blight": 0.8125,
+    "anthracnose": 0.9411764705882353,
+    "phomopsis_spot": 0.984375,
+    "rhizoctonia_blight": 0.9666666666666667
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null
+ },
+ "v2": {
+  "meta": {
+   "sources": [
+    "mendeley_v5",
+    "vinhlong"
+   ],
+   "recipe": "base",
+   "holdout": null,
+   "n_train": null,
+   "n_train_by_source": null
+  },
+  "temperature": 0.6441690198003455,
+  "threshold": 0.76,
+  "v2_test": {
+   "n": 1472,
+   "accuracy": 0.9796195652173914,
+   "macro_f1": 0.9802770359291135,
+   "coverage": 0.9870923913043478,
+   "accuracy_accepted": 0.987611837577426,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.9651162790697675,
+    "anthracnose": 0.978021978021978,
+    "phomopsis_spot": 0.9882352941176471,
+    "rhizoctonia_blight": 0.975,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9519230769230769,
+    "yellow_leaf": 0.9803921568627451
+   }
+  },
+  "v2_test_leaf": {
+   "n": 523,
+   "accuracy": 0.9789674952198852,
+   "macro_f1": 0.9809593794904609,
+   "coverage": 0.9789674952198852,
+   "accuracy_accepted": 0.98828125,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.9651162790697675,
+    "anthracnose": 0.9620253164556962,
+    "phomopsis_spot": 0.9882352941176471,
+    "rhizoctonia_blight": 0.975
+   }
+  },
+  "v2_test_leaf_shared": {
+   "n": 364,
+   "accuracy": 0.9835164835164835,
+   "macro_f1": 0.9899501850749843,
+   "coverage": 0.9807692307692307,
+   "accuracy_accepted": 0.988795518207283,
+   "per_class_recall": {
+    "healthy": 1.0,
+    "algal_spot": 0.9787234042553191,
+    "leaf_blight": 0.9651162790697675,
+    "phomopsis_spot": 0.9882352941176471
+   }
+  },
+  "v2_test_field": {
+   "n": 949,
+   "accuracy": 0.9799789251844047,
+   "macro_f1": 0.9831762754377739,
+   "coverage": 0.9915700737618546,
+   "accuracy_accepted": 0.9872476089266737,
+   "per_class_recall": {
+    "anthracnose": 0.9902912621359223,
+    "thrips": 1.0,
+    "stem_blight": 0.9811320754716981,
+    "canker": 1.0,
+    "pink_disease": 0.9494949494949495,
+    "gummosis": 0.9807692307692307,
+    "mealybug": 0.98,
+    "fruit_rot": 1.0,
+    "sooty_mold": 0.9519230769230769,
+    "yellow_leaf": 0.9803921568627451
+   }
+  },
+  "ldd_test_shared": {
+   "n": 709,
+   "accuracy": 0.4245416078984485,
+   "macro_f1": 0.34586783922201536,
+   "coverage": 0.8787023977433004,
+   "accuracy_accepted": 0.434991974317817,
+   "per_class_recall": {
+    "healthy": 0.5707070707070707,
+    "algal_spot": 0.06756756756756757,
+    "leaf_blight": 0.9358288770053476,
+    "phomopsis_spot": 0.017045454545454544
+   }
+  },
+  "ldd_test": {
+   "n": 709,
+   "accuracy": 0.4245416078984485,
+   "macro_f1": 0.34586783922201536,
+   "coverage": 0.8787023977433004,
+   "accuracy_accepted": 0.434991974317817,
+   "per_class_recall": {
+    "healthy": 0.5707070707070707,
+    "algal_spot": 0.06756756756756757,
+    "leaf_blight": 0.9358288770053476,
+    "phomopsis_spot": 0.017045454545454544
+   }
+  },
+  "ldd_all_shared": {
+   "n": 3402,
+   "accuracy": 0.3991769547325103,
+   "macro_f1": 0.34094231892766175,
+   "coverage": 0.8615520282186949,
+   "accuracy_accepted": 0.413510747185261,
+   "per_class_recall": {
+    "healthy": 0.5061475409836066,
+    "algal_spot": 0.10641200545702592,
+    "leaf_blight": 0.9374233128834356,
+    "phomopsis_spot": 0.025056947608200455
+   }
+  },
+  "vndurleaf_test": {
+   "n": 273,
+   "accuracy": 0.37362637362637363,
+   "macro_f1": 0.4015751752053123,
+   "coverage": 0.7875457875457875,
+   "accuracy_accepted": 0.386046511627907,
+   "per_class_recall": {
+    "healthy": 0.7058823529411765,
+    "algal_spot": 0.8125,
+    "leaf_blight": 0.625,
+    "anthracnose": 0.2549019607843137,
+    "phomopsis_spot": 0.21875,
+    "rhizoctonia_blight": 0.03333333333333333
+   }
+  },
+  "vndurleaf_all": {
+   "n": 1475,
+   "accuracy": 0.32745762711864407,
+   "macro_f1": 0.36544184472122904,
+   "coverage": 0.8115254237288135,
+   "accuracy_accepted": 0.3467000835421888,
+   "per_class_recall": {
+    "healthy": 0.6964285714285714,
+    "algal_spot": 0.7751004016064257,
+    "leaf_blight": 0.5,
+    "anthracnose": 0.18681318681318682,
+    "phomopsis_spot": 0.212707182320442,
+    "rhizoctonia_blight": 0.008849557522123894
+   }
+  },
+  "holdout_v2_fold0": null,
+  "holdout_ldd_val": null,
+  "psyllid_unknown": {
+   "n": 912,
+   "accepted": 0.8717105263157895,
+   "predicted": {
+    "leaf_blight": 804,
+    "pink_disease": 31,
+    "healthy": 26,
+    "canker": 26,
+    "algal_spot": 7
+   }
+  }
+ }
+}

@@ -30,8 +30,8 @@ from ..env import weather
 from . import plain, service
 from .predictor import ImageError, Predictor
 
-MODEL_PATH = config.MODELS_DIR / "durian_v2.onnx"
-CARD_PATH = config.MODELS_DIR / "durian_v2.json"
+MODEL_PATH = config.MODELS_DIR / "durian_v3.onnx"     # bản 3: 16 lớp, học bốn bộ ảnh (bước 8)
+CARD_PATH = config.MODELS_DIR / "durian_v3.json"
 EVIDENCE_PATH = config.REPORTS_DIR / "evidence.json"
 WEB_DIR = config.PROJECT_ROOT / "web"
 SAMPLES_DIR = WEB_DIR / "samples"
@@ -45,7 +45,7 @@ app = FastAPI(title="Chẩn đoán bệnh sầu riêng", docs_url="/api/docs", r
 @lru_cache(maxsize=1)
 def get_predictor() -> Predictor:
     if not MODEL_PATH.exists() or not CARD_PATH.exists():
-        raise HTTPException(status_code=503, detail="Chưa có mô hình: cần models/durian_v2.onnx và durian_v2.json.")
+        raise HTTPException(status_code=503, detail="Chưa có mô hình: cần models/durian_v3.onnx và durian_v3.json.")
     return Predictor(MODEL_PATH, CARD_PATH)
 
 

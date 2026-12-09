@@ -50,7 +50,7 @@ def main() -> None:
         class_keys = taxonomy.classes_of_source(taxonomy.SOURCE_LEAF)
         in_scope = (index["source"] == taxonomy.SOURCE_LEAF).to_numpy()
     else:
-        class_keys = taxonomy.CLASS_KEYS
+        class_keys = taxonomy.V2_CLASS_KEYS
         in_scope = np.ones(len(index), dtype=bool)
     labels = index["label"].map({key: i for i, key in enumerate(class_keys)}).fillna(-1).astype(int).to_numpy()
     dev = (index["split"] == "dev").to_numpy() & in_scope

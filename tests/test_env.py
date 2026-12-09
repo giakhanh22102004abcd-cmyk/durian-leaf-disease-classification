@@ -42,7 +42,7 @@ def test_pressure_follows_the_weather_each_disease_prefers():
     cold = risk.summarize(days(temp=12, humidity=95, rain=30, wet_hours=20))
     assert risk.pressure("anthracnose", cold).score == 0
     ranked = risk.pressure_for_all(WET)
-    assert len(ranked) == 14 and [p.score for p in ranked] == sorted((p.score for p in ranked), reverse=True)
+    assert len(ranked) == len(risk.PROFILES) - 1 and [p.score for p in ranked] == sorted((p.score for p in ranked), reverse=True)
     assert all(0 <= p.score <= 100 and p.basis for p in ranked)
 
 

@@ -1,0 +1,38 @@
+{
+ "convnext_tiny:học dữ liệu cũ": {
+  "v2_test": 94.4,
+  "ldd_test_4lop": 32.0,
+  "ldd_test_5lop": 25.4,
+  "v5_test_4lop": 93.4
+ },
+ "convnext_tiny:học cũ + DurianLDD": {
+  "v2_test": 91.7,
+  "ldd_test_4lop": 86.6,
+  "ldd_test_5lop": 87.0,
+  "v5_test_4lop": 88.7
+ },
+ "convnext_tiny:bỏ Mendeley (đo chiều ngược)": {
+  "v2_test": 73.4,
+  "ldd_test_4lop": 86.7,
+  "ldd_test_5lop": 87.4,
+  "v5_test_4lop": 26.4
+ },
+ "dinov2_vits14:học dữ liệu cũ": {
+  "v2_test": 93.5,
+  "ldd_test_4lop": 46.0,
+  "ldd_test_5lop": 36.5,
+  "v5_test_4lop": 91.2
+ },
+ "dinov2_vits14:học cũ + DurianLDD": {
+  "v2_test": 92.3,
+  "ldd_test_4lop": 84.8,
+  "ldd_test_5lop": 85.2,
+  "v5_test_4lop": 89.6
+ },
+ "dinov2_vits14:bỏ Mendeley (đo chiều ngược)": {
+  "v2_test": 73.3,
+  "ldd_test_4lop": 84.8,
+  "ldd_test_5lop": 85.4,
+  "v5_test_4lop": 26.4
+ }
+}

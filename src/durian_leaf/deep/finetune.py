@@ -48,6 +48,7 @@ class TrainConfig:
     min_scale: float = 0.35       # diện tích nhỏ nhất của vùng cắt ngẫu nhiên
     seed: int = 42
     grad_checkpointing: bool = False   # gọn bộ nhớ GPU: tính lại activation từng khối khi lan truyền ngược
+    field_aug: bool = False       # thêm các kiểu hỏng ảnh của điện thoại và ứng dụng nhắn tin (``field_augment``)
 
 
 def seed_everything(seed: int) -> None:
@@ -110,6 +111,47 @@ def gpu_augment(x: torch.Tensor, size: int, min_scale: float, generator: torch.G
         kernel = (kernel[:, None] * kernel[None, :] / 256.0).expand(3, 1, 5, 5)
         out[blur] = F.conv2d(out[blur], kernel, padding=2, groups=3)
     return out.clamp_(0, 1)
+
+
+def field_augment(x: torch.Tensor, generator: torch.Generator, rng: np.random.Generator) -> torch.Tensor:
+    """Các kiểu hỏng ảnh mà ``gpu_augment`` chưa có, gặp khi ảnh đi từ điện thoại của nhà vườn tới mô hình.
+
+    Mỗi kiểu áp cho một phần lô, độc lập nhau: lệch cân bằng trắng (một nửa số ảnh, mỗi kênh ±12%), đổi gamma
+    (30%, x0,67..1,5), phơi sáng sai (20%, x0,55..1,45), độ phân giải thấp (30%, thu về 25..75% cạnh rồi phóng
+    lại), nhiễu hạt (25%, sigma 0,01..0,08) và cuối cùng nén JPEG như khi gửi qua Zalo hay Messenger (35%, chất
+    lượng 10..74). Nén JPEG làm trên CPU bằng OpenCV, giống hệt phép thử độ bền ở bước đánh giá.
+    """
+    b, device, size = x.shape[0], x.device, x.shape[-1]
+
+    def rand(*shape):
+        return torch.rand(*shape, device=device, generator=generator)
+
+    gains = 1 + (rand(b, 3, 1, 1) * 2 - 1) * 0.12
+    x = torch.where(rand(b, 1, 1, 1) < 0.5, x * gains, x)
+    gamma = torch.exp((rand(b, 1, 1, 1) * 2 - 1) * math.log(1.5))
+    x = torch.where(rand(b, 1, 1, 1) < 0.3, x.clamp(1e-4, 1) ** gamma, x)
+    exposure = 0.55 + 0.9 * rand(b, 1, 1, 1)
+    x = torch.where(rand(b, 1, 1, 1) < 0.2, x * exposure, x).clamp(0, 1)
+    sides = (size * (0.25 + 0.5 * rand(b))).long().tolist()
+    for i in torch.nonzero(rand(b) < 0.3).flatten().tolist():
+        small = F.interpolate(x[i : i + 1], size=(sides[i], sides[i]), mode="area")
+        x[i : i + 1] = F.interpolate(small, size=(size, size), mode="bilinear", align_corners=False)
+    sigma = 0.01 + 0.07 * rand(b, 1, 1, 1)
+    noise = torch.randn(x.shape, device=device, generator=generator) * sigma
+    x = torch.where(rand(b, 1, 1, 1) < 0.25, x + noise, x).clamp(0, 1)
+    chosen = np.flatnonzero(rng.random(b) < 0.35)
+    if len(chosen):
+        import cv2
+
+        index = torch.from_numpy(chosen).to(device)
+        arrays = (x[index] * 255).round().byte().permute(0, 2, 3, 1).cpu().numpy()
+        decoded = []
+        for array in arrays:
+            quality = int(rng.integers(10, 75))
+            ok, encoded = cv2.imencode(".jpg", np.ascontiguousarray(array[:, :, ::-1]), [cv2.IMWRITE_JPEG_QUALITY, quality])
+            decoded.append(cv2.imdecode(encoded, cv2.IMREAD_COLOR)[:, :, ::-1])
+        x[index] = torch.from_numpy(np.stack(decoded).copy()).to(device).permute(0, 3, 1, 2).float() / 255.0
+    return x
 
 
 def mix_batch(x: torch.Tensor, y: torch.Tensor, n_classes: int, alpha: float, smoothing: float, rng):
@@ -248,6 +290,8 @@ def train_one(
             rows = order[b * config.batch_size : (b + 1) * config.batch_size]
             x = _batch_to_float(cache, rows, device)
             x = gpu_augment(x, config.train_size, config.min_scale, generator)
+            if config.field_aug:
+                x = field_augment(x, generator, rng)
             x, target = mix_batch(
                 x, y_all[torch.from_numpy(rows).to(device)], n_classes, config.mixup_alpha,
                 config.label_smoothing, rng,
