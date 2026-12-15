@@ -1,3 +1,5 @@
+[![Phân loại bệnh trên cây sầu riêng · Đặng Gia Khánh](docs/images/portfolio-cover.jpg)](https://giakhanh22102004abcd-cmyk.github.io/#du-an-leaf)
+
 # Phân loại bệnh trên cây sầu riêng
 
 [Portfolio](https://giakhanh22102004abcd-cmyk.github.io/) · [Dự án trên website](https://giakhanh22102004abcd-cmyk.github.io/#du-an-leaf) · [Nhật ký dự án](https://app.notion.com/p/Ph-n-lo-i-b-nh-l-s-u-ri-ng-1a99a2d450698315b3a981f905a10451) · [CV PDF](https://giakhanh22102004abcd-cmyk.github.io/assets/Dang-Gia-Khanh-CV.pdf)
@@ -10,12 +12,15 @@
 
 Mô hình ConvNeXt-Tiny phân loại đúng **2.569/2.637 ảnh kiểm thử (97,4%)** thuộc 16 lớp. Macro-F1 đạt **0,977**. Bốn nguồn đóng góp 13.133 ảnh sau khi làm sạch. Mỗi nguồn đều có ảnh trong tập huấn luyện và tập kiểm thử.
 
-| Nguồn ảnh | Bối cảnh chụp | Đúng / số ảnh kiểm thử | Độ chính xác |
-| --- | --- | ---: | ---: |
-| Mendeley v5 | Cận một lá trên cây | 503 / 523 | 96,2% |
-| Vĩnh Long | Lá, trái, cành và thân tại vườn | 928 / 949 | 97,8% |
-| DurianLDD | Nhiều lá trên cây trong cùng khung hình | 879 / 892 | 98,5% |
-| VNDurLeaf | Lá đã hái trên nền trơn | 259 / 273 | 94,9% |
+| Nguồn ảnh | Đúng / tổng | Độ chính xác |
+| --- | ---: | ---: |
+| Mendeley v5 | 503 / 523 | 96,2% |
+| Vĩnh Long | 928 / 949 | 97,8% |
+| DurianLDD | 879 / 892 | 98,5% |
+| VNDurLeaf | 259 / 273 | 94,9% |
+| **Cả bốn bộ** | **2.569 / 2.637** | **97,4%** |
+
+Mendeley v5 gồm ảnh cận một lá trên cây. Ảnh Vĩnh Long bao gồm cả trái, cành và thân tại vườn. DurianLDD có nhiều lá trong một khung, còn VNDurLeaf ghi lại lá đã hái trên nền trơn.
 
 Điểm tổng hợp phản ánh bốn nguồn đã biết. Khả năng phân loại ở một vườn khác, với thiết bị và cách chụp mới, cần được kiểm tra riêng.
 
@@ -31,12 +36,14 @@ Mô hình ConvNeXt-Tiny phân loại đúng **2.569/2.637 ảnh kiểm thử (97
 
 Bản 2 đạt 98,0% trên tập kiểm thử ban đầu. Khi đưa mô hình sang bộ ảnh có nhiều lá trong một khung, kết quả giảm mạnh. Nhóm bổ sung ảnh huấn luyện từ DurianLDD và VNDurLeaf rồi đo lại trên **cùng những ảnh kiểm thử**.
 
-| Mẫu dùng chung | Bản 2 | Bản 3 |
+| Tập kiểm thử | Bản 2 | Bản 3 |
 | --- | ---: | ---: |
-| 709 ảnh DurianLDD có nhãn cả hai phiên bản đều biết | 301 đúng (42,5%) | **698 đúng (98,4%)** |
-| 1.472 ảnh kiểm thử ban đầu | **1.442 đúng (98,0%)** | 1.431 đúng (97,2%) |
+| DurianLDD · 709 ảnh | 42,5% | **98,4%** |
+| Tập cũ · 1.472 ảnh | **98,0%** | 97,2% |
 
-Bản 3 cải thiện trên kiểu ảnh mới nhưng phân loại sai thêm 11 ảnh trên tập cũ. Con số **98,5%** ở bảng đầu tính trên cả 892 ảnh DurianLDD, bao gồm lớp rầy nhảy được bổ sung trong bản 3.
+Trên 709 ảnh DurianLDD có nhãn chung, số ảnh đúng tăng từ **301 lên 698**. Trên tập cũ, số ảnh đúng giảm từ 1.442 xuống 1.431, tức sai thêm 11 ảnh.
+
+Con số **98,5%** ở bảng đầu tính trên cả 892 ảnh DurianLDD, bao gồm lớp rầy nhảy được bổ sung trong bản 3.
 
 Trước khi huấn luyện, nhóm loại 122 ảnh DurianLDD trùng với Mendeley. Với VNDurLeaf, nhóm dùng đặc trưng DINOv2 để gom các bản xoay hoặc lật của cùng một ảnh vào cùng phần dữ liệu.
 
@@ -51,16 +58,18 @@ Vùng sáng cho biết chi tiết nào ảnh hưởng đến dự đoán. Ngư�
 <details>
 <summary>So sánh mô hình, hiệu chỉnh và kiểm thử độ bền ở bản 2</summary>
 
-Trong kiểm định chéo năm phần, nhóm so sánh mô hình dùng đặc trưng thủ công, mô hình cố định bộ trích đặc trưng và mô hình tinh chỉnh toàn mạng. Bảng dưới báo cáo macro-F1 trung bình và độ lệch chuẩn của **bản 2**.
+Nhóm báo cáo macro-F1 trung bình ± độ lệch chuẩn qua năm phần kiểm định chéo ở **bản 2**. Cột 6 lớp chỉ xét lá. Cột 15 lớp xét các tình trạng trên toàn cây. Dấu “—” chỉ phép thử chưa có số liệu.
 
-| Phương pháp | Chấm trên 6 lớp lá | Chấm trên 15 tình trạng |
-| :--- | :---: | :---: |
-| Đặc trưng thủ công + hồi quy logistic | 0,817 ± 0,018 | |
-| Đặc trưng thủ công + SVM | 0,829 ± 0,023 | |
-| Đặc trưng thủ công + Gradient Boosting | 0,848 ± 0,017 | |
-| Mạng học sẵn DINOv2, chỉ học lớp cuối | 0,928 ± 0,010 | 0,928 ± 0,007 |
-| Mạng học sẵn ConvNeXt-Tiny, chỉ học lớp cuối | 0,934 ± 0,010 | 0,940 ± 0,009 |
-| **Tinh chỉnh toàn mạng ConvNeXt-Tiny** | **0,964 ± 0,007** | **0,971 ± 0,004** |
+| Phương pháp | 6 lớp | 15 lớp |
+| --- | ---: | ---: |
+| Hồi quy logistic | 0,817 ± 0,018 | — |
+| SVM | 0,829 ± 0,023 | — |
+| Gradient Boosting | 0,848 ± 0,017 | — |
+| DINOv2 | 0,928 ± 0,010 | 0,928 ± 0,007 |
+| ConvNeXt-Tiny | 0,934 ± 0,010 | 0,940 ± 0,009 |
+| **Tinh chỉnh toàn mạng** | **0,964 ± 0,007** | **0,971 ± 0,004** |
+
+Ba dòng đầu dùng đặc trưng thủ công. Với DINOv2 và ConvNeXt-Tiny, nhóm giữ nguyên bộ trích đặc trưng và chỉ huấn luyện lớp cuối. Dòng cuối cho thấy kết quả khi tinh chỉnh toàn bộ ConvNeXt-Tiny.
 
 ![Ma trận nhầm lẫn trên tập kiểm thử (bản 2)](reports/figures/ma_tran_nham_lan.png)
 
