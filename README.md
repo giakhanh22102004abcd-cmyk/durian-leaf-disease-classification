@@ -26,6 +26,30 @@ Mendeley v5 gồm ảnh cận một lá trên cây. Ảnh Vĩnh Long bao gồm c
 
 ## Cách kiểm chứng
 
+[Huấn luyện ConvNeXt-Tiny](scripts/08_more_data.py#L96-L132) · [API nhận ảnh](src/durian_leaf/serve/api.py#L110) · [Cấu hình và kết quả](models/durian_v3.json)
+
+<details>
+<summary>Kiểm tra số ảnh đúng trước và sau khi áp dụng ngưỡng 0,76 bằng Python</summary>
+
+Chạy đoạn sau từ thư mục gốc với Python 3. Đoạn mã tính lại số lượng từ tỉ lệ đã lưu, không cần tải ảnh hay trọng số.
+
+```python
+import json
+from pathlib import Path
+
+m = json.loads(Path("models/durian_v3.json").read_text(encoding="utf-8"))["headline"]
+sources = m["by_source"].values()
+total = sum(s["n"] for s in sources)
+correct = sum(round(s["accuracy"] * s["n"]) for s in sources)
+accepted = round(total * m["coverage"])
+accepted_correct = round(accepted * m["selective_accuracy"])
+print(correct, total, accepted_correct, accepted, total - accepted)
+```
+
+Trên toàn bộ tập kiểm thử, mô hình phân loại đúng **2.569/2.637** ảnh. Khi áp dụng ngưỡng, ứng dụng trả kết quả cho **2.585** ảnh, trong đó **2.544** ảnh đúng và **41** ảnh sai. Ứng dụng yêu cầu chụp lại **52** ảnh còn lại. Vì vậy, độ chính xác 98,4% chỉ áp dụng cho nhóm được trả kết quả.
+
+</details>
+
 1. Đọc mục `headline` trong [thông số bản 3](models/durian_v3.json). Cộng số ảnh đúng của bốn nguồn rồi chia cho tổng số ảnh để kiểm tra độ chính xác chung.
 2. Mở [kết quả từng thí nghiệm](reports/more_data.json). So sánh cùng khóa `ldd_test_shared` hoặc `v2_test` giữa `v2` và `F_all_field` để giữ nguyên mẫu và tập nhãn khi so sánh.
 3. Xem [quy trình làm sạch dữ liệu và 11 lượt huấn luyện](reports/phan-tich-du-lieu-moi.md). Mục 5 ghi lệnh chuẩn bị dữ liệu, hiệu chỉnh, huấn luyện và xuất mô hình ONNX.
