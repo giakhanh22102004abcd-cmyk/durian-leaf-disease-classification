@@ -1,4 +1,4 @@
-"""Chẩn đoán bệnh sầu riêng từ ảnh: 15 lớp, hai bộ dữ liệu mở, kèm áp lực bệnh theo thời tiết.
+"""Chẩn đoán bệnh sầu riêng từ ảnh: 16 lớp, bốn nguồn ảnh, kèm áp lực bệnh theo thời tiết.
 
 - ``deep``: chỉ mục dữ liệu, chia tập theo nhóm ảnh gần trùng, huấn luyện, đánh giá, xuất ONNX.
 - ``features``: 674 đặc trưng ảnh thủ công, dùng cho mốc so sánh học máy cổ điển.

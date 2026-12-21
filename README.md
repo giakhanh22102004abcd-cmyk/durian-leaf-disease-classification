@@ -8,6 +8,30 @@
 
 **Đặng Gia Khánh** · Trưởng nhóm · Đồ án AIL303m, Đại học FPT Đà Nẵng · Phiên bản 3
 
+## Chạy thử trên CPU
+
+Kho đã có mô hình ONNX bản 3 và ảnh mẫu. Từ thư mục gốc, dùng môi trường ảo Python 3.12 đã kích hoạt và chạy hai lệnh sau.
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn durian_leaf.serve.api:app --app-dir src --host 127.0.0.1 --port 8532
+```
+
+Mở [ứng dụng](http://127.0.0.1:8532/) và thử [ảnh lá mẫu](web/samples/anthracnose.jpg). Để thử trực tiếp API, mở [tài liệu tương tác](http://127.0.0.1:8532/api/docs), chọn `POST /api/diagnose` rồi gửi ảnh vào trường `file`. Bỏ trống vùng trồng để chạy mà không gọi dịch vụ thời tiết.
+
+<details>
+<summary>Kiểm tra mô hình thật qua API và chạy bộ kiểm thử</summary>
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pytest tests/test_onnx_api.py
+python -m pytest
+```
+
+[Ca kiểm thử ONNX](tests/test_onnx_api.py) nạp trọng số trong kho, kiểm tra 16 lớp, ngưỡng 0,76 và kết quả thán thư trên ảnh mẫu kèm ảnh vùng chú ý. Đây là phép kiểm tra tích hợp cho một ảnh. Độ chính xác trên tập kiểm thử được báo cáo riêng bên dưới.
+
+</details>
+
 ## Kết quả và phạm vi
 
 Mô hình ConvNeXt-Tiny phân loại đúng **2.569/2.637 ảnh kiểm thử (97,4%)** thuộc 16 lớp. Macro-F1 đạt **0,977**. Bốn nguồn đóng góp 13.133 ảnh sau khi làm sạch. Mỗi nguồn đều có ảnh trong tập huấn luyện và tập kiểm thử.
