@@ -1,0 +1,278 @@
+{
+ "quality": {
+  "n": 326,
+  "photos": "lá sầu riêng hái rời trên giấy hoặc nền trơn, bộ VNDurLeaf",
+  "before": {
+   "min_side": 224,
+   "sharpness_min": 18.64514193452454,
+   "brightness_min": 57.76089692382813,
+   "brightness_max": 170.88655273437456,
+   "named": 0.5429,
+   "right_when_named": 0.9548
+  },
+  "after": {
+   "min_side": 224,
+   "sharpness_min": 18.64514193452454,
+   "brightness_min": 57.76089692382813,
+   "brightness_max": 213.80338964843736,
+   "named": 0.9233,
+   "right_when_named": 0.9701
+  }
+ },
+ "scope": {
+  "strength": 0.01,
+  "threshold": -1.0,
+  "tested": {
+   "everyday_photos": {
+    "n": 1000,
+    "named_before": 0.514,
+    "named_after": 0.005
+   },
+   "imagenet_unseen_classes": {
+    "n": 931,
+    "named_before": 0.4705,
+    "named_after": 0.0397
+   },
+   "durian_photos": {
+    "uit": {
+     "n": 450,
+     "turned_away": 0
+    },
+    "phone": {
+     "n": 1000,
+     "turned_away": 2
+    },
+    "mixed": {
+     "n": 190,
+     "turned_away": 0
+    },
+    "vndurleaf": {
+     "n": 2134,
+     "turned_away": 1
+    },
+    "parts": {
+     "n": 38,
+     "turned_away": 0
+    }
+   },
+   "kind_left_out": {
+    "samples": {
+     "n": 17,
+     "turned_away": 1
+    },
+    "fruit": {
+     "n": 100,
+     "turned_away": 16
+    },
+    "bark": {
+     "n": 63,
+     "turned_away": 26
+    }
+   },
+   "threshold_alone": [
+    {
+     "threshold": 0.76,
+     "everyday_named": 0.556,
+     "durian_named": 0.8885
+    },
+    {
+     "threshold": 0.95,
+     "everyday_named": 0.249,
+     "durian_named": 0.749
+    },
+    {
+     "threshold": 0.99,
+     "everyday_named": 0.053,
+     "durian_named": 0.441
+    }
+   ],
+   "other_crops": {
+    "n": 236,
+    "named_before": 0.4661,
+    "named_after": 0.5551
+   }
+  }
+ },
+ "sources": {
+  "imagenet": {
+   "use": "other",
+   "what": "1.000 ảnh, mỗi lớp ImageNet một ảnh",
+   "photos": 931,
+   "repo": "EliSchwartz/imagenet-sample-images",
+   "commit": "bc69043e2862758a1906c6a24a792bb28c6bb2ff",
+   "licence": "ImageNet, dùng cho nghiên cứu"
+  },
+  "durianldd": {
+   "use": "plant",
+   "what": "lá sầu riêng trên cây, bộ DurianLDD",
+   "photos": 1000,
+   "repo": "Ahmadaduwa/durianLeafDisease",
+   "commit": "44e2c4f82af42e0bff31fbfb52978af25619f678",
+   "licence": "CC BY 4.0"
+  },
+  "roboflow": {
+   "use": "plant",
+   "what": "lá sầu riêng, bộ Durian Diseases của Roboflow",
+   "photos": 420,
+   "repo": "wenjuanLiu518/Durian_Leaf_Disease",
+   "commit": "50efddd26fb8842b7a0b22e43d2dc62f7564449c",
+   "licence": "CC BY 4.0"
+  },
+  "plantdoc": {
+   "use": "plant",
+   "what": "lá của 13 loại cây khác ngoài ruộng (PlantDoc)",
+   "photos": 236,
+   "repo": "pratikkayal/PlantDoc-Dataset",
+   "commit": "5467f6012d78d1c446145d5f582da6096f852ae8",
+   "licence": "CC BY 4.0"
+  },
+  "agml": {
+   "use": "plant",
+   "what": "ảnh minh họa các bộ dữ liệu nông nghiệp trên trang AgML: lá, cành, vỏ cây, sâu hại",
+   "photos": 914,
+   "repo": "Project-AgML/project-agml.github.io",
+   "commit": "a2920d2c6770d4ae2f8f8e9dfd54f5af6a38db80"
+  },
+  "fruit": {
+   "use": "plant",
+   "what": "trái sầu riêng",
+   "photos": 100,
+   "repo": "faizrahmadani/model-cnn-gambar-durian",
+   "commit": "639ecf5cdd2f0b6ce59d3fcab7f05ac35bf64e5e"
+  },
+  "samples": {
+   "use": "plant",
+   "what": "17 ảnh mẫu của ứng dụng",
+   "photos": 17,
+   "licence": "CC BY 4.0"
+  },
+  "coco": {
+   "use": "test",
+   "what": "ảnh đời thường, COCO val2017",
+   "photos": 1000,
+   "licence": "ảnh Flickr, COCO"
+  },
+  "uit": {
+   "use": "test",
+   "what": "lá sầu riêng ở Chợ Lách, Bến Tre, chụp tháng 5 và 6/2022",
+   "photos": 450,
+   "repo": "ptatien0307/detect_disease_on_durian_leaf",
+   "commit": "bff69e9fb9d6c18ea77a4bf21db16e4457aa01f4"
+  },
+  "phone": {
+   "use": "test",
+   "what": "lá sầu riêng cầm trên tay, chụp bằng điện thoại, tháng 11/2026",
+   "photos": 1000,
+   "repo": "vietquang200456-art/Data_Durian_leaf",
+   "commit": "0016ff88ce37bfbcac8bb1ede54a4221a1667fa9"
+  },
+  "mixed": {
+   "use": "test",
+   "what": "lá sầu riêng, tập thử của Durian_Leaf_Disease",
+   "photos": 190,
+   "repo": "wenjuanLiu518/Durian_Leaf_Disease",
+   "commit": "50efddd26fb8842b7a0b22e43d2dc62f7564449c"
+  },
+  "vndurleaf": {
+   "use": "test",
+   "what": "lá sầu riêng hái rời trên giấy hoặc nền trơn, bộ VNDurLeaf",
+   "photos": 2134,
+   "licence": "Apache 2.0"
+  },
+  "parts": {
+   "use": "test",
+   "what": "lá, trái, cành, thân sầu riêng và rệp, ảnh minh họa của ứng dụng Smart Chomka",
+   "photos": 38,
+   "repo": "yeabkhemra/smart-chomka",
+   "commit": "bd98042f93e585b2f70118accc38d21ac4e98f37"
+  }
+ },
+ "orchards": {
+  "uit": {
+   "n": 450,
+   "what": "lá sầu riêng ở Chợ Lách, Bến Tre, chụp tháng 5 và 6/2022",
+   "healthy_or_sick": 0.9933,
+   "by_label": {
+    "BinhThuong": {
+     "n": 150,
+     "called": {
+      "healthy": 148,
+      "phomopsis_spot": 2
+     },
+     "same_name": 0.9867
+    },
+    "ChayLa": {
+     "n": 150,
+     "called": {
+      "leaf_blight": 78,
+      "anthracnose": 40,
+      "phomopsis_spot": 25,
+      "rhizoctonia_blight": 6,
+      "algal_spot": 1
+     },
+     "same_name": 0.52
+    },
+    "DomTrang": {
+     "n": 150,
+     "called": {
+      "algal_spot": 99,
+      "pink_disease": 33,
+      "leaf_blight": 13,
+      "mealybug": 3,
+      "healthy": 1,
+      "sooty_mold": 1
+     },
+     "same_name": 0.66
+    }
+   },
+   "closest": 0.95
+  },
+  "roboflow": {
+   "n": 420,
+   "what": "lá sầu riêng, bộ Durian Diseases của Roboflow",
+   "healthy_or_sick": 0.9667,
+   "by_label": {
+    "No Disease": {
+     "n": 105,
+     "called": {
+      "healthy": 102,
+      "anthracnose": 1,
+      "phomopsis_spot": 1,
+      "leaf_blight": 1
+     },
+     "same_name": 0.9714
+    },
+    "Leaf Blight": {
+     "n": 105,
+     "called": {
+      "anthracnose": 72,
+      "leaf_blight": 31,
+      "rhizoctonia_blight": 1,
+      "phomopsis_spot": 1
+     },
+     "same_name": 0.2952
+    },
+    "Algal Leaf Spot": {
+     "n": 105,
+     "called": {
+      "algal_spot": 105
+     },
+     "same_name": 1.0
+    },
+    "Leaf Spot": {
+     "n": 105,
+     "called": {
+      "phomopsis_spot": 53,
+      "leaf_blight": 19,
+      "algal_spot": 16,
+      "healthy": 11,
+      "canker": 3,
+      "mealybug": 2,
+      "anthracnose": 1
+     }
+    }
+   },
+   "closest": 0.91
+  }
+ }
+}

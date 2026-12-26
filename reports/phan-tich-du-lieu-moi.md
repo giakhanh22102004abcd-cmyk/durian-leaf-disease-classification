@@ -138,6 +138,8 @@ Thêm vào lúc học: ảnh nén như gửi qua Zalo, ảnh nhỏ, nhiễu hạ
 3. **Thêm bộ ảnh từ nước khác.** Bộ ảnh của Thái Lan trên Roboflow (Kasetsart, Burapha) cần tài khoản Roboflow mới tải được.
 4. **Ảnh chụp cả cây hoặc từ máy bay không người lái** là kiểu hoàn toàn khác. Bản 3 chưa học kiểu này, và theo mục 3 thì nhiều khả năng nó sẽ sai.
 
+Phép thử sau bản 3, với ảnh không có cây, lá đặt trên giấy và hai vườn chưa từng thấy, nằm ở [báo cáo ngoài phòng thí nghiệm](ngoai-phong-thi-nghiem.md).
+
 ## 5. Tệp và lệnh
 
 - Mã:

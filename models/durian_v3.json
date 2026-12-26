@@ -36,7 +36,7 @@
   "min_side": 224,
   "sharpness_min": 18.64514193452454,
   "brightness_min": 57.76089692382813,
-  "brightness_max": 170.88655273437456
+  "brightness_max": 213.80338964843736
  },
  "headline": {
   "n_classes": 16,
@@ -76,5 +76,80 @@
   "vndurleaf"
  ],
  "trained": "2026-12-09",
- "threads": 4
+ "threads": 4,
+ "scope": {
+  "file": "durian_v3.scope.onnx",
+  "threshold": -1.0,
+  "text": "Điểm của một hồi quy logistic trên đặc trưng tầng 3 và 4 của chính mô hình; dưới ngưỡng nghĩa là ảnh không giống ảnh có cây, ứng dụng không gọi tên bệnh.",
+  "tested": {
+   "everyday_photos": {
+    "n": 1000,
+    "named_before": 0.514,
+    "named_after": 0.005
+   },
+   "imagenet_unseen_classes": {
+    "n": 931,
+    "named_before": 0.4705,
+    "named_after": 0.0397
+   },
+   "durian_photos": {
+    "uit": {
+     "n": 450,
+     "turned_away": 0
+    },
+    "phone": {
+     "n": 1000,
+     "turned_away": 2
+    },
+    "mixed": {
+     "n": 190,
+     "turned_away": 0
+    },
+    "vndurleaf": {
+     "n": 2134,
+     "turned_away": 1
+    },
+    "parts": {
+     "n": 38,
+     "turned_away": 0
+    }
+   },
+   "kind_left_out": {
+    "samples": {
+     "n": 17,
+     "turned_away": 1
+    },
+    "fruit": {
+     "n": 100,
+     "turned_away": 16
+    },
+    "bark": {
+     "n": 63,
+     "turned_away": 26
+    }
+   },
+   "threshold_alone": [
+    {
+     "threshold": 0.76,
+     "everyday_named": 0.556,
+     "durian_named": 0.8885
+    },
+    {
+     "threshold": 0.95,
+     "everyday_named": 0.249,
+     "durian_named": 0.749
+    },
+    {
+     "threshold": 0.99,
+     "everyday_named": 0.053,
+     "durian_named": 0.441
+    }
+   ],
+   "other_crops": {
+    "n": 236,
+    "named_before": 0.4661,
+    "named_after": 0.5551
+   }
+  }
+ }
 }

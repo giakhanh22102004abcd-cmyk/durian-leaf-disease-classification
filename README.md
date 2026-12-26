@@ -4,9 +4,11 @@
 
 [Portfolio](https://giakhanh22102004abcd-cmyk.github.io/) · [Dự án trên website](https://giakhanh22102004abcd-cmyk.github.io/#du-an-leaf) · [Nhật ký dự án](https://app.notion.com/p/Ph-n-lo-i-b-nh-l-s-u-ri-ng-1a99a2d450698315b3a981f905a10451) · [CV PDF](https://giakhanh22102004abcd-cmyk.github.io/assets/Dang-Gia-Khanh-CV.pdf)
 
-**Cây nào trong vườn cần kiểm tra trước?** Người trồng gửi ảnh lá, trái, cành hoặc thân. Ứng dụng gợi ý tình trạng gần nhất, đánh dấu vùng ảnh ảnh hưởng đến dự đoán và đề nghị chụp lại khi điểm tin cậy thấp. Với nhiều ảnh, người trồng có thể xem theo nhóm tình trạng.
+**Cây nào trong vườn cần kiểm tra trước?** Người trồng gửi ảnh lá, trái, cành hoặc thân. Ứng dụng gợi ý tình trạng gần nhất, đánh dấu vùng ảnh ảnh hưởng đến dự đoán và đề nghị chụp lại khi điểm tin cậy thấp. Ảnh không có cây thì ứng dụng nói rõ và không gọi tên bệnh. Với nhiều ảnh, người trồng có thể xem theo nhóm tình trạng.
 
-**Đặng Gia Khánh** · Trưởng nhóm · Đồ án AIL303m, Đại học FPT Đà Nẵng · Phiên bản 3
+**Đặng Gia Khánh** · Trưởng nhóm · Đồ án AIL303m, Đại học FPT Đà Nẵng · Phiên bản 3.1
+
+[![Kiểm thử tự động](https://github.com/giakhanh22102004abcd-cmyk/durian-leaf-disease-classification/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/giakhanh22102004abcd-cmyk/durian-leaf-disease-classification/actions/workflows/ci.yml)
 
 ## Chạy thử trên CPU
 
@@ -30,6 +32,8 @@ python -m pytest
 
 [Ca kiểm thử ONNX](tests/test_onnx_api.py) nạp trọng số trong kho, kiểm tra 16 lớp, ngưỡng 0,76 và kết quả thán thư trên ảnh mẫu kèm ảnh vùng chú ý. Đây là phép kiểm tra tích hợp cho một ảnh. Độ chính xác trên tập kiểm thử được báo cáo riêng bên dưới.
 
+[Ca kiểm thử giao diện](tests/test_page.py) mở trang thật trên Chrome ở 12 cỡ màn hình. Để chạy ca này, cài thêm `python -m pip install playwright`. Máy không có Chrome thì ca này tự bỏ qua.
+
 </details>
 
 ## Kết quả và phạm vi
@@ -46,11 +50,28 @@ Mô hình ConvNeXt-Tiny phân loại đúng **2.569/2.637 ảnh kiểm thử (97
 
 Mendeley v5 gồm ảnh cận một lá trên cây. Ảnh Vĩnh Long bao gồm cả trái, cành và thân tại vườn. DurianLDD có nhiều lá trong một khung, còn VNDurLeaf ghi lại lá đã hái trên nền trơn.
 
-Điểm tổng hợp phản ánh bốn nguồn đã biết. Khả năng phân loại ở một vườn khác, với thiết bị và cách chụp mới, cần được kiểm tra riêng.
+Điểm tổng hợp phản ánh bốn nguồn đã biết. Phần dưới đo riêng những ảnh không giống ảnh đã học.
+
+## Khi ảnh không giống ảnh đã học
+
+Người dùng thật còn gửi ảnh chụp nhầm, lá đặt trên giấy và lá ở vườn khác. Bản 3.1 đo cả ba trường hợp và sửa hai trường hợp đầu. Trọng số mô hình giữ nguyên.
+
+| Phép thử | Bản 3 | Bản 3.1 |
+| --- | ---: | ---: |
+| 1.000 ảnh đời thường bị gọi tên một bệnh sầu riêng | 51,4% | **0,5%** |
+| 326 ảnh lá hái đặt trên nền trơn được trả kết quả | 54,3% | **92,3%** |
+
+![Ứng dụng trả lời "Không nhận ra cây trong ảnh" khi nhận ảnh một ly cà phê](assets/screenshots/khong-nhan-ra-cay.png)
+
+- **Ảnh không có cây.** Mô hình luôn phải chọn một trong 16 lớp, nên ly cà phê trong hình trên từng bị gọi là bọ trĩ với độ chắc 78,6%. Bản 3.1 thêm một bước nhỏ để nhận ra ảnh không có cây, học trên đặc trưng sẵn có của mô hình. Bước này loại nhầm **3 trên 3.812** ảnh sầu riêng không dùng để học nó. Nếu bị loại nhầm, người trồng bấm “Đúng là sầu riêng, vẫn xem”.
+- **Lá đặt trên giấy.** Bản 3 coi ảnh sáng là “quá chói” và bắt chụp lại, dù mô hình gọi đúng. Bản 3.1 nới giới hạn độ sáng theo chính bộ ảnh này. Trong số ảnh được trả kết quả, 97,0% đúng.
+- **Vườn chưa từng thấy.** Trên 450 ảnh ở Chợ Lách, Bến Tre và 420 ảnh Durian Diseases, mô hình phân biệt lá khỏe với lá bệnh đúng **99,3%** và **96,7%**. Gọi đúng tên bệnh thì khó hơn: lá cháy chỉ đúng tên ở 52,0% và 29,5% số ảnh, phần còn lại chủ yếu bị gọi là thán thư.
+
+[Cách đo, nguồn ảnh và những cách đã thử rồi bỏ](reports/ngoai-phong-thi-nghiem.md)
 
 ## Cách kiểm chứng
 
-[Huấn luyện ConvNeXt-Tiny](scripts/08_more_data.py#L96-L132) · [API nhận ảnh](src/durian_leaf/serve/api.py#L110) · [Cấu hình và kết quả](models/durian_v3.json)
+[Huấn luyện ConvNeXt-Tiny](scripts/08_more_data.py#L96-L132) · [Nhận ra ảnh không có cây](src/durian_leaf/deep/scope.py) · [API nhận ảnh](src/durian_leaf/serve/api.py#L111) · [Cấu hình và kết quả](models/durian_v3.json)
 
 <details>
 <summary>Kiểm tra số ảnh đúng trước và sau khi áp dụng ngưỡng 0,76 bằng Python</summary>
@@ -97,7 +118,7 @@ Trước khi huấn luyện, nhóm loại 122 ảnh DurianLDD trùng với Mende
 
 ## Khi nào ứng dụng đề nghị chụp lại?
 
-Mô hình nhận ảnh 320 × 320 px. Sau bước hiệu chỉnh, ứng dụng chỉ tự động đưa ra tên tình trạng khi điểm cao nhất đạt ít nhất 0,76. Trong tập kiểm thử, **2.585 ảnh** vượt ngưỡng, gồm **2.544 ảnh đúng (98,4%)**. Có 52 ảnh dưới ngưỡng. Một ảnh vượt ngưỡng vẫn có thể bị phân loại sai.
+Mô hình nhận ảnh 320 × 320 px. Sau bước hiệu chỉnh, ứng dụng chỉ tự động đưa ra tên tình trạng khi điểm cao nhất đạt ít nhất 0,76. Trong tập kiểm thử, **2.585 ảnh** vượt ngưỡng, gồm **2.544 ảnh đúng (98,4%)**. Có 52 ảnh dưới ngưỡng. Một ảnh vượt ngưỡng vẫn có thể bị phân loại sai. Các số này tính cho riêng mô hình; trước đó ứng dụng còn xem ảnh có cây, đủ lớn, đủ nét và đủ sáng hay không.
 
 ![Vùng ảnh mô hình dựa vào](reports/figures/vung_chu_y.png)
 
@@ -145,6 +166,8 @@ Ba dòng đầu dùng đặc trưng thủ công. Với DINOv2 và ConvNeXt-Tiny,
 - Mỗi ảnh chỉ nhận một nhãn. Mô hình chưa đo mức độ bệnh hoặc phát hiện nhiều tình trạng đồng thời.
 - Chỉ có ảnh lá trong lớp khỏe mạnh. Ảnh thân hoặc trái khỏe vẫn có thể bị gán nhầm một tên bệnh.
 - Mười trong 16 lớp chỉ xuất hiện ở một nguồn ảnh. Mô hình có thể học cả phông nền và cách chụp.
+- Ứng dụng chưa phân biệt được sầu riêng với cây khác. Trong 236 ảnh lá cây khác, 55,5% vẫn bị gọi tên một bệnh sầu riêng.
+- Bước nhận ra ảnh không có cây mới đo trên rất ít ảnh trái, cành và thân, và chưa chạy lại trên tập kiểm thử của Mendeley và Vĩnh Long.
 - Bộ quy tắc về thời tiết, mức ưu tiên và nguyên nhân gợi ý chưa được kiểm chứng với nhà vườn. Cần người có chuyên môn xác nhận tại chỗ. Công cụ không kê đơn thuốc.
 
 ## Nguồn dữ liệu và giấy phép
@@ -153,6 +176,8 @@ Ba dòng đầu dùng đặc trưng thủ công. Với DINOv2 và ConvNeXt-Tiny,
 - [Bộ ảnh bệnh và sâu hại sầu riêng Vĩnh Long](https://doi.org/10.17632/mhjwyb5p48.1) · CC BY 4.0
 - [DurianLDD](https://www.kaggle.com/datasets/cthng123/durian-leaf-disease-dataset) · [Bài báo về bộ ảnh](https://doi.org/10.1016/j.displa.2026.103451) · CC BY 4.0
 - [VNDurLeaf](https://www.kaggle.com/datasets/nguynphancminh/durianleafsubset2) · Apache 2.0
+- Ảnh dùng để học và đo bước nhận ra ảnh không có cây: [13 nguồn kèm phiên bản và giấy phép](reports/ngoai-phong-thi-nghiem.md#5-nguồn-ảnh)
+- Ảnh ly cà phê trong hình minh họa: Rachel Michetti, CC0, lấy từ scikit-image
 - [Open-Meteo](https://open-meteo.com/) cung cấp dữ liệu thời tiết.
 
 Kho mã dùng giấy phép MIT. Ảnh gốc do từng nguồn phân phối theo điều kiện riêng.

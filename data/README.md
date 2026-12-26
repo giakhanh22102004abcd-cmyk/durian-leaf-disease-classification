@@ -76,5 +76,6 @@ huấn luyện**, điểm số sẽ đẹp hơn thực tế. Vì vậy mọi con
 - Nhãn `canker` và `stem_blight` của bộ Vĩnh Long không kèm tác nhân gây bệnh; dự án đặt tên theo đúng triệu
   chứng nhìn thấy trong ảnh và ghi rõ "chưa nêu trong bộ dữ liệu".
 - Ảnh lớp bọ trĩ phần lớn là ảnh cận cảnh côn trùng, không phải triệu chứng trên lá.
-- Không có lớp "không phải sầu riêng": ảnh lạ được chặn bằng ngưỡng tin cậy và kiểm tra chất lượng ảnh, không
-  phải bằng một lớp riêng.
+- Không có lớp "không phải sầu riêng". Ngưỡng tin cậy một mình không chặn được ảnh lạ, nên từ bản 3.1 có một bước
+  riêng nhận ra ảnh không có cây. Nguồn ảnh của bước này nằm trong
+  [báo cáo ngoài phòng thí nghiệm](../reports/ngoai-phong-thi-nghiem.md#5-nguồn-ảnh).

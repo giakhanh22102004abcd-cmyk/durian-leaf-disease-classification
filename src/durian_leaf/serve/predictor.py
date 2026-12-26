@@ -2,6 +2,10 @@
 
 Tiền xử lý phải trùng tuyệt đối với lúc huấn luyện (``deep.data.to_square``): giải mã có tôn trọng hướng EXIF,
 ép ảnh về hình vuông cạnh ``input_size`` bằng nội suy vùng (không cắt), rồi chia 255. Chuẩn hóa nằm trong đồ thị.
+
+Mô hình chỉ biết 16 tình trạng của cây sầu riêng, nên đưa ảnh con chó vào nó vẫn chọn một bệnh, và thường tỏ ra rất
+chắc. Vì thế ứng dụng nối thêm một đầu nhỏ, ``durian_v3.scope.onnx``, trả lời câu hỏi trước đó: trong ảnh có cây
+không. Đầu này dùng lại đặc trưng của chính mô hình nên không tốn thêm thời gian (``deep.scope``, bước 9).
 """
 
 from __future__ import annotations
@@ -55,6 +59,7 @@ class Prediction:
     probabilities: np.ndarray       # [K], đã chia nhiệt độ
     class_map: np.ndarray           # [K, h, w], trung bình ảnh gốc và ảnh lật
     square: np.ndarray              # ảnh vuông mô hình đã nhìn, uint8 RGB
+    in_scope: bool = True           # False: ảnh không giống ảnh chụp cây, tên bệnh lúc này vô nghĩa
 
     @property
     def top(self) -> int:
@@ -81,16 +86,24 @@ class Predictor:
         self.threshold: float = float(self.card.get("accept_threshold", 0.7))
         options = ort.SessionOptions()
         options.intra_op_num_threads = int(self.card.get("threads", 4))
-        self.session = ort.InferenceSession(str(model_path), options, providers=["CPUExecutionProvider"])
+        scope = self.card.get("scope") or {}
+        patch = model_path.with_name(scope["file"]) if scope.get("file") else None
+        self.scope_threshold: float | None = float(scope["threshold"]) if patch is not None and patch.exists() else None
+        # Tệp ONNX là một thông điệp protobuf: nối thêm một thông điệp cùng loại là thêm nút vào đồ thị. Nhờ vậy đầu
+        # nhận ra ảnh lạ nằm trong một tệp vài KB, còn tệp trọng số 56 MB giữ nguyên từng byte.
+        model = str(model_path) if self.scope_threshold is None else model_path.read_bytes() + patch.read_bytes()
+        self.session = ort.InferenceSession(model, options, providers=["CPUExecutionProvider"])
 
     def predict(self, image_rgb: np.ndarray) -> Prediction:
         square = to_square(image_rgb, self.size)
         x = np.ascontiguousarray(square.transpose(2, 0, 1)[None].astype(np.float32) / 255.0)
         batch = np.concatenate([x, x[:, :, :, ::-1]])                    # ảnh gốc + ảnh lật ngang
-        logits, class_map = self.session.run(["logits", "class_map"], {"image": batch})
+        outputs = ["logits", "class_map"] + ([] if self.scope_threshold is None else ["scope"])
+        logits, class_map, *scope = self.session.run(outputs, {"image": batch})
         mean_logits = logits.mean(axis=0)
         mean_map = (class_map[0] + class_map[1][:, :, ::-1]) / 2.0
-        return Prediction(softmax(mean_logits / self.temperature), mean_map, square)
+        in_scope = not scope or float(scope[0].mean()) >= self.scope_threshold
+        return Prediction(softmax(mean_logits / self.temperature), mean_map, square, in_scope)
 
 
 def render_overlay(image_rgb: np.ndarray, attention: np.ndarray, max_side: int = OVERLAY_SIDE) -> np.ndarray:
