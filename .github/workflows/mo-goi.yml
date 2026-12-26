@@ -2,40 +2,23 @@ name: Mo goi (tam)
 on:
   push:
     branches: [ban-3.1]
-    paths: ["goi-*"]
+    paths: [".github/workflows/mo-goi.yml"]
 permissions:
   contents: write
 jobs:
-  mo:
+  chup:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: |
-          git show origin/cong-tam:goi-sr.js | sed 's/goi-sr/goi-dur31/g; s/,[0-9]*)),z=d.indexOf/,307359)),z=d.indexOf/' > goi-dur31.js
-          node goi-dur31.js && rm goi-dur31.*
-          base64 -d goi-scope.txt > models/durian_v3.scope.onnx && rm goi-scope.txt
-          echo 'cbb158af4749da27ca818350a7689d75ed2dc52648c7a006a817b72ee5783a98  models/durian_v3.scope.onnx' | sha256sum -c
-          python -m pip install -q -r requirements-test.txt onnx==1.18.0 matplotlib==3.9.0 playwright scikit-image
+          python -m pip install -q -r requirements-test.txt playwright scikit-image
           sudo apt-get update -qq && sudo apt-get install -qq -y fonts-inter
-          mkdir -p ~/.config/fontconfig
-          echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
-      - run: |
-          mkdir -p data/processed/outside /tmp/k
-          git archive origin/kq-outside | tar -x -C /tmp/k && cp /tmp/k/ketqua/*.npz data/processed/outside/
-          python scripts/09_outside.py fetch --source parts && python scripts/09_outside.py features --source parts
-          cp models/durian_v3.scope.onnx models/durian_v3.json reports/outside.json /tmp/
-          git show origin/main:models/durian_v3.json > models/durian_v3.json && rm reports/outside.json
-          for b in quality scope orchards; do python scripts/09_outside.py $b > /dev/null; done
-          cmp reports/outside.json /tmp/outside.json && cmp models/durian_v3.json /tmp/durian_v3.json && echo "TRUNG KHOP" || echo "KHAC NHAU"
-          cp /tmp/durian_v3.scope.onnx /tmp/durian_v3.json models/ && cp /tmp/outside.json reports/
-          python scripts/09_outside.py figure
-      - run: |
+          echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd"><fontconfig><alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias><alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias></fontconfig>' | sudo tee /etc/fonts/conf.d/45-inter.conf > /dev/null
+          sudo fc-cache -f && fc-match sans-serif && fc-match system-ui
           cat > /tmp/chup.py <<'X'
           import pathlib, skimage
           from playwright.sync_api import sync_playwright
@@ -50,7 +33,6 @@ jobs:
           X
           python -m uvicorn durian_leaf.serve.api:app --app-dir src --port 8532 & sleep 8
           python /tmp/chup.py && kill %1
-      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "Bản 3.1: nhận ra ảnh không có cây, sửa giới hạn ảnh sáng, đo ở vườn chưa từng thấy" && git push -q && git show --stat HEAD | tail -30
+          git add assets && git commit -qm "Chụp lại ảnh minh họa" && git push -q
