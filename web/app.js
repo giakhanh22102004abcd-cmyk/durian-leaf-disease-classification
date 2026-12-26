@@ -7,7 +7,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LS_REGION = 'cdsr.region';
-const state = { meta: null, region: null, file: null, sample: null, result: null, weather: null, url: null, answers: {} };
+const state = { meta: null, region: null, file: null, sample: null, result: null, weather: null, url: null, answers: {}, trust: false };
 
 /* ---------------------------------------------------------------- numbers and text, Vietnamese format */
 const nf = d => new Intl.NumberFormat('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -225,6 +225,7 @@ function showToolError(msg) {
 }
 function setPhoto(file, sample) {
   if (state.url) URL.revokeObjectURL(state.url);
+  state.trust = false;
   state.url = sample ? null : URL.createObjectURL(file);
   const src = sample ? sample.file : state.url;
   for (const img of [$('#hero-photo'), $('#res-photo'), $('#qa-photo'), $('#do-photo')]) {
@@ -281,6 +282,7 @@ async function diagnose(file, { sample = null, user = true, keep = false } = {})
     fd.append('file', file, file.name || 'anh.jpg');
     fd.append('region', state.region || '');
     if (answersJson()) fd.append('answers', answersJson());
+    if (state.trust) fd.append('trust', '1');
     const r = await api('/api/diagnose', { method: 'POST', body: fd, signal: ctrl.signal });
     if (my !== seq) return;
     state.result = r;
@@ -431,7 +433,7 @@ function renderTodo(r, sample) {
 function renderResult(r, sample) {
   const p = r.prediction || {}, adv = r.advice || {};
   const sure = !!p.confident, name = p.name_vi || '–', pri = ok(adv.priority) ? adv.priority : 0;
-  const pct = ok(p.probability) ? fprob(p.probability) : '';
+  const pct = ok(p.probability) && !p.trusted ? fprob(p.probability) : '';
 
   // the window on the first screen
   setVc('name', name); setVc('prob', pct && `độ chắc ${pct}`); setVc('adv', txt(adv.urgency_text)); setVc('sub', sure ? txt(p.analysis_text) || txt(adv.weather_text) : '');
@@ -444,6 +446,8 @@ function renderResult(r, sample) {
     el('p', { class: 'vd__name', text: name }),
     el('p', { class: 'vd__top' }, el('span', { class: certChip(p), text: c.textContent }), pct && el('span', { class: 'vd__pct', text: `Độ chắc ${pct}` })),
     txt(p.certainty_text) && el('p', { class: 'vd__why', text: p.certainty_text }),
+    // the photograph shows no plant: no disease is named; the grower may still say it is a durian
+    p.in_scope === false && !p.trusted && el('button', { class: 'lk', type: 'button', text: 'Đúng là sầu riêng, vẫn xem', onclick: () => { state.trust = true; diagnose(state.file, { sample: state.sample, user: false, keep: true }); } }),
     sure && txt(p.harm_text) && el('p', { class: 'vd__harm', text: p.harm_text }),
     sure && txt(p.cause) && grp('Vì sao cây bị', el('p', { class: 'act__t', text: p.cause })),
     sure && txt(p.analysis_text) && el('p', { class: 'vd__say', text: p.analysis_text }),
@@ -639,7 +643,7 @@ function tile(it) {
       el('img', { src: s.file, alt: '', loading: 'lazy' }), el('span', { class: 'shot__o' }, el('i', { text: 'Ảnh mẫu' }), el('b', { text: nm }))));
   }
   const r = it.row, p = r.item?.prediction || {}, nm = p.name_vi || '–', cs = txt(p.certainty_short) || (p.confident ? 'Khá chắc' : 'Chưa chắc');
-  const lines = r.state === 'ok' ? [el('b', { text: nm }), el('i', { text: `${cs} · ${fprob(p.probability)}` })]
+  const lines = r.state === 'ok' ? [el('b', { text: nm }), el('i', { text: ok(p.probability) ? `${cs} · ${fprob(p.probability)}` : cs })]
     : r.state === 'err' ? [el('b', { text: 'Không xem được' }), el('i', { text: r.error || '' })]
     : [el('b', { text: r.file.name }), el('i', { text: r.state === 'run' ? 'Đang xem…' : 'Đang chờ' })];
   return el('li', { class: `shot is-${r.state}` }, el('button', { class: 'shot__b', type: 'button', title: r.file.name, disabled: r.state !== 'ok',
@@ -668,7 +672,7 @@ function renderSheet() {
     el('span', { text: `Ảnh ${fnum(from + 1)} - ${fnum(from + m)} / ${fnum(items.length)}` }));
 }
 function mergeSums(sums) {
-  const out = { total: 0, confident: 0, need_review: 0, healthy: 0, diseased: 0 }, tasks = new Map();
+  const out = { total: 0, confident: 0, need_review: 0, healthy: 0, diseased: 0, strange: 0 }, tasks = new Map();
   for (const s of sums) {
     if (!s) continue;
     for (const k of Object.keys(out)) out[k] += s[k] || 0;
@@ -690,7 +694,7 @@ function renderBatch() {
   // the pass in one sentence, every figure the server's own
   const sum = $('#bt-sum');
   sum.hidden = !(any && s.total > 0);
-  sum.textContent = sum.hidden ? '' : `Đã xem ${fnum(s.total)} ảnh: ${fnum(s.confident)} ảnh khá chắc, ${fnum(s.need_review)} ảnh chưa chắc. Có bệnh ${fnum(s.diseased)} ảnh, cây khỏe ${fnum(s.healthy)} ảnh${bad ? `, không xem được ${fnum(bad)} ảnh` : ''}.`;
+  sum.textContent = sum.hidden ? '' : `Đã xem ${fnum(s.total)} ảnh: ${fnum(s.confident)} ảnh khá chắc, ${fnum(s.need_review - s.strange)} ảnh chưa chắc${s.strange ? `, ${fnum(s.strange)} ảnh không nhận ra cây` : ''}. Có bệnh ${fnum(s.diseased)} ảnh, cây khỏe ${fnum(s.healthy)} ảnh${bad ? `, không xem được ${fnum(bad)} ảnh` : ''}.`;
   // one line per disease, the most urgent first: how soon, then the first thing to do
   paged($('#bt-tasks'), $('#bt-tasks-pager'), s.tasks, t => { const first = t.priority === 0 ? txt(t.urgency_text) : arr(t.actions)[0] || txt(t.urgency_text); return el('li', { class: 'task' },
     el('p', { class: 'task__n' }, el('i', { class: `dot dot--p${ok(t.priority) ? t.priority : 0}`, 'aria-hidden': 'true' }), t.name_vi), el('span', { class: 'task__c', text: `${fnum(t.count)} ảnh` }),

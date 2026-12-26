@@ -780,6 +780,18 @@ RETAKE = (
     "Nếu chụp lại vẫn chưa chắc, mang mẫu đến cán bộ kỹ thuật hoặc trạm bảo vệ thực vật.",
 )
 
+# Ảnh không có cây: nói thẳng, không gọi tên bệnh, chỉ cách chụp ảnh dùng được.
+STRANGE_NAME = "Không nhận ra cây trong ảnh"
+STRANGE_SHORT = "Chưa xem được"
+STRANGE_TEXT = ("Ảnh này không giống ảnh chụp cây nên công cụ không gọi tên bệnh. Công cụ chỉ xem được lá, trái, cành và "
+                "thân cây sầu riêng.")
+STRANGE_URGENCY = "Chưa có gì để xử lý. Hãy chụp lại lá, trái, cành hoặc thân cây sầu riêng."
+STRANGE_ACTIONS = (
+    "Chụp một lá, một trái, một đoạn cành hoặc một khúc thân cây sầu riêng, nằm gọn giữa khung hình.",
+    "Đứng gần để cây chiếm gần hết ảnh, đừng để người, đồ vật hay nền chiếm phần lớn.",
+    "Chụp ở chỗ đủ sáng, không ngược nắng, giữ chắc tay cho ảnh nét.",
+    "Nếu đúng là ảnh sầu riêng, bấm “Đúng là sầu riêng, vẫn xem” rồi đối chiếu kỹ dấu hiệu trên cây.",
+)
 HOT_FROM = 33.0             # °C: từ mức này mới nói "nắng nóng"
 RAINY_WEEK_MM = 50.0        # mm / 7 ngày: từ mức này mới nói "mưa nhiều"
 SOGGY_FROM = 0.5            # chỉ số đất úng: từ mức này mới nói "đất dễ úng"
@@ -853,9 +865,13 @@ def class_payload(key: str, facts: dict[str, tuple[str, str]] | None = None) -> 
 
 def certainty(
     top_key: str, second_key: str, probability: float, threshold: float, quality_ok: bool,
-    selective_accuracy: float | None = None,
+    selective_accuracy: float | None = None, doubted: bool = False,
 ) -> tuple[str, str]:
-    """Nhãn ngắn và câu nói về độ chắc của kết quả."""
+    """Nhãn ngắn và câu nói về độ chắc của kết quả. ``doubted``: ảnh không giống ảnh cây, xem theo lời người gửi."""
+    if doubted:
+        return ("Chỉ để tham khảo",
+                "Bà con nói đây đúng là sầu riêng nên công cụ vẫn xem, nhưng ảnh không giống ảnh cây. Tên bệnh ở đây chỉ để "
+                "tham khảo; hãy đối chiếu kỹ dấu hiệu trên cây hoặc chụp lại gần hơn.")
     if not quality_ok:
         return ("Ảnh chưa đủ rõ",
                 "Ảnh chưa đủ rõ nên công cụ chưa dám kết luận. Tên bệnh ở đây chỉ để tham khảo; hãy chụp lại ảnh rõ hơn.")
@@ -972,9 +988,29 @@ def advice_payload(
     }
 
 
+PHOTO_CRITERION = "Ảnh phải chụp cây, đủ lớn, đủ nét và đủ sáng thì mới thấy rõ vết bệnh."
+
+
+def strange_trace(threshold: float) -> list[dict]:
+    """Năm bước khi trong ảnh không có cây: dừng ở bước 1, bốn bước sau nói rõ là chưa xét."""
+    skipped = "Chưa xét, vì không nhận ra cây trong ảnh."
+    return [
+        {"step": 1, "title": "Ảnh có đủ rõ không?", "ok": False,
+         "result": "Không nhận ra lá, trái, cành hay thân cây trong ảnh.", "criterion": PHOTO_CRITERION},
+        {"step": 2, "title": "Cây đang bị gì?", "ok": False, "result": skipped,
+         "criterion": "Công cụ chỉ gọi tên bệnh khi trong ảnh có cây. Gọi tên bệnh cho một tấm ảnh lạ là nói liều."},
+        {"step": 3, "title": "Kết quả có chắc không?", "ok": False, "result": skipped,
+         "criterion": f"Chỉ kết luận khi độ chắc từ {percent(threshold)} trở lên."},
+        {"step": 4, "title": "Vì sao cây bị?", "ok": False, "result": skipped,
+         "criterion": "So các lý do thường gặp của bệnh với điều bà con cho biết và thời tiết 7 ngày qua của vùng."},
+        {"step": 5, "title": "Nên làm gì, gấp không?", "ok": False, "result": STRANGE_URGENCY,
+         "criterion": "Kết quả chưa chắc thì chưa xử lý."},
+    ]
+
+
 def trace(
     *, quality_ok: bool, failed: list[str], top_key: str, probability: float, threshold: float, passes: bool,
-    confident: bool, n_classes: int, has_facts: bool, analysis: str, advice: dict,
+    confident: bool, n_classes: int, has_facts: bool, analysis: str, advice: dict, doubted: bool = False,
 ) -> list[dict]:
     """Năm bước của một lần chẩn đoán: câu hỏi, câu trả lời và tiêu chí, đều bằng lời thường."""
     if not confident:
@@ -988,9 +1024,10 @@ def trace(
         urgency += " " + advice["weather_text"]
     return [
         {
-            "step": 1, "title": "Ảnh có đủ rõ không?", "ok": quality_ok,
-            "result": "Ảnh đủ rõ để xem." if quality_ok else "Chưa đạt: " + ", ".join(failed) + ".",
-            "criterion": "Ảnh phải đủ lớn, đủ nét và đủ sáng thì mới thấy rõ vết bệnh.",
+            "step": 1, "title": "Ảnh có đủ rõ không?", "ok": quality_ok and not doubted,
+            "result": ("Công cụ không nhận ra cây trong ảnh, xem tiếp theo lời bà con." if doubted
+                       else "Ảnh đủ rõ để xem." if quality_ok else "Chưa đạt: " + ", ".join(failed) + "."),
+            "criterion": PHOTO_CRITERION,
         },
         {
             "step": 2, "title": "Cây đang bị gì?", "ok": True,
@@ -998,8 +1035,9 @@ def trace(
             "criterion": f"Công cụ so ảnh với {n_classes} tình trạng đã học và chọn tình trạng giống nhất.",
         },
         {
-            "step": 3, "title": "Kết quả có chắc không?", "ok": passes,
-            "result": (f"Khá chắc ({percent(probability, 1)})." if passes
+            "step": 3, "title": "Kết quả có chắc không?", "ok": passes and not doubted,
+            "result": ("Không tính độ chắc, vì ảnh không giống ảnh cây." if doubted
+                       else f"Khá chắc ({percent(probability, 1)})." if passes
                        else f"Chưa chắc ({percent(probability, 1)}, cần từ {percent(threshold)})."),
             "criterion": f"Chỉ kết luận khi độ chắc từ {percent(threshold)} trở lên. Thấp hơn thì công cụ đề nghị "
                          "chụp lại hoặc hỏi cán bộ kỹ thuật, không đoán liều.",
@@ -1046,8 +1084,15 @@ def trust(headline: dict) -> dict | None:
     }
 
 
-def limits(n_classes: int) -> list[str]:
-    return [
+def limits(n_classes: int, scope: dict | None = None) -> list[str]:
+    strange = []
+    if scope:
+        tested = scope["tested"]["everyday_photos"]
+        strange.append(
+            f"Ảnh người, đồ vật, con vật thì công cụ nói thẳng là không nhận ra cây. Thử 1.000 ảnh như vậy, còn khoảng "
+            f"{round(tested['named_after'] * 1000)} ảnh bị gọi nhầm tên bệnh. Lá của cây khác thì công cụ chưa phân biệt "
+            "được, nên hãy chụp đúng cây sầu riêng.")
+    return strange + [
         f"Công cụ chỉ biết {n_classes} tình trạng trong danh sách. Gặp bệnh khác, công cụ vẫn sẽ gọi bằng một tên "
         "trong danh sách, nên hãy đối chiếu dấu hiệu trên cây.",
         "Công cụ đã học ảnh từ bốn nguồn: lá chụp cận trên cây, ảnh chụp ngoài vườn, lá trên cây chụp xa và lá hái đặt "
@@ -1061,8 +1106,10 @@ def limits(n_classes: int) -> list[str]:
     ]
 
 
-def orchard_text(total: int, diseased: int, healthy: int, need_review: int) -> str:
+def orchard_text(total: int, diseased: int, healthy: int, need_review: int, strange: int = 0) -> str:
     parts = [f"{diseased} ảnh có bệnh hoặc sâu hại", f"{healthy} ảnh lá khỏe"]
-    if need_review:
-        parts.append(f"{need_review} ảnh chưa rõ, cần chụp lại")
+    if need_review - strange:
+        parts.append(f"{need_review - strange} ảnh chưa rõ, cần chụp lại")
+    if strange:
+        parts.append(f"{strange} ảnh không nhận ra cây")
     return f"Trong {total} ảnh: " + ", ".join(parts) + "."

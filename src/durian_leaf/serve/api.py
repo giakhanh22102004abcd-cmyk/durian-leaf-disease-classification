@@ -6,7 +6,8 @@ Các đường dẫn:
 
 - ``GET  /api/meta``      - mô hình, danh sách lớp, vùng trồng, ảnh mẫu;
 - ``GET  /api/weather``   - thời tiết và áp lực bệnh của một vùng (``?region=<khóa>``);
-- ``POST /api/diagnose``  - một ảnh (``file``) + ``region`` -> chẩn đoán, vùng chú ý, khuyến nghị;
+- ``POST /api/diagnose``  - một ảnh (``file``) + ``region`` -> chẩn đoán, vùng chú ý, khuyến nghị; ảnh không có cây thì
+  nói vậy chứ không gọi tên bệnh, gửi kèm ``trust=1`` để vẫn xem khi đó đúng là sầu riêng;
 - ``POST /api/batch``     - nhiều ảnh (``files``) của một vườn -> từng ảnh + bảng tổng hợp;
 - ``GET  /api/evidence``  - số liệu đánh giá mô hình (đọc từ ``reports/evidence.json``).
 
@@ -80,7 +81,8 @@ def meta() -> dict:
         "model": {
             "n_classes": len(predictor.classes), "accept_threshold": predictor.threshold,
             "accept_text": f"Công cụ chỉ tự kết luận khi độ chắc từ {plain.percent(predictor.threshold)} trở lên.",
-            "headline": headline, "trust": plain.trust(headline), "limits": plain.limits(len(predictor.classes)),
+            "headline": headline, "trust": plain.trust(headline),
+            "limits": plain.limits(len(predictor.classes), card.get("scope")),
             "trained": card.get("trained"), "stub": bool(card.get("stub")),
         },
         "classes": [
@@ -107,13 +109,16 @@ async def weather_endpoint(region: str) -> dict:
 
 
 @app.post("/api/diagnose")
-async def diagnose(file: UploadFile = File(...), region: str = Form(""), answers: str = Form("")) -> dict:
+async def diagnose(
+    file: UploadFile = File(...), region: str = Form(""), answers: str = Form(""), trust: str = Form("")
+) -> dict:
     predictor = get_predictor()
     data = await _read_upload(file)
     weather_data = await run_in_threadpool(service.weather_payload, region) if region else None
     try:
         result = await run_in_threadpool(
-            service.diagnose, predictor, data, file.filename or "ảnh", weather_data, True, _parse_answers(answers)
+            service.diagnose, predictor, data, file.filename or "ảnh", weather_data, True, _parse_answers(answers),
+            trust == "1",
         )
     except ImageError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error

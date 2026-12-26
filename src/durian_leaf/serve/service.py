@@ -2,7 +2,8 @@
 
 Năm bước, mỗi bước có tiêu chí đo được và được trả về trong ``trace`` để giao diện hiển thị:
 
-1. **Kiểm tra ảnh** - độ phân giải, độ nét, độ sáng so với vùng giá trị của ảnh huấn luyện.
+1. **Kiểm tra ảnh** - trong ảnh có cây không; độ phân giải, độ nét, độ sáng so với vùng giá trị của ảnh huấn luyện.
+   Ảnh không có cây thì dừng ở đây: không gọi tên bệnh, trừ khi người gửi nói rõ đó đúng là sầu riêng.
 2. **Nhận diện** - mô hình cho xác suất đã hiệu chỉnh (chia nhiệt độ) của từng lớp.
 3. **Ngưỡng tin cậy** - chỉ kết luận tự động khi ảnh đạt bước 1 và xác suất cao nhất vượt ngưỡng chấp nhận;
    ngưỡng được chọn trên dự đoán ngoài fold để nhóm vượt ngưỡng đạt độ chính xác mục tiêu.
@@ -76,14 +77,38 @@ def _summary_from(weather_data: dict | None) -> risk.WeatherSummary | None:
     )
 
 
+def _strange_photo(filename: str, width: int, height: int, checks: dict, threshold: float, answers: dict) -> dict:
+    """Kết quả cho ảnh không có cây: cùng khuôn với một chẩn đoán, nhưng không có tên bệnh nào trong đó."""
+    return {
+        "filename": filename,
+        "image": {"width": width, "height": height},
+        "quality": {"ok": checks["ok"], "checks": checks["checks"]},
+        "prediction": {
+            "key": None, "name_vi": plain.STRANGE_NAME, "part": "", "probability": None, "confident": False,
+            "in_scope": False, "passes_threshold": False, "threshold": threshold, "reasons": [], "reasons_note": "",
+            "certainty_short": plain.STRANGE_SHORT, "certainty_text": plain.STRANGE_TEXT,
+        },
+        "top": [],
+        "advice": {
+            "priority": 0, "label": "Cần chụp lại", "urgency_text": plain.STRANGE_URGENCY, "weather_text": "",
+            "weather_source": "", "why": [plain.STRANGE_TEXT], "actions": list(plain.STRANGE_ACTIONS), "pressure": None,
+        },
+        "facts_used": [],
+        "answers": answers,
+        "trace": plain.strange_trace(threshold),
+    }
+
+
 def diagnose(
     predictor: Predictor, data: bytes, filename: str, weather_data: dict | None, with_overlay: bool = True,
-    answers: dict | None = None,
+    answers: dict | None = None, trusted: bool = False,
 ) -> dict:
     """Chẩn đoán một ảnh. Ném ``predictor.ImageError`` nếu tệp không phải ảnh.
 
     ``answers``: câu trả lời của người trồng cho ``plain.QUESTIONS`` (mưa, nắng, đất, phân bón, tán cây...). Chúng là
     dữ kiện để xếp các lý do "vì sao cây bị"; riêng câu trả lời về mưa còn thay cho thời tiết vùng khi tính mức gấp.
+    ``trusted``: người gửi khẳng định đây đúng là ảnh sầu riêng, nên công cụ vẫn xem ảnh nó không nhận ra cây; kết quả khi
+    đó chỉ để tham khảo, không bao giờ là kết luận.
     """
     started = time.perf_counter()
     image = decode_image(data)
@@ -91,13 +116,18 @@ def diagnose(
     prediction: Prediction = predictor.predict(image)
     card = predictor.card
     checks = quality.assess(prediction.square, width, height, card.get("quality_limits"))
+    if not (prediction.in_scope or trusted):
+        result = _strange_photo(filename, width, height, checks, predictor.threshold, plain.clean_answers(answers))
+        result["elapsed_ms"] = round((time.perf_counter() - started) * 1000)
+        return result
 
     order = np.argsort(prediction.probabilities)[::-1]
     top_key = predictor.classes[int(order[0])]
     second_key = predictor.classes[int(order[1])]
     top_probability = float(prediction.probabilities[order[0]])
     passes_threshold = top_probability >= predictor.threshold
-    confident = bool(checks["ok"] and passes_threshold)
+    doubted = not prediction.in_scope           # chỉ còn tới đây khi người gửi khẳng định đó là ảnh sầu riêng
+    confident = bool(checks["ok"] and passes_threshold and not doubted)
     answers = plain.clean_answers(answers)
     regional = _summary_from(weather_data)
     if "rain" in answers:                       # điều bà con tự thấy ở vườn được ưu tiên hơn số liệu của vùng
@@ -122,12 +152,12 @@ def diagnose(
         advice["actions"] = advice["actions"] + plain.reason_actions(condition["reasons"])
     certainty_short, certainty_text = plain.certainty(
         top_key, second_key, top_probability, predictor.threshold, checks["ok"],
-        card.get("headline", {}).get("selective_accuracy"),
+        card.get("headline", {}).get("selective_accuracy"), doubted,
     )
     trace = plain.trace(
         quality_ok=checks["ok"], failed=[check["value"] for check in checks["checks"] if not check["ok"]],
         top_key=top_key, probability=top_probability, threshold=predictor.threshold, passes=passes_threshold,
-        confident=confident, n_classes=len(predictor.classes), has_facts=bool(facts),
+        confident=confident, doubted=doubted, n_classes=len(predictor.classes), has_facts=bool(facts),
         analysis=condition["analysis_text"], advice=advice,
     )
     result = {
@@ -136,6 +166,7 @@ def diagnose(
         "quality": {"ok": checks["ok"], "checks": checks["checks"]},
         "prediction": {
             **condition, "probability": top_probability, "confident": confident,
+            "in_scope": not doubted, "trusted": doubted,
             "passes_threshold": passes_threshold, "threshold": predictor.threshold,
             "certainty_short": certainty_short, "certainty_text": certainty_text,
         },
@@ -161,6 +192,7 @@ def orchard_summary(items: list[dict]) -> dict:
     if total == 0:
         return {"total": 0}
     confident = [item for item in items if item["prediction"]["confident"]]
+    strange = sum(item["prediction"].get("in_scope") is False for item in items)
     counts = Counter(item["prediction"]["key"] for item in confident)
     diseased = sum(count for key, count in counts.items() if key != "healthy")
     by_class = [
@@ -189,9 +221,10 @@ def orchard_summary(items: list[dict]) -> dict:
         task["files"].append(item["filename"])
     return {
         "total": total,
-        "text": plain.orchard_text(total, diseased, counts.get("healthy", 0), total - len(confident)),
+        "text": plain.orchard_text(total, diseased, counts.get("healthy", 0), total - len(confident), strange),
         "confident": len(confident),
         "need_review": total - len(confident),
+        "strange": strange,
         "healthy": counts.get("healthy", 0),
         "diseased": diseased,
         "diseased_share": diseased / total,

@@ -1,7 +1,7 @@
 [project]
 name = "durian-leaf"
-version = "2.0.0"
-description = "Chẩn đoán bệnh sầu riêng từ ảnh: 16 lớp với ConvNeXt-Tiny, kèm áp lực bệnh theo thời tiết"
+version = "3.1.0"
+description = "Chẩn đoán bệnh sầu riêng từ ảnh: 16 lớp với ConvNeXt-Tiny, nói rõ khi ảnh không có cây"
 readme = "README.md"
 requires-python = ">=3.11"
 
@@ -28,3 +28,15 @@ src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+# E501: nhiều câu tiếng Việt cho nhà vườn được giữ liền trên một dòng để đọc và sửa như một câu.
+# B905: các ``zip`` trong dự án đều ghép những dãy vừa được tạo ra cùng độ dài.
+ignore = ["E501", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Thứ tự nạp trong scripts là cố ý: _bootstrap trước, rồi onnxruntime trước scikit-learn (trên Windows).
+"scripts/*" = ["I001"]
+# Các bước đã chạy để ra bản 2 và bản 3: giữ nguyên như lúc chạy.
+"scripts/0[1-8]*" = ["B007", "B023", "E741", "UP034"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Form"]

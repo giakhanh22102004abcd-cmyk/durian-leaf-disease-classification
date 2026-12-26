@@ -98,7 +98,7 @@
 .tw .fld__l { font-size: 12px; color: var(--win-muted); }
 .tw__samples { display: grid; gap: 6px; }
 /* any number of samples (the list comes from the API): app.js sets --cols so that every row is full or nearly full */
-.thumbs { --max-cols: 8; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr)); gap: 8px; }
+.thumbs { --max-cols: 9; display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr)); gap: 8px; }
 .thumb { min-width: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #e9ecef; cursor: pointer; position: relative; }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
 .thumb:hover img { transform: scale(1.06); }
@@ -128,12 +128,13 @@
   .tw__error { grid-column: 1; grid-row: 3; align-self: start; }
   .tw__body > .tw__stage { grid-column: 2; grid-row: 1 / span 3; }
   .tw__hint { display: none; }
-  .thumbs { --max-cols: 4; }
+  .thumbs { --max-cols: 5; }
 }
 @container art (max-height: 579px) and (max-width: 599px) { .tw__photo { display: none; } .tw__body > .tw__stage { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- result (#ket-qua): the disease in plain words and how soon on the left; the photograph on the right */
 .vd { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.vd > .lk { justify-self: start; }
 .vd__name { font: 600 28px/1.2 var(--font-display); letter-spacing: -0.015em; }
 .vd__top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
 .vd__pct { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
