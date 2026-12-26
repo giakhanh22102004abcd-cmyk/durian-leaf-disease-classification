@@ -25,7 +25,7 @@ jobs:
           with sync_playwright() as pw:
               b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
               p = b.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN").new_page()
-              p.goto("http://127.0.0.1:8532/"); p.wait_for_timeout(5000)
+              p.goto("http://127.0.0.1:8532/"); p.add_style_tag(content=":root { --font-display: Inter, sans-serif !important; --font-text: Inter, sans-serif !important; }"); p.wait_for_timeout(5000)
               p.set_input_files("#file-input", str(pathlib.Path(skimage.__file__).parent / "data" / "coffee.png"))
               p.wait_for_function("document.querySelector('#verdict').innerText.includes('Không nhận ra cây')"); p.wait_for_timeout(1500)
               p.evaluate("document.querySelector('#ket-qua').scrollIntoView({behavior: 'instant'})"); p.wait_for_timeout(1000)
